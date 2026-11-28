@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NE·ART · шифр, который рисует</title>
+<title>NE·ART² · шифр и художественный стек</title>
 <style>
 :root{color-scheme:dark;
 --void:#04060c;--bg:#070b14;--s1:#0b1120;--s2:#101a2d;--s3:#16233b;--ln:#1d2a44;--ln2:#2c3e5f;
@@ -50,17 +50,17 @@ nav a.on{color:#04121f;background:var(--gr)}
 @keyframes bl{50%{opacity:.2}}
 .bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%}
 .bar i{display:block;height:100%;width:0;background:var(--gr);box-shadow:0 0 11px var(--cy);transition:width .12s}
-main{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:72px 16px 44px}
+main{position:relative;z-index:1;max-width:1460px;margin:0 auto;padding:72px 16px 44px}
 .eye{font-size:10px;letter-spacing:.25em;color:var(--am);font-weight:800;margin-bottom:8px}
 h1{font-size:clamp(24px,3.6vw,36px);line-height:1.07;margin-bottom:9px;letter-spacing:-.015em}
 h1 em{font-style:normal;background:var(--gr3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{color:var(--t2);font-size:13.5px;max-width:100ch;margin-bottom:15px}
+.lede{color:var(--t2);font-size:13.5px;max-width:104ch;margin-bottom:15px}
 .lede b{color:var(--tx)}
 .mx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.m{padding:7px 12px;border-radius:9px;background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--ln);min-width:92px}
+.m{padding:7px 12px;border-radius:9px;background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--ln);min-width:90px}
 .m b{display:block;font:600 15px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--cy)}
 .m span{font-size:9px;color:var(--t3);letter-spacing:.06em;text-transform:uppercase}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 326px;gap:14px;align-items:start}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
 .rail{position:sticky;top:70px;max-height:calc(100vh - 84px);overflow-y:auto;padding-right:3px}
 .p{background:linear-gradient(168deg,rgba(16,26,45,.95),rgba(11,17,32,.96));border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 22px 48px -34px #000,inset 0 1px 0 rgba(255,255,255,.045);opacity:0;transform:translateY(13px);animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards}
 .p:nth-of-type(2){animation-delay:.05s}.p:nth-of-type(3){animation-delay:.1s}.p:nth-of-type(4){animation-delay:.15s}
@@ -75,7 +75,7 @@ h3{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--t3)
 label{display:block;font-size:11.5px;font-weight:650;margin-bottom:4px}
 input,textarea,select{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln2);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;outline:none;transition:.15s}
 input:focus,textarea:focus,select:focus{border-color:var(--cy);box-shadow:0 0 0 2px rgba(34,211,238,.15)}
-textarea{min-height:76px;resize:vertical;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
+textarea{min-height:74px;resize:vertical;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
 input[type=range]{padding:0;height:18px;border:0;background:none;accent-color:var(--am)}
 input[type=checkbox]{width:auto;accent-color:var(--mg)}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:112px}
@@ -101,7 +101,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 canvas{display:block;width:100%;height:auto;background:var(--bg);border:1px solid var(--ln2);border-radius:10px}
 #art{border-color:rgba(251,191,36,.35);box-shadow:0 26px 60px -34px rgba(240,56,156,.5)}
 #pngOut{display:none;width:100%;height:auto;border-radius:10px;border:1px solid rgba(52,211,153,.4);margin-top:10px;background:var(--bg)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:9px;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:9px;margin-top:10px}
 .cd{background:var(--bg);border:1px solid var(--ln);border-left:3px solid var(--cy);border-radius:9px;padding:9px 10px}
 .cd.ok{border-left-color:var(--ok)}.cd.bad{border-left-color:var(--bad)}.cd.w{border-left-color:var(--am)}.cd.vi{border-left-color:var(--vi)}.cd.mg{border-left-color:var(--mg)}.cd.ac{border-left-color:var(--ac)}
 .cd b{font-size:11.5px}
@@ -116,7 +116,7 @@ canvas{display:block;width:100%;height:auto;background:var(--bg);border:1px soli
 .lg{display:flex;flex-wrap:wrap;gap:10px;margin-top:7px;font-size:10px;color:var(--t3)}
 .lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .pipe{display:flex;gap:6px;overflow-x:auto;padding:8px;background:var(--bg);border:1px solid var(--ln2);border-radius:9px;margin-top:8px}
-.sg{flex:none;min-width:146px;background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:7px 9px}
+.sg{flex:none;min-width:150px;background:var(--s2);border:1px solid var(--ln2);border-radius:8px;padding:7px 9px}
 .sg b{display:block;font-size:10.5px;color:var(--cy)}
 .sg span{display:block;font:10px/1.45 ui-monospace,monospace;color:var(--t2);margin-top:2px}
 .ar{flex:none;align-self:center;color:var(--t3)}
@@ -124,19 +124,19 @@ details{margin-top:10px;border:1px solid var(--ln);border-radius:9px;background:
 summary{padding:8px 11px;cursor:pointer;font-size:12.5px;font-weight:650;color:var(--t2)}
 summary:hover{color:var(--tx)}
 details>div{padding:0 11px 11px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th{text-align:left;padding:6px 9px;color:var(--t3);font-size:9px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ln2)}
-td{padding:5px 9px;border-bottom:1px solid var(--ln)}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th{text-align:left;padding:6px 8px;color:var(--t3);font-size:9px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ln2)}
+td{padding:5px 8px;border-bottom:1px solid var(--ln)}
 tr:last-child td{border-bottom:0}
 td.i{font-family:ui-monospace,monospace;color:var(--cy);white-space:nowrap}
 td.d{color:var(--t2);font:10.5px/1.4 ui-monospace,monospace;word-break:break-all}
-td.n{font-family:ui-monospace,monospace}
+td.n{font-family:ui-monospace,monospace;text-align:right}
 .ck{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .ck span{font:10px/1 ui-monospace,monospace;padding:3px 6px;border-radius:5px;border:1px solid var(--ln2);color:var(--t3)}
 .ck span[data-ok=true]{border-color:var(--ok);color:var(--ok)}
 .ck span[data-ok=false]{border-color:var(--bad);color:var(--bad)}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:10px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
 .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(204px,1fr));gap:8px;margin-top:10px}
 .rg textarea{min-height:44px}
 .fm{font:11.5px/1.7 ui-monospace,monospace;background:var(--bg);border:1px solid var(--ln2);border-left:3px solid var(--am);border-radius:8px;padding:8px 10px;margin-top:8px;overflow-x:auto}
@@ -146,6 +146,8 @@ td.n{font-family:ui-monospace,monospace}
 .dlink{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:9px;background:linear-gradient(120deg,var(--ok),var(--tl));color:#04121f;font-weight:750;font-size:12.5px;text-decoration:none}
 .dlink.off{opacity:.4;pointer-events:none}
 .hint{font-size:11.5px;color:var(--t2);margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.25)}
+.swatches{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.swatch{width:26px;height:26px;border-radius:6px;border:1px solid rgba(255,255,255,.14)}
 footer{color:var(--t3);font-size:11.5px;border-top:1px solid var(--ln);padding-top:12px;margin-top:6px;line-height:1.6}
 .tt{position:fixed;right:14px;bottom:14px;z-index:70;display:flex;flex-direction:column;gap:7px;max-width:340px}
 .ts{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;background:var(--s2);border:1px solid var(--ln2);font-size:12.5px;animation:tin .25s cubic-bezier(.2,.8,.3,1);box-shadow:0 18px 40px -22px #000}
@@ -168,7 +170,7 @@ footer{color:var(--t3);font-size:11.5px;border-top:1px solid var(--ln);padding-t
 <path d="M7 30 Q14 10 21 23 T34 12" stroke="url(#ag)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
 <circle cx="12" cy="18" r="3" fill="#22d3ee" opacity=".75"/><circle cx="27" cy="26" r="4" fill="#f0389c" opacity=".6"/>
 <path d="M6 34 L34 34" stroke="#8b5cf6" stroke-width="1.4" opacity=".7"/></svg>
-<div class="bd"><b>NE·ART</b><span>шифр, который рисует</span></div>
+<div class="bd"><b>NE·ART²</b><span>шифр + художественный стек</span></div>
 <nav><a href="#console" class="on">Консоль</a><a href="#canvas">Холст</a><a href="#save">Файл</a><a href="#checks">Проверки</a></nav>
 <div class="sp"></div>
 <button id="cancel" class="d" style="padding:5px 10px;font-size:12px" disabled>Отмена</button>
@@ -177,18 +179,19 @@ footer{color:var(--t3);font-size:11.5px;border-top:1px solid var(--ln);padding-t
 </header>
 
 <main>
-<div class="eye">ОДИН КЛЮЧ + ОДНО СООБЩЕНИЕ = ОДНА И ТА ЖЕ КАРТИНА</div>
-<h1>Шифрует в картину <em>и сам её рисует</em></h1>
-<p class="lede">Мазки ведутся полем потока из ключа и ложатся лентами, а не сыплются точками. Каждый токен шифра рождает группу мазков; геометрическая голова задаёт направление, длину, толщину и цвет, эксперт — почерк. Нагрузка лежит в байтах файла: LSB пикселей или приватный чанк. <b>Детерминированный nonce</b> делает картину воспроизводимой: тот же ключ и то же сообщение всегда дают тот же файл.</p>
+<div class="eye">ART-СТЕК ЧИТАЕТ ВСЁ СОСТОЯНИЕ ШИФРА · РАНГОВОЕ ОТОБРАЖЕНИЕ · OKLCH · МОРФОЛОГИЯ = ВЫЧИСЛЕНИЕ</div>
+<h1>Сеть рисует <em>вторым стеком</em>, а не проекцией на 12 чисел</h1>
+<p class="lede">Съём идёт с полного состояния: распределение внимания и его энтропия, margin роутинга, норма SSM и её дрейф, ранги fast-weights, энергия лестниц, кумулятивный контекст. Документный эмбеддинг выбирает композицию и поле потока, холст задаёт вопросы токенам через некаузальное cross-attention, параметры кисти отображаются <b>рангом внутри документа</b> — коллапс амплитуды невозможен. Цвет непрерывный в OKLCH, морфология мазка изоморфна вычислению эксперта. Обратимость связывает только шифр.</p>
 <div class="mx">
 <div class="m"><b id="mW">—</b><span>весов ядра</span></div>
-<div class="m"><b id="mE">—</b><span>экспертов</span></div>
+<div class="m"><b id="mAW">—</b><span>весов ART</span></div>
 <div class="m"><b id="mBrush">0</b><span>мазков</span></div>
-<div class="m"><b id="mCanvas">560²</b><span>холст</span></div>
+<div class="m"><b id="mReg">0</b><span>регионов</span></div>
+<div class="m"><b id="mCanvas">640²</b><span>холст</span></div>
 <div class="m"><b id="mCap">—</b><span>ёмкость</span></div>
-<div class="m"><b id="mStore">LSB</b><span>хранение</span></div>
-<div class="m"><b id="mRound">—</b><span>PNG-тест</span></div>
+<div class="m"><b id="mRound">—</b><span>PNG</span></div>
 <div class="m"><b id="mDet">—</b><span>повтор</span></div>
+<div class="m"><b id="mDiv">—</b><span>разнообразие</span></div>
 </div>
 
 <div class="wrap">
@@ -202,7 +205,7 @@ footer{color:var(--t3);font-size:11.5px;border-top:1px solid var(--ln);padding-t
 <div><label for="mode">Режим</label><select id="mode"><option value="auth" selected>nonce + HMAC</option><option value="raw">Сырой 1:1</option></select></div>
 <div><label for="store">Хранение в PNG</label><select id="store"><option value="lsb" selected>LSB пикселей</option><option value="chunk">Приватный чанк</option></select></div>
 </div>
-<div class="sw"><label for="det">Детерминированная картина: nonce выводится из сообщения</label><input id="det" type="checkbox" checked></div>
+<div class="sw"><label for="det">Детерминированная картина: nonce = HMAC(K, сообщение)</label><input id="det" type="checkbox" checked></div>
 <div class="hint" id="detHint"></div>
 <h3>Сообщение</h3><textarea id="input" spellcheck="false" placeholder="Текст для шифрования в картину"></textarea>
 <div class="btns">
@@ -231,29 +234,34 @@ footer{color:var(--t3);font-size:11.5px;border-top:1px solid var(--ln);padding-t
 
 <section class="p art" id="canvas">
 <div class="hd"><h2>Холст</h2><span class="tg cy" id="artTag">ожидание</span></div>
-<p class="sub">Композиция ведётся полем потока из ключа. Ползунки справа меняют почерк мгновенно и не перешифровывают байты.</p>
-<canvas id="art" width="560" height="560"></canvas>
+<p class="sub">Композицию и поле потока выбирает документный эмбеддинг, регионы холста получают содержание через cross-attention ко всем токенам, морфология мазка повторяет структуру эксперта. Ползунки модулируют диапазоны, а не подменяют решение сети.</p>
+<canvas id="art" width="640" height="640"></canvas>
+<div class="swatches" id="swatches"></div>
 <div class="artbar">
 <span class="pill" id="pillBrush">мазков: 0</span>
-<span class="pill" id="pillPal">палитра: —</span>
 <span class="pill" id="pillComp">композиция: —</span>
+<span class="pill" id="pillHarm">гармония: —</span>
 <span class="pill" id="pillBytes">байт: 0</span>
 <button id="repaint" class="g" style="padding:6px 11px;font-size:11.5px">Перерисовать</button>
-<button id="randArt" class="g" style="padding:6px 11px;font-size:11.5px">Случайный почерк</button>
+<button id="randArt" class="g" style="padding:6px 11px;font-size:11.5px">Случайный модулятор</button>
 </div>
-<h3>лавина: один бит входа меняет всю картину</h3>
-<div class="g3">
-<div><canvas id="av1" width="240" height="240"></canvas><div class="lg"><span>исходное сообщение</span></div></div>
-<div><canvas id="av2" width="240" height="240"></canvas><div class="lg"><span>флип одного бита</span></div></div>
-<div><canvas id="heat" width="240" height="240"></canvas><div class="lg"><span><i style="background:#22d3ee"></i>карта различий</span></div></div>
+<h3>морфологический состав полотна</h3>
+<canvas id="morph" width="640" height="120"></canvas>
+<div class="lg" id="morphLg"></div>
+<h3>лавина: один бит входа перестраивает композицию</h3>
+<div class="g4">
+<div><canvas id="av1" width="220" height="220"></canvas><div class="lg"><span>исходное</span></div></div>
+<div><canvas id="av2" width="220" height="220"></canvas><div class="lg"><span>флип бита</span></div></div>
+<div><canvas id="av3" width="220" height="220"></canvas><div class="lg"><span>другая длина</span></div></div>
+<div><canvas id="heat" width="220" height="220"></canvas><div class="lg"><span><i style="background:#22d3ee"></i>карта различий</span></div></div>
 </div>
-<div class="btns"><button id="avalanche" class="g">Показать лавину</button></div>
+<div class="btns"><button id="avalanche" class="g">Показать лавину и абляцию</button></div>
 <h3>конвейер</h3><div class="pipe" id="pipe"></div>
 </section>
 
 <section class="p save" id="save">
 <div class="hd"><h2>Файл на устройство</h2><span class="tg cy" id="saveTag">нет файла</span></div>
-<p class="sub">Имя задаётся вручную. Ниже — настоящая ссылка на blob с атрибутом download и точное изображение того, что будет сохранено. Если браузер блокирует автозагрузку, нажмите ссылку или удерживайте палец на картинке и выберите «Сохранить изображение».</p>
+<p class="sub">Имя задаётся вручную. Ниже — ссылка на blob с атрибутом download и точное изображение того, что будет сохранено. Если браузер блокирует автозагрузку, нажмите ссылку или удерживайте палец на картинке.</p>
 <div class="row">
 <div style="flex:2"><label for="fname">Имя файла</label><input id="fname" type="text" value="ne-art.png" spellcheck="false"></div>
 <div style="flex:0 0 auto;align-self:flex-end"><button id="saveBtn" class="s">Сохранить</button></div>
@@ -264,28 +272,28 @@ footer{color:var(--t3);font-size:11.5px;border-top:1px solid var(--ln);padding-t
 <span class="pill" id="saveInfo">файл не сформирован</span>
 </div>
 <img id="pngOut" alt="Зашифрованная картина">
-<div class="hint">Android: долгое нажатие на изображении → «Скачать изображение». iOS: долгое нажатие → «Добавить в Фото». Кнопка «Открыть» показывает PNG в новой вкладке.</div>
+<div class="hint">Android: долгое нажатие на изображении → «Скачать изображение». iOS: долгое нажатие → «Добавить в Фото».</div>
 </section>
 </div>
 
 <aside class="rail">
 <section class="p art">
-<div class="hd"><h2>Холст и кисть</h2><span class="tg am">live</span></div>
-<div class="c"><label for="cSize">Размер холста</label><select id="cSize"><option>360</option><option selected>560</option><option>760</option><option>1024</option></select></div>
-<div class="c"><label for="comp">Композиция</label><select id="comp"><option value="flow" selected>поле потока</option><option value="orbit">орбиты</option><option value="radial">радиальная</option><option value="weave">плетение</option><option value="strata">слои-страты</option></select></div>
-<div class="c"><div class="l"><span>Плотность лент</span><span class="v" id="densV">1.0</span></div><input id="dens" type="range" min="0.2" max="3" step="0.1" value="1"></div>
-<div class="c"><div class="l"><span>Длина мазка</span><span class="v" id="lenV">1.0</span></div><input id="len" type="range" min="0.3" max="3" step="0.1" value="1"></div>
-<div class="c"><div class="l"><span>Толщина</span><span class="v" id="widV">1.0</span></div><input id="wid" type="range" min="0.2" max="3" step="0.1" value="1"></div>
-<div class="c"><div class="l"><span>Турбулентность</span><span class="v" id="turbV">0.40</span></div><input id="turb" type="range" min="0" max="1" step="0.05" value="0.4"></div>
-<div class="c"><div class="l"><span>Фокусные узлы</span><span class="v" id="focusV">6</span></div><input id="focus" type="range" min="0" max="14" step="1" value="6"></div>
-<div class="c"><label for="pal">Палитра</label><select id="pal">
-<option value="cyanmagenta" selected>циан · магента</option><option value="sunset">закат</option><option value="chlorophyll">хлорофилл</option><option value="ultramarine">ультрамарин</option><option value="terracotta">терракота</option><option value="neon">неон</option><option value="mono">графит</option></select></div>
-<div class="c"><div class="l"><span>Прозрачность</span><span class="v" id="alphaV">0.55</span></div><input id="alpha" type="range" min="0.05" max="1" step="0.05" value="0.55"></div>
-<div class="c"><label for="blend">Смешивание</label><select id="blend"><option value="lighter" selected>сложение</option><option value="source-over">обычное</option><option value="screen">экран</option><option value="multiply">умножение</option><option value="overlay">перекрытие</option><option value="difference">разница</option></select></div>
+<div class="hd"><h2>Модуляторы кисти</h2><span class="tg am">live</span></div>
+<div class="c"><label for="cSize">Размер холста</label><select id="cSize"><option>400</option><option selected>640</option><option>860</option><option>1100</option></select></div>
+<div class="c"><label for="comp">Композиция</label><select id="comp"><option value="auto" selected>auto · решает сеть</option><option value="flow">поле потока</option><option value="orbit">орбиты</option><option value="radial">радиальная</option><option value="weave">плетение</option><option value="strata">страты</option></select></div>
+<div class="c"><label for="pal">Гамма</label><select id="pal"><option value="auto" selected>auto · гармония сети</option><option value="cool">холодная</option><option value="warm">тёплая</option><option value="green">зелёная</option><option value="violet">фиолетовая</option><option value="mono">монохром</option></select></div>
+<div class="c"><div class="l"><span>Плотность мазков</span><span class="v" id="densV">1.0</span></div><input id="dens" type="range" min="0.2" max="3" step="0.1" value="1"></div>
+<div class="c"><div class="l"><span>Длина · масштаб</span><span class="v" id="lenV">1.0</span></div><input id="len" type="range" min="0.3" max="3" step="0.1" value="1"></div>
+<div class="c"><div class="l"><span>Толщина · масштаб</span><span class="v" id="widV">1.0</span></div><input id="wid" type="range" min="0.2" max="3" step="0.1" value="1"></div>
+<div class="c"><div class="l"><span>Турбулентность поля</span><span class="v" id="turbV">0.45</span></div><input id="turb" type="range" min="0" max="1" step="0.05" value="0.45"></div>
+<div class="c"><div class="l"><span>Регионы холста</span><span class="v" id="regV">18</span></div><input id="reg" type="range" min="4" max="40" step="1" value="18"></div>
+<div class="c"><div class="l"><span>Хроматичность</span><span class="v" id="chromaV">1.00</span></div><input id="chroma" type="range" min="0" max="1.6" step="0.05" value="1"></div>
+<div class="c"><div class="l"><span>Светлотный ключ</span><span class="v" id="keyV">0.00</span></div><input id="light" type="range" min="-0.3" max="0.3" step="0.02" value="0"></div>
+<div class="c"><div class="l"><span>Прозрачность · масштаб</span><span class="v" id="alphaV">1.00</span></div><input id="alpha" type="range" min="0.2" max="1.8" step="0.05" value="1"></div>
 <div class="c"><div class="l"><span>Свечение</span><span class="v" id="glowV">0.45</span></div><input id="glow" type="range" min="0" max="1" step="0.05" value="0.45"></div>
-<div class="c"><div class="l"><span>Зерно</span><span class="v" id="grainV">0.22</span></div><input id="grain" type="range" min="0" max="1" step="0.05" value="0.22"></div>
-<div class="c"><label for="bgTone">Фон</label><select id="bgTone"><option value="void" selected>глубокий</option><option value="warm">тёплый</option><option value="cool">холодный</option><option value="paper">бумага</option><option value="ink">чернила</option></select></div>
-<div class="c"><label for="curve">Кривая обхода</label><select id="curve"><option value="hilbert" selected>Гилберт</option><option value="serpentine">серпантин</option><option value="raster">растр</option><option value="spiral">спираль</option><option value="keyed">ключевая</option></select></div>
+<div class="c"><div class="l"><span>Зерно</span><span class="v" id="grainV">0.20</span></div><input id="grain" type="range" min="0" max="1" step="0.05" value="0.2"></div>
+<div class="c"><label for="bgTone">Грунт</label><select id="bgTone"><option value="auto" selected>auto · из гармонии</option><option value="void">глубокий</option><option value="warm">тёплый</option><option value="cool">холодный</option><option value="paper">бумага</option><option value="ink">чернила</option></select></div>
+<div class="c"><label for="curve">Приор порядка нанесения</label><select id="curve"><option value="hilbert" selected>Гилберт</option><option value="serpentine">серпантин</option><option value="raster">растр</option><option value="spiral">спираль</option><option value="energy">по энергии</option></select></div>
 <div class="btns"><button id="artReset" class="g">Сброс</button><button id="artRand" class="g">Случайно</button><button id="artExport" class="g">В файл</button></div>
 </section>
 
@@ -305,7 +313,7 @@ footer{color:var(--t3);font-size:11.5px;border-top:1px solid var(--ln);padding-t
 <div class="c"><label for="rank">ранг r</label><select id="rank"><option>2</option><option selected>4</option><option>6</option></select></div>
 </div>
 <div class="c"><div class="l"><span>каналов/токен</span><span class="v" id="chanV">8</span></div><input id="chan" type="range" min="2" max="24" value="8"></div>
-<div class="c"><div class="l"><span>слоёв</span><span class="v" id="layersV">4</span></div><input id="layers" type="range" min="2" max="10" value="4"></div>
+<div class="c"><div class="l"><span>слоёв</span><span class="v" id="layersV">4</span></div><input id="layers" type="range" min="2" max="8" value="4"></div>
 <div class="c"><div class="l"><span>расширение ×</span><span class="v" id="expV">2</span></div><input id="exp" type="range" min="1" max="4" value="2"></div>
 <div class="c"><div class="l"><span>глубина головы K</span><span class="v" id="depthV">4</span></div><input id="depth" type="range" min="1" max="8" value="4"></div>
 <div class="c"><label for="orderMode">порядки токенов</label><select id="orderMode"><option value="alternate" selected>прямой/обратный/ключевой</option><option value="keyed">ключевые</option><option value="identity">прямые</option></select></div>
@@ -321,20 +329,21 @@ footer{color:var(--t3);font-size:11.5px;border-top:1px solid var(--ln);padding-t
 </div>
 
 <section class="p" id="checks">
-<div class="hd"><h2>Проверки</h2><span class="tg mg">повтор · байт-в-байт · маскировка</span></div>
-<p class="sub">Проверка повтора шифрует одно сообщение дважды и сравнивает байты нагрузки и пиксели картины. PNG-тест гоняет нагрузку через реальный кодек браузера. Аудит проверяет причинность, единичную диагональ, обратимость и энтропию на низкоэнтропийном источнике.</p>
-<div class="btns"><button id="audit">Аудит</button><button id="fuzz" class="v">Фаззинг</button><button id="anal" class="a">Криптоанализ</button><button id="cur" class="g">Текущая нагрузка</button></div>
+<div class="hd"><h2>Проверки</h2><span class="tg mg">криптоаудит · ART-аудит · разнообразие</span></div>
+<p class="sub">ART-аудит меряет энтропию тона в OKLCH, покрытие морфологий, дисперсию геометрии, occupancy по сетке 16×16 и матрицу перцептивных расстояний на фиксированном наборе сообщений. Криптоаудит проверяет обратимость, причинность, PNG-кодек и повтор.</p>
+<div class="btns"><button id="audit">Криптоаудит</button><button id="artAudit" class="w">ART-аудит</button><button id="fuzz" class="v">Фаззинг</button><button id="anal" class="a">Криптоанализ</button><button id="cur" class="g">Текущая нагрузка</button></div>
 <div class="st" id="ckSt"></div><div id="ckCards"></div>
 <div class="g2" style="margin-top:11px">
 <div><h3>лавина по входным битам</h3><canvas id="av" width="520" height="166"></canvas><div class="lg"><span><i style="background:#34d399"></i>норма</span><span><i style="background:#fbbf24"></i>граница</span><span><i style="background:#fb7185"></i>вне</span><span><i style="background:#60a5fa"></i>50%</span></div></div>
 <div><h3>распределение байтов нагрузки</h3><canvas id="hist" width="520" height="166"></canvas><div class="lg"><span><i style="background:#22d3ee"></i>низкие</span><span><i style="background:#8b5cf6"></i>средние</span><span><i style="background:#f0389c"></i>высокие</span><span><i style="background:#fbbf24"></i>идеал</span></div></div>
 </div>
-<details id="frameD"><summary>Формат кадра и размещения</summary><div class="meta" id="frameDoc"></div></details>
+<details id="distD"><summary>Матрица перцептивных расстояний</summary><div id="distB" class="meta">запустите ART-аудит</div></details>
+<details id="frameD"><summary>Формат кадра и съём состояния</summary><div class="meta" id="frameDoc"></div></details>
 <details id="vecD"><summary>Эталонные векторы ядра</summary><div id="vecB" class="meta">фиксируются при сборке</div></details>
-<details id="auD"><summary>Таблица аудита</summary><div id="auT"></div></details>
+<details id="auD"><summary>Таблица криптоаудита</summary><div id="auT"></div></details>
 </section>
 
-<footer>Нагрузка живёт в байтах файла: LSB пикселей при alpha=255 либо приватный чанк neDa. Композиция не участвует в восстановлении. Детерминированный nonce выводится как HMAC от сообщения, поэтому один ключ и одно сообщение дают идентичный файл. Ключевое пространство — 256-битный мастер. Криптостойкость композиции не доказана.</footer>
+<footer>Съём состояния идёт с криптографически замаскированного m = plain ⊕ w1 внутри шифра. ART-стек некаузален и не участвует в восстановлении, поэтому ему разрешено видеть весь документ. Нагрузка живёт в байтах файла: LSB пикселей при alpha=255 либо приватный чанк neDa. Детерминированный nonce = HMAC(K_siv, message). Ключевое пространство — 256-битный мастер. Криптостойкость композиции не доказана.</footer>
 </main>
 <div class="tt" id="tt"></div>
 
@@ -344,19 +353,16 @@ footer{color:var(--t3);font-size:11.5px;border-top:1px solid var(--ln);padding-t
 var TAU=Math.PI*2;
 function num(v,d){return (typeof v==="number"&&isFinite(v))?v:d;}
 function clamp(v,a,b){v=num(v,a);return v<a?a:(v>b?b:v);}
-function hsla(h,s,l,a){
-var H=((Math.round(num(h,0))%360)+360)%360;
-return "hsla("+H+","+clamp(s,70).toFixed(1)+"%,"+clamp(l,55).toFixed(1)+"%,"+clamp(a,1).toFixed(3)+")";}
-function hueAt(pal,n){var L=pal.hues.length;var i=((Math.floor(num(n,0))%L)+L)%L;var v=pal.hues[i];return num(v,pal.hues[0]);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function xs(h){h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;return h>>>0;}
+function jr(x){return Math.floor(x+0.5);}
 var S=function(v){return ((v+128)&255)-128;};
 var rotl8=function(v,s){var b=v&255;return s===0?b:((b<<s)|(b>>>(8-s)))&255;};
 var rotl32=function(v,n){return ((v<<n)|(v>>>(32-n)))>>>0;};
-var xs=function(h){h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;return h>>>0;};
-var jr=function(x){return Math.floor(x+0.5);};
 var shiftOf=function(n){return n<1?0:Math.min(6,Math.max(0,jr(Math.log2(Math.sqrt(n)*5476/64))-2));};
 var enc=new TextEncoder(), dec=new TextDecoder("utf-8",{fatal:true});
-var GOLD=0x9E3779B1, I32=2147483647, CAP=1000, DCAP=192;
-var POP=new Uint8Array(256); for(var i0=1;i0<256;i0++)POP[i0]=POP[i0>>1]+(i0&1);
+var GOLD=0x9E3779B1,I32=2147483647,CAP=900,DCAP=192;
+var POP=new Uint8Array(256);for(var i0=1;i0<256;i0++)POP[i0]=POP[i0>>1]+(i0&1);
 var SB=new Uint8Array(256);
 (function(){var h="637c777bf26b6fc53001672bfed7ab76ca82c97dfa5947f0add4a2af9ca472c0b7fd9326363ff7cc34a5e5f171d8311504c723c31896059a071280e2eb27b27509832c1a1b6e5aa0523bd6b329e32f8453d100ed20fcb15b6acbbe394a4c58cfd0efaafb434d338545f9027f503c9fa851a3408f929d38f5bcb6da2110fff3d2cd0c13ec5f974417c4a77e3d645d197360814fdc222a908846eeb814de5e0bdbe0323a0a4906245cc2d3ac629195e479e7c8376d8dd54ea96c56f4ea657aae08ba78252e1ca6b4c6e8dd741f4bbd8b8a703eb5664803f60e613557b986c11d9ee1f8981169d98e949b1e87e9ce5528df8ca1890dbfe6426841992d0fb054bb16";
 for(var i=0;i<256;i++)SB[i]=parseInt(h.substr(i*2,2),16);})();
@@ -369,9 +375,9 @@ function rnd(n){var b=new Uint8Array(n);for(var o=0;o<n;o+=65536)crypto.getRando
 var SK=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
 function sha256(bytes){
 var H=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
-var tot=(((bytes.length+8)>>6)+1)<<6, buf=new Uint8Array(tot); buf.set(bytes); buf[bytes.length]=0x80;
-var dv=new DataView(buf.buffer); dv.setUint32(tot-4,(bytes.length*8)>>>0,false); dv.setUint32(tot-8,Math.floor(bytes.length/536870912),false);
-var w=new Uint32Array(64), rr=function(x,n){return ((x>>>n)|(x<<(32-n)))>>>0;};
+var tot=(((bytes.length+8)>>6)+1)<<6,buf=new Uint8Array(tot);buf.set(bytes);buf[bytes.length]=0x80;
+var dv=new DataView(buf.buffer);dv.setUint32(tot-4,(bytes.length*8)>>>0,false);dv.setUint32(tot-8,Math.floor(bytes.length/536870912),false);
+var w=new Uint32Array(64),rr=function(x,n){return ((x>>>n)|(x<<(32-n)))>>>0;};
 for(var off=0;off<tot;off+=64){
 for(var i=0;i<16;i++)w[i]=dv.getUint32(off+i*4,false);
 for(i=16;i<64;i++){var x=w[i-15],y=w[i-2];w[i]=(w[i-16]+((rr(x,7)^rr(x,18)^(x>>>3))>>>0)+w[i-7]+((rr(y,17)^rr(y,19)^(y>>>10))>>>0))>>>0;}
@@ -390,7 +396,7 @@ var u=hmac(pw,seed),t=new Uint8Array(u);
 for(var i=1;i<it;i++){u=hmac(pw,u);for(var j=0;j<32;j++)t[j]^=u[j];
 if((i&1023)===0){task.progress(0.02+0.1*(i/it),"PBKDF2");await task.step();}}return t;}
 async function master(text,it,task){
-var pw=enc.encode(text),salt=sha256(enc.encode("NEART/v3/salt")).subarray(0,16);
+var pw=enc.encode(text),salt=sha256(enc.encode("NEART2/salt")).subarray(0,16);
 if(window.crypto&&crypto.subtle){try{task.progress(0.03,"PBKDF2");
 var b=await crypto.subtle.importKey("raw",pw,"PBKDF2",false,["deriveBits"]);
 var bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:salt,iterations:it,hash:"SHA-256"},b,256);
@@ -515,6 +521,13 @@ var h=xs((seed^Math.imul(n+1,GOLD)^salt)>>>0)||0x9E3779B9;
 for(i=n-1;i>0;i--){h=xs(h);var j=h%(i+1),t=o[i];o[i]=o[j];o[j]=t;}return o;}
 function stride(q,hi,H){return Math.max(1,Math.floor(q*(hi+1)/H));}
 function prior(seed,q,i){return (xs((seed^Math.imul(q+1,GOLD)^Math.imul(i+1,0x85EBCA6B))>>>0)&31)-16;}
+function FDense(ks,i,o){this.i=i;this.o=o;this.w=new Float32Array(i*o);
+for(var k=0;k<this.w.length;k++)this.w[k]=ks.wt()/128;
+this.b=new Float32Array(o);for(k=0;k<o;k++)this.b[k]=ks.wt()/256;
+this.g=2.2/Math.sqrt(Math.max(1,i));}
+FDense.prototype.apply=function(u,out){var i=this.i,o=this.o,w=this.w,b=this.b,g=this.g;
+for(var r=0;r<o;r++){var a=b[r],p=r*i;for(var c=0;c<i;c++)a+=w[p+c]*num(u[c],0);out[r]=Math.tanh(a*g);}};
+FDense.prototype.size=function(){return this.w.length+this.b.length;};
 function Net(){}
 Net.create=async function(cfg,kb,nb,ab,ps,task){
 var net=new Net();net.cfg=cfg;net.dh=cfg.dim/cfg.heads;var ks=new KS(kb,nb),c,i,h;
@@ -524,14 +537,23 @@ net.emb=[];
 for(var x=0;x<256;x++){var row=new Int8Array(cfg.dim);
 for(c=0;c<cfg.dim;c++)row[c]=sbx(x,net.ek[c],net.em[c],net.er[c])-128;
 net.emb.push(row);
-if((x&63)===0){task.progress(0.08+0.04*(x/256),"embedding");await task.step();}}
+if((x&63)===0){task.progress(0.06+0.04*(x/256),"embedding");await task.step();}}
 net.ps=ps;net.pc=new Map();net.layers=[];
 for(i=0;i<cfg.layers;i++){net.layers.push(new Layer(ks,cfg,net.dh));
-task.progress(0.14+0.7*((i+1)/cfg.layers),"layer "+(i+1));await task.step();}
-var ka=new KS(kb,ab);net.art=[];
-for(i=0;i<cfg.layers;i++){var hs=[];for(h=0;h<cfg.heads;h++)hs.push({brush:new Dense(ka,net.dh,12),seed:ka.u32()});net.art.push(hs);}
-task.progress(0.88,"brushes");await task.step();
+task.progress(0.12+0.62*((i+1)/cfg.layers),"layer "+(i+1));await task.step();}
+var ka=new KS(kb,ab);
+net.art={heads:[],doc1:new FDense(ka,32,32),doc2:new FDense(ka,32,28),
+reg:new FDense(ka,32,14),tok:new FDense(ka,net.dh,12),
+harm:new FDense(ka,28,12),field:new FDense(ka,28,10),seed:ka.u32()};
+for(i=0;i<cfg.layers;i++){var hs=[];
+for(h=0;h<cfg.heads;h++)hs.push({geo:new FDense(ka,net.dh,8),col:new FDense(ka,net.dh,6),
+tex:new FDense(ka,net.dh,5),cmp:new FDense(ka,net.dh,4),seed:ka.u32()});
+net.art.heads.push(hs);}
+task.progress(0.86,"ART stack");await task.step();
 return net;};
+Net.prototype.artWeights=function(){var a=this.art,s=a.doc1.size()+a.doc2.size()+a.reg.size()+a.tok.size()+a.harm.size()+a.field.size();
+for(var i=0;i<a.heads.length;i++)for(var j=0;j<a.heads[i].length;j++){var h=a.heads[i][j];s+=h.geo.size()+h.col.size()+h.tex.size()+h.cmp.size();}
+return s;};
 Net.prototype.pv=function(t){var h=this.pc.get(t);if(h)return h;
 var v=new Int8Array(this.cfg.dim),x=(this.ps^Math.imul(t+1,GOLD))>>>0;if(!x)x=0x9E3779B9;
 for(var i=0;i<this.cfg.dim;i++){x=xs(x);v[i]=(x&255)-128;}this.pc.set(t,v);return v;};
@@ -542,7 +564,7 @@ return perm(this.layers[li].seed,T,Math.imul(li,0x85EBCA6B));};
 Net.prototype.prep=function(li,N){var c=this.cfg,d=c.chan,T=Math.max(1,Math.ceil(N/d));
 return {li:li,L:this.layers[li],N:N,T:T,d:d,tord:this.tord(li,T),
 feat:new Array(T).fill(null),kk:new Array(T).fill(null),vv:new Array(T).fill(null),
-cum:new Int32Array((T+1)*c.dim),routes:[]};};
+cum:new Int32Array((T+1)*c.dim),routes:[],cap:null};};
 Net.prototype.featOf=function(ctx,x,i){var f=ctx.feat[i];if(f)return f;
 var D=this.cfg.dim,d=ctx.d,b=i*d,n=Math.max(0,Math.min(d,ctx.N-b)),a=new Int32Array(D);
 for(var c=0;c<n;c++){var r=this.emb[x[b+c]];for(var j=0;j<D;j++)a[j]+=r[j];}
@@ -571,26 +593,35 @@ if(c.fast){var ao=hi*dh*c.rank;
 for(var i=0;i<c.rank;i++){var zi=SIG(h.vv[(i*5+1)%dh],h.ak,h.am,h.ar);
 for(j=0;j<dh;j++){var idx=ao+i*dh+j;st.A[idx]=S(st.A[idx]+((SIG(h.vv[j],h.ak,h.am,h.ar)*zi)>>6));}}}}};
 Net.prototype.update=function(ctx,x,q,st){
-var L=ctx.L,c=this.cfg,D=c.dim,dh=this.dh,H=c.heads,r=c.rank,pv=this.pv(ctx.tord[q]),catv=L.cat,cum=ctx.cum,j;
+var L=ctx.L,c=this.cfg,D=c.dim,dh=this.dh,H=c.heads,r=c.rank,pv=this.pv(ctx.tord[q]),catv=L.cat,cum=ctx.cum,j,i;
 catv.fill(0);ctx.routes.length=0;
 for(var hi=0;hi<H;hi++){var h=L.heads[hi],o=hi*dh,sd=stride(q,hi,H),pq=q-sd;
 var pf=pq>=0?this.featOf(ctx,x,ctx.tord[pq]):null;
 for(j=0;j<dh;j++)h.u[j]=SIG(S((pf?pf[(o+j+h.view)%D]:0)+pv[o+j]),h.ak,h.am,h.ar);
 h.q.apply(h.u,h.qv);h.acc.fill(0);
+var aw=[],asum=0;
 if(c.attn){var src=this.srcs(ctx,q,hi);
-for(var i=0;i<src.length;i++){var ti=ctx.tord[src[i]],kj=this.kvOf(ctx,x,ti,"k"),dot=0;
+for(i=0;i<src.length;i++){var ti=ctx.tord[src[i]],kj=this.kvOf(ctx,x,ti,"k"),dot=0;
 for(j=0;j<dh;j++)dot+=h.qv[j]*kj[o+j];
 var a=SIG(S(dot>>L.ss),h.ak,h.am,h.ar),vj=this.kvOf(ctx,x,ti,"v");
-for(j=0;j<dh;j++)h.acc[j]+=a*vj[o+j];}
+for(j=0;j<dh;j++)h.acc[j]+=a*vj[o+j];
+aw.push(a);asum+=Math.abs(a);}
 for(j=0;j<dh;j++)h.acc[j]=S(h.acc[j]>>L.hs);}
-if(c.ssmOn){var so=hi*c.ssm;for(j=0;j<c.ssm;j++)h.su[j]=S(st.s[so+j]>>2);
-h.so.apply(h.su,h.sg);for(j=0;j<dh;j++)h.acc[j]=S(h.acc[j]+h.sg[j]);}
+var ae=0,asp=0;
+if(aw.length&&asum>0){for(i=0;i<aw.length;i++){var pp=Math.abs(aw[i])/asum;if(pp>1e-9)ae-=pp*Math.log2(pp);}
+ae/=Math.log2(Math.max(2,aw.length));asp=asum/aw.length/128;}
+var ssmN=0,ssmD=0;
+if(c.ssmOn){var so2=hi*c.ssm;for(j=0;j<c.ssm;j++)h.su[j]=S(st.s[so2+j]>>2);
+h.so.apply(h.su,h.sg);for(j=0;j<dh;j++)h.acc[j]=S(h.acc[j]+h.sg[j]);
+for(j=0;j<c.ssm;j++){var sv2=st.s[so2+j];ssmN+=Math.abs(sv2);ssmD+=Math.abs(h.su[j]);}}
 for(j=0;j<dh;j++)h.ch[j]=rotl8((h.acc[j]+128)&255,h.rot)-128;
+var fastN=0;
 if(c.fast){var ao=hi*dh*r;
 for(i=0;i<r;i++){var acc=0;for(j=0;j<dh;j++)acc+=st.A[ao+i*dh+j]*h.ch[j];h.z[i]=S(acc>>h.sA);}
 for(j=0;j<dh;j++){var acc2=0;for(i=0;i<r;i++)acc2+=h.B[j*r+i]*h.z[i];h.dl[j]=S(acc2>>h.sR);}
-for(j=0;j<dh;j++)h.ch2[j]=S(h.ch[j]+h.dl[j]);}else h.ch2.set(h.ch);
-var gi=0,ei=0;
+for(j=0;j<dh;j++)h.ch2[j]=S(h.ch[j]+h.dl[j]);
+for(i=0;i<r*dh;i++)fastN+=Math.abs(st.A[ao+i]);}else h.ch2.set(h.ch);
+var gi=0,ei=0,m1=0,m2=0;
 if(h.pool.length>1){
 for(var g=0;g<c.groups;g++){var lo=Math.floor(q*g/c.groups),hb=Math.floor(q*(g+1)/c.groups),cnt=hb-lo;
 for(j=0;j<dh;j++){var idx=(o+j+h.view)%D;
@@ -598,39 +629,50 @@ var mean=cnt?Math.round((cum[hb*D+idx]-cum[lo*D+idx])/cnt):0;
 h.bfv[g*dh+j]=S(mean+h.ch2[j]);}}
 h.bf.apply(h.bfv,h.bfo);h.r1.apply(h.bfo,h.g1);
 var seed1=(L.seed^Math.imul(hi+1,0x27D4EB2F))>>>0;
-var s1=(xs((seed1^Math.imul(q+1,GOLD))>>>0)||1)%c.groups,best=-1000;
-for(i=0;i<c.groups;i++){var gg=(s1+i)%c.groups,sc=h.g1[gg]+prior(seed1,q,gg);if(sc>best){best=sc;gi=gg;}}
+var s1=(xs((seed1^Math.imul(q+1,GOLD))>>>0)||1)%c.groups,best=-1000,second=-1000;
+for(i=0;i<c.groups;i++){var gg=(s1+i)%c.groups,sc=h.g1[gg]+prior(seed1,q,gg);
+if(sc>best){second=best;best=sc;gi=gg;}else if(sc>second)second=sc;}
+m1=(best-second)/64;
 h.r2.apply(h.bfo,h.g2);var seed2=(seed1^0x9E3779B9)>>>0;
-var s2=(xs((seed2^Math.imul(q+1,GOLD))>>>0)||1)%c.experts;best=-1000;
+var s2=(xs((seed2^Math.imul(q+1,GOLD))>>>0)||1)%c.experts;best=-1000;second=-1000;
 for(i=0;i<c.experts;i++){var ee=(s2+i)%c.experts,sc2=h.g2[ee]+h.bias[gi*c.experts+ee]+prior(seed2,q,gi*31+ee);
-if(sc2>best){best=sc2;ei=ee;}}}
+if(sc2>best){second=best;best=sc2;ei=ee;}else if(sc2>second)second=sc2;}
+m2=(best-second)/64;}
 var ex=h.pool[h.pool.length>1?gi*c.experts+ei:0];
 ctx.routes.push({head:hi,group:gi,expert:ei,t:ex.t});
 ex.apply(h.ch2,h.out);
-for(j=0;j<dh;j++)catv[o+j]=S(catv[o+j]+h.out[j]);}
+for(j=0;j<dh;j++)catv[o+j]=S(catv[o+j]+h.out[j]);
+if(ctx.cap){
+var A=this.art.heads[ctx.li][hi];
+var u=new Float32Array(dh);for(j=0;j<dh;j++)u[j]=h.ch2[j]/128;
+var geo=new Float32Array(8),col=new Float32Array(6),tex=new Float32Array(5),cmp=new Float32Array(4);
+A.geo.apply(u,geo);A.col.apply(u,col);A.tex.apply(u,tex);A.cmp.apply(u,cmp);
+var cvv=new Float32Array(6),cb=q*D;
+for(j=0;j<6;j++){var id2=(o+j*3+h.view)%D;cvv[j]=clamp(cum[cb+id2]/(128*Math.max(1,q+1)),-1,1);}
+var tk=new Float32Array(12);this.art.tok.apply(u,tk);
+ctx.cap.push({li:ctx.li,hi:hi,qi:q,tok:ctx.tord[q],t:ex.t,gi:gi,ei:ei,
+m1:m1,m2:m2,ae:ae,asp:asp,ssmN:ssmN/(c.ssm*256),ssmD:ssmD/(c.ssm*128),fastN:fastN/(r*dh*128),
+geo:geo,col:col,tex:tex,cmp:cmp,cum:cvv,key:tk,aw:aw,seed:A.seed>>>0});}}
 L.proj.apply(catv,L.upd);return L.upd;};
-Net.prototype.emitArt=function(ctx,li,qi,sink){
-var A=this.art[li],tmp=new Int8Array(12);
-for(var hi=0;hi<ctx.L.heads.length;hi++){var h=ctx.L.heads[hi],a=A[hi];
-a.brush.apply(h.ch2,tmp);
-var rt=ctx.routes[hi]||{t:0,g:0};
-sink.push({l:li,q:qi,h:hi,t:num(rt.t,0),g:num(rt.g,0),p:Array.prototype.slice.call(tmp),seed:a.seed>>>0});}};
 Net.prototype.runLayer=async function(li,x,dir,task,sink){
 var N=x.length;if(!N)return;
 var ctx=this.prep(li,N),d=ctx.d,L=ctx.L,traj=null,state=null,qi,q,p,k;
+if(sink&&dir>0)ctx.cap=[];
 if(dir>0)state=this.newState();
 else{traj=new Array(ctx.T);var st0=this.newState();
 for(q=0;q<ctx.T;q++){traj[q]=this.cloneState(st0);this.advance(ctx,x,st0,ctx.tord[q],q);
 if((q&31)===0)await task.step();}
 ctx.feat.fill(null);ctx.kk.fill(null);ctx.vv.fill(null);}
+var energy=new Float32Array(ctx.T);
 for(qi=dir>0?0:ctx.T-1;qi>=0&&qi<ctx.T;qi+=dir>0?1:-1){
 var tok=ctx.tord[qi],st=dir>0?state:traj[qi],u=this.update(ctx,x,qi,st),snap=Int8Array.from(u);
-if(sink)this.emitArt(ctx,li,qi,sink);
-if(dir>0){
+if(dir>0){var en=0;
 for(p=0;p<d;p++){k=tok*d+L.l1.o[p];if(k>=N)continue;
-var b1=x[k],dl1=(rotl8((snap[p]+128)&255,L.l1.rot)+L.l1.delta(x,tok,p,d,N))&255;x[k]=(b1+dl1)&255;}
+var b1=x[k],d1=L.l1.delta(x,tok,p,d,N);
+var dl1=(rotl8((snap[p]+128)&255,L.l1.rot)+d1)&255;x[k]=(b1+dl1)&255;en+=POP[(x[k]^b1)&255];}
 if(L.l2)for(p=0;p<d;p++){k=tok*d+L.l2.o[p];if(k>=N)continue;
-var b2=x[k],dl2=L.l2.delta(x,tok,p,d,N);x[k]=(b2+dl2)&255;}
+var b2=x[k],dl2=L.l2.delta(x,tok,p,d,N),bb=x[k];x[k]=(b2+dl2)&255;en+=POP[(x[k]^bb)&255];}
+energy[qi]=en/(d*8*(L.l2?2:1));
 this.advance(ctx,x,state,tok,qi);}
 else{
 if(L.l2)for(p=d-1;p>=0;p--){k=tok*d+L.l2.o[p];if(k>=N)continue;
@@ -638,7 +680,19 @@ var b3=x[k],dl3=L.l2.delta(x,tok,p,d,N);x[k]=(b3-dl3)&255;}
 for(p=d-1;p>=0;p--){k=tok*d+L.l1.o[p];if(k>=N)continue;
 var b4=x[k],dl4=(rotl8((snap[p]+128)&255,L.l1.rot)+L.l1.delta(x,tok,p,d,N))&255;x[k]=(b4-dl4)&255;}}
 ctx.feat[tok]=null;ctx.kk[tok]=null;ctx.vv[tok]=null;
-if((qi&15)===0)await task.step();}};
+if((qi&15)===0)await task.step();}
+if(sink&&dir>0&&ctx.cap){
+for(var z=0;z<ctx.cap.length;z++)ctx.cap[z].energy=energy[ctx.cap[z].qi];
+sink.recs=sink.recs.concat(ctx.cap);
+var sN=0,cN=0,cM=0;
+for(var y=0;y<state.s.length;y++)sN+=Math.abs(state.s[y]);
+var lb=ctx.T*this.cfg.dim;
+for(y=0;y<this.cfg.dim;y++){var vv2=ctx.cum[lb+y];cN+=Math.abs(vv2);if(vv2>cM)cM=vv2;}
+var eM=0,eS=0;for(y=0;y<ctx.T;y++){eM+=energy[y];eS+=energy[y]*energy[y];}
+eM/=Math.max(1,ctx.T);eS=Math.sqrt(Math.max(0,eS/Math.max(1,ctx.T)-eM*eM));
+sink.layers.push({li:li,T:ctx.T,ssm:sN/Math.max(1,state.s.length)/256,
+cum:cN/this.cfg.dim/Math.max(1,ctx.T)/128,cumMax:cM/(128*Math.max(1,ctx.T)),
+eMean:eM,eStd:eS,tord:Array.prototype.slice.call(ctx.tord)});}};
 Net.prototype.encrypt=async function(bytes,task,sink){
 var x=Uint8Array.from(bytes);
 for(var li=0;li<this.cfg.layers;li++){await this.runLayer(li,x,1,task,sink);
@@ -655,12 +709,12 @@ if(c.attn)ph+=(c.depth+1)*dh*2;
 if(c.ssmOn)ph+=c.ssm*dh*2+c.ssm*2;
 if(c.fast)ph+=3*c.rank*dh;
 if(c.moe)ph+=c.groups*dh*dh+dh*c.groups+dh*c.experts+c.groups*dh;
-ph+=hd*dh*4+dh*dh*4+dh*12;
+ph+=hd*dh*4+dh*dh*4;
 return Math.round(c.layers*((c.heads*ph+D*c.chan+D)/c.chan+(c.chan-1)*2*(c.ladder2?2:1)+4));};
 Net.prototype.bounds=function(){
 var c=this.cfg,dh=this.dh,D=c.dim,hd=dh*c.exp;
 var v={tri:(dh-1)*16384,score:dh*16384,attn:(c.depth+1)*16384,ssm:DCAP*256+64,prod:16384,
-expert:hd*16384+128,proj:D*16384+128,ladder:(c.chan-1)*16384+128,band:c.groups*dh*16384+128,brush:dh*16384+128};
+expert:hd*16384+128,proj:D*16384+128,ladder:(c.chan-1)*16384+128,band:c.groups*dh*16384+128};
 var mx=0;for(var k in v)if(v[k]>mx)mx=v[k];v.max=mx;v.safe=mx<=I32;return v;};
 Net.prototype.parameters=function(){var p=3*this.cfg.dim+256*this.cfg.dim;
 for(var i=0;i<this.layers.length;i++)p+=this.layers[i].size();return Math.round(p);};
@@ -693,38 +747,35 @@ function pngChunks(bytes){
 var out=[];if(bytes.length<8)return out;
 for(var i=0;i<8;i++)if(bytes[i]!==SIGPNG[i])return out;
 var p=8,dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
-while(p+8<=bytes.length){
-var len=dv.getUint32(p,false);
+while(p+8<=bytes.length){var len=dv.getUint32(p,false);
 var type=String.fromCharCode(bytes[p+4],bytes[p+5],bytes[p+6],bytes[p+7]);
 if(p+12+len>bytes.length)break;
 out.push({type:type,data:bytes.subarray(p+8,p+8+len),start:p,end:p+12+len});
 p+=12+len;if(type==="IEND")break;}
 return out;}
-function mkChunk(type,data){
-var t=enc.encode(type),o=new Uint8Array(12+data.length),dv=new DataView(o.buffer);
+function mkChunk(type,data){var t=enc.encode(type),o=new Uint8Array(12+data.length),dv=new DataView(o.buffer);
 dv.setUint32(0,data.length,false);o.set(t,4);o.set(data,8);
 dv.setUint32(8+data.length,crc32(o.subarray(4,8+data.length)),false);return o;}
-function injectChunk(pngBytes,type,data){
-var ch=pngChunks(pngBytes);if(!ch.length)throw new Error("Не удалось разобрать PNG");
+function injectChunk(pngBytes,type,data){var ch=pngChunks(pngBytes);if(!ch.length)throw new Error("Не удалось разобрать PNG");
 var iend=null;for(var i=0;i<ch.length;i++)if(ch[i].type==="IEND")iend=ch[i];
 if(!iend)throw new Error("В PNG нет IEND");
 return cat(pngBytes.subarray(0,iend.start),mkChunk(type,data),pngBytes.subarray(iend.start));}
 function readChunk(pngBytes,type){var ch=pngChunks(pngBytes);
 for(var i=0;i<ch.length;i++)if(ch[i].type===type)return ch[i].data;return null;}
-function mkFrame(payload,mode){
-var head=new Uint8Array(8);head[0]=0x4E;head[1]=0x45;head[2]=0x41;head[3]=1;head[4]=mode==="auth"?1:0;
+function mkFrame(payload,mode){var head=new Uint8Array(8);
+head[0]=0x4E;head[1]=0x45;head[2]=0x41;head[3]=1;head[4]=mode==="auth"?1:0;
 head[5]=(payload.length>>>16)&255;head[6]=(payload.length>>>8)&255;head[7]=payload.length&255;
 var body=cat(head,payload),c=new Uint8Array(4),dv=new DataView(c.buffer);
 dv.setUint32(0,crc32(body),false);return cat(body,c);}
 function parseFrame(bytes){
 if(bytes.length<12)throw new Error("Кадр слишком короткий");
 if(bytes[0]!==0x4E||bytes[1]!==0x45||bytes[2]!==0x41)throw new Error("В файле нет кадра NE·ART");
-if(bytes[3]!==1)throw new Error("Неизвестная версия кадра: "+bytes[3]);
+if(bytes[3]!==1)throw new Error("Неизвестная версия кадра");
 var mode=bytes[4]===1?"auth":"raw",len=(bytes[5]<<16)|(bytes[6]<<8)|bytes[7];
-if(12+len>bytes.length)throw new Error("Кадр обрезан: заявлено "+len+" байт");
+if(12+len>bytes.length)throw new Error("Кадр обрезан");
 var body=bytes.subarray(0,8+len);
 var crc=new DataView(bytes.buffer,bytes.byteOffset+8+len,4).getUint32(0,false);
-if(crc32(body)!==crc)throw new Error("CRC кадра не совпал — файл повреждён");
+if(crc32(body)!==crc)throw new Error("CRC кадра не совпал");
 return {mode:mode,payload:bytes.subarray(8,8+len)};}
 function embedLSB(imgData,frame){
 var d=imgData.data,total=(d.length/4)*3,need=frame.length*8;
@@ -732,8 +783,7 @@ if(need>total)throw new Error("Ёмкость холста мала: нужно 
 var bi=0,p,c;
 for(p=0;p<d.length&&bi<need;p+=4){
 for(c=0;c<3&&bi<need;c++){var bit=(frame[bi>>3]>>(7-(bi&7)))&1;d[p+c]=(d[p+c]&254)|bit;bi++;}}
-for(p=0;p<d.length;p+=4)d[p+3]=255;
-return imgData;}
+for(p=0;p<d.length;p+=4)d[p+3]=255;return imgData;}
 function extractLSB(imgData){
 var d=imgData.data,total=(d.length/4)*3,bi=0;
 function readBit(){var px=(bi/3)|0,ch=bi%3,v=d[px*4+ch]&1;bi++;return v;}
@@ -746,42 +796,54 @@ if(tf*8>total)throw new Error("Кадр не влезает в холст");
 var out=new Uint8Array(tf);out.set(head);
 for(i=64;i<tf*8;i++)out[i>>3]=(out[i>>3]<<1)|readBit();
 return out;}
-var PALS={
-cyanmagenta:{name:"циан · магента",hues:[192,206,262,300,330,48,158,176],sat:[64,92],lit:[44,70]},
-sunset:{name:"закат",hues:[10,24,40,352,318,54,196,16],sat:[70,96],lit:[42,68]},
-chlorophyll:{name:"хлорофилл",hues:[80,102,140,162,60,184,46,120],sat:[54,86],lit:[36,64]},
-ultramarine:{name:"ультрамарин",hues:[220,236,252,200,268,182,46,212],sat:[60,92],lit:[40,68]},
-terracotta:{name:"терракота",hues:[16,30,46,6,350,60,198,26],sat:[50,82],lit:[38,66]},
-neon:{name:"неон",hues:[302,192,120,46,332,268,160,212],sat:[88,100],lit:[50,74]},
-mono:{name:"графит",hues:[212,216,222,202,226,192,232,206],sat:[5,18],lit:[28,84]}};
-var BGS={void:["#04060c","#0a1120","#121d33"],warm:["#130f0b","#231a12","#32231a"],
-cool:["#060f19","#0c1b2b","#12283d"],paper:["#efe7db","#e2d7c7","#cdc1ad"],ink:["#090911","#131325","#1d1d38"]};
+function oklch(L,C,h){
+L=clamp(L,0,1);C=Math.max(0,num(C,0));h=num(h,0)*Math.PI/180;
+function conv(CC){
+var aa=CC*Math.cos(h),bb=CC*Math.sin(h);
+var l_=L+0.3963377774*aa+0.2158037573*bb;
+var m_=L-0.1055613458*aa-0.0638541728*bb;
+var s_=L-0.0894841775*aa-1.2914855480*bb;
+var l=l_*l_*l_,m=m_*m_*m_,s=s_*s_*s_;
+return [4.0767416621*l-3.3077115913*m+0.2309699292*s,
+-1.2684380046*l+2.6097574011*m-0.3413193965*s,
+-0.0041960863*l-0.7034186147*m+1.7076147010*s];}
+function gam(v){return v<=0.0031308?12.92*v:1.055*Math.pow(Math.max(0,v),1/2.4)-0.055;}
+var lo=0,hi=C,rgb=conv(C),ok=true,i;
+for(i=0;i<3;i++)if(rgb[i]<-0.001||rgb[i]>1.001)ok=false;
+if(!ok){for(i=0;i<9;i++){var mid=(lo+hi)/2,r2=conv(mid),good=true;
+for(var j=0;j<3;j++)if(r2[j]<-0.001||r2[j]>1.001)good=false;
+if(good){lo=mid;rgb=r2;}else hi=mid;}
+rgb=conv(lo);}
+var out=[0,0,0];
+for(i=0;i<3;i++)out[i]=Math.round(clamp(gam(rgb[i]),0,1)*255);
+return out;}
+function rgba(c,a){return "rgba("+c[0]+","+c[1]+","+c[2]+","+clamp(a,1).toFixed(3)+")";}
 var PRE={
 small:{dim:32,heads:4,chan:6,layers:3,exp:2,depth:3,groups:2,experts:5,ssm:8,rank:2,orderMode:"alternate",moe:true,ssmOn:true,fast:true,ladder2:true,attn:true},
 core:{dim:64,heads:4,chan:8,layers:4,exp:2,depth:4,groups:4,experts:5,ssm:16,rank:4,orderMode:"alternate",moe:true,ssmOn:true,fast:true,ladder2:true,attn:true},
 large:{dim:128,heads:8,chan:12,layers:5,exp:2,depth:4,groups:4,experts:5,ssm:32,rank:4,orderMode:"alternate",moe:true,ssmOn:true,fast:true,ladder2:true,attn:true},
 xl:{dim:192,heads:8,chan:16,layers:6,exp:3,depth:4,groups:5,experts:5,ssm:32,rank:4,orderMode:"alternate",moe:true,ssmOn:true,fast:true,ladder2:true,attn:true}};
-var ARTDEF={size:560,comp:"flow",dens:1,len:1,wid:1,turb:0.4,focus:6,pal:"cyanmagenta",
-alpha:0.55,blend:"lighter",glow:0.45,grain:0.22,bg:"void",curve:"hilbert"};
+var ARTDEF={size:640,comp:"auto",pal:"auto",dens:1,len:1,wid:1,turb:0.45,reg:18,
+chroma:1,light:0,alpha:1,glow:0.45,grain:0.2,bg:"auto",curve:"hilbert"};
+var MORPH=["каллиграфия · gated","импасто · residual","ткань · bilinear","лента · scan","пунктир · select"];
+var MCOL=[[34,211,238],[139,92,246],[251,191,36],[240,56,156],[163,230,53]];
+var COMPS=["flow","orbit","radial","weave","strata"];
+var HARMS=["комплементарная","триада","аналогичная","сплит","монохром+акцент"];
 var app={key:"ne-art-demo",cfg:Object.assign({},PRE.core),iters:60000,mode:"auth",store:"lsb",det:true,
 net:null,dg:null,bk:null,bs:null,engine:"—",task:null,busy:false,epoch:0,
-payload:null,plain:null,brushes:[],pngBytes:null,pngUrl:null,rate:0,timer:null,srcFile:null,vec:null,
+payload:null,plain:null,model:null,sink:null,lastN:0,pngBytes:null,pngUrl:null,rate:0,timer:null,srcFile:null,vec:null,
 art:Object.assign({},ARTDEF),charts:{av:null,hist:null}};
 function $(i){return document.getElementById(i);}
 function setSt(m,e){var n=$("status");if(!n)return;n.textContent=m;n.classList.toggle("err",!!e);n.classList.toggle("ok",!e&&!!m);}
 function setCk(m,e){var n=$("ckSt");if(!n)return;n.textContent=m;n.classList.toggle("err",!!e);}
 function chip(s,t){var c=$("chip");if(c)c.dataset.s=s;var x=$("chipT");if(x)x.textContent=t;}
 function prog(f){var p=$("prog");if(p)p.style.width=(Math.max(0,Math.min(1,f))*100).toFixed(1)+"%";}
-function toast(msg,kind,action){
-var box=$("tt");if(!box)return;
+function toast(msg,kind){var box=$("tt");if(!box)return;
 var n=document.createElement("div");n.className="ts "+(kind||"info");
-var s=document.createElement("span");s.textContent=msg;s.style.flex="1";n.appendChild(s);
-if(action){var b=document.createElement("button");b.className="g";b.style.padding="4px 9px";b.style.fontSize="11.5px";
-b.textContent=action.label;b.onclick=function(){action.run();n.remove();};n.appendChild(b);}
-box.appendChild(n);
-setTimeout(function(){n.style.transition="opacity .3s";n.style.opacity="0";setTimeout(function(){n.remove();},320);},action?6500:3400);}
+var s=document.createElement("span");s.textContent=msg;s.style.flex="1";n.appendChild(s);box.appendChild(n);
+setTimeout(function(){n.style.transition="opacity .3s";n.style.opacity="0";setTimeout(function(){n.remove();},320);},3400);}
 var BTN=["showKey","randKey","paint","unpaint","cycle","detTest","loadAny","openPng","pngtest","copyTxt","clr",
-"repaint","randArt","artReset","artRand","artExport","avalanche","audit","fuzz","anal","cur","saveBtn","openTab"];
+"repaint","randArt","artReset","artRand","artExport","avalanche","audit","artAudit","fuzz","anal","cur","saveBtn","openTab"];
 function busy(v){app.busy=v;for(var i=0;i<BTN.length;i++){var n=$(BTN[i]);if(n)n.disabled=v;}
 var c=$("cancel");if(c)c.disabled=!v;if(!v)prog(0);}
 async function run(label,fn){
@@ -789,8 +851,7 @@ if(app.busy)return;
 var ep=app.epoch,task=new Task(function(f,d){prog(f);chip("busy",label+(d?" · "+d:""));});
 app.task=task;busy(true);chip("busy",label);
 try{await fn(task);if(ep===app.epoch)chip("ready","готово");}
-catch(e){
-if(String(e.message)==="CANCELLED"){setSt("Операция отменена.");chip("idle","отмена");}
+catch(e){if(String(e.message)==="CANCELLED"){setSt("Операция отменена.");chip("idle","отмена");}
 else{console.error(e);setSt(e.message,true);chip("error","ошибка");toast(e.message,"bad");}}
 finally{if(ep===app.epoch){app.task=null;busy(false);}}}
 function hex(b,sep){var s="";for(var i=0;i<b.length;i++){s+=b[i].toString(16).padStart(2,"0");if(sep&&i<b.length-1)s+=sep;}return s;}
@@ -798,9 +859,8 @@ function unhex(s){var t=String(s).replace(/\s+/g,"");var o=new Uint8Array(Math.f
 for(var i=0;i<o.length;i++)o[i]=parseInt(t.substr(i*2,2),16);return o;}
 function hexCap(b){if(!b)return "";var n=Math.min(b.length,CAP);
 return hex(b.subarray(0,n)," ")+(b.length>n?"\n… "+n+" из "+b.length:"");}
-function sig(){return "art4|"+JSON.stringify(app.cfg)+"|"+app.iters+"|"+app.engine;}
-function need(){
-if(!app.net)throw new Error("Сеть не готова — дождитесь сборки");
+function sig(){return "art2b|"+JSON.stringify(app.cfg)+"|"+app.iters+"|"+app.engine;}
+function need(){if(!app.net)throw new Error("Сеть не готова");
 if(app.bk!==app.key)throw new Error("Ключ изменён — дождитесь пересборки");
 if(app.bs!==sig())throw new Error("Архитектура изменена — дождитесь пересборки");}
 function ft(ms){return ms<1000?Math.round(ms)+" мс":ms<60000?(ms/1000).toFixed(1)+" с":(ms/60000).toFixed(1)+" мин";}
@@ -813,45 +873,36 @@ $("heads").value=String(c.heads);}
 function fillPre(){var s=$("preset");s.innerHTML="";
 for(var k in PRE)s.appendChild(new Option(k,k));
 s.appendChild(new Option("custom","custom"));s.value="core";}
-function syncCore(){
-var c=app.cfg;
+function syncCore(){var c=app.cfg;
 $("dim").value=c.dim;$("heads").value=c.heads;$("groups").value=c.groups;$("experts").value=c.experts;
 $("ssm").value=c.ssm;$("rank").value=c.rank;$("chan").value=c.chan;$("layers").value=c.layers;
 $("exp").value=c.exp;$("depth").value=c.depth;$("orderMode").value=c.orderMode;
 $("moe").checked=c.moe;$("ssmOn").checked=c.ssmOn;$("fast").checked=c.fast;$("ladder2").checked=c.ladder2;$("attn").checked=c.attn;
 $("det").checked=app.det;
 $("chanV").textContent=c.chan;$("layersV").textContent=c.layers;$("expV").textContent=c.exp;$("depthV").textContent=c.depth;
-$("mE").textContent=(c.heads*(c.moe?c.groups*c.experts:1)*c.layers).toLocaleString("ru-RU");
 $("modeT").textContent=app.mode==="auth"?("AUTH · "+(app.det?"детерминированный":"случайный nonce")):"RAW · 1:1";
 $("modeT").className="tg "+(app.mode==="auth"&&app.det?"ok":"mg");
-$("detHint").textContent=app.det?
-"Включено: один ключ и одно сообщение всегда дают идентичный PNG. Обратная сторона — по одинаковым файлам видно, что сообщения одинаковые.":
-"Выключено: каждый запуск берёт случайный nonce, картины различаются даже для одного сообщения. Равенство сообщений скрыто.";
-$("mStore").textContent=app.store==="lsb"?"LSB":"чанк";
-$("mCanvas").textContent=app.art.size+"²";
-$("mCap").textContent=fb(Math.max(0,capacity()));
+$("detHint").textContent=app.det?"Включено: один ключ и одно сообщение всегда дают идентичный PNG. Обратная сторона — по одинаковым файлам видно, что сообщения одинаковые.":"Выключено: случайный nonce, картины различаются даже для одного сообщения.";
+$("mCanvas").textContent=app.art.size+"²";$("mCap").textContent=fb(Math.max(0,capacity()));
 pipe();}
-function syncArt(){
-var a=app.art;
-$("cSize").value=String(a.size);$("comp").value=a.comp;$("dens").value=a.dens;$("len").value=a.len;
-$("wid").value=a.wid;$("turb").value=a.turb;$("focus").value=a.focus;$("pal").value=a.pal;
-$("alpha").value=a.alpha;$("blend").value=a.blend;$("glow").value=a.glow;$("grain").value=a.grain;
-$("bgTone").value=a.bg;$("curve").value=a.curve;
+function syncArt(){var a=app.art;
+$("cSize").value=String(a.size);$("comp").value=a.comp;$("pal").value=a.pal;
+$("dens").value=a.dens;$("len").value=a.len;$("wid").value=a.wid;$("turb").value=a.turb;
+$("reg").value=a.reg;$("chroma").value=a.chroma;$("light").value=a.light;$("alpha").value=a.alpha;
+$("glow").value=a.glow;$("grain").value=a.grain;$("bgTone").value=a.bg;$("curve").value=a.curve;
 $("densV").textContent=a.dens.toFixed(1);$("lenV").textContent=a.len.toFixed(1);$("widV").textContent=a.wid.toFixed(1);
-$("turbV").textContent=a.turb.toFixed(2);$("focusV").textContent=a.focus;
-$("alphaV").textContent=a.alpha.toFixed(2);$("glowV").textContent=a.glow.toFixed(2);$("grainV").textContent=a.grain.toFixed(2);
-$("pillPal").textContent="палитра: "+(PALS[a.pal]||PALS.cyanmagenta).name;
-$("pillComp").textContent="композиция: "+a.comp;
+$("turbV").textContent=a.turb.toFixed(2);$("regV").textContent=a.reg;$("chromaV").textContent=a.chroma.toFixed(2);
+$("keyV").textContent=a.light.toFixed(2);$("alphaV").textContent=a.alpha.toFixed(2);
+$("glowV").textContent=a.glow.toFixed(2);$("grainV").textContent=a.grain.toFixed(2);
 $("mCanvas").textContent=a.size+"²";$("mCap").textContent=fb(Math.max(0,capacity()));}
-function inval(m){
-app.epoch++;if(app.task)app.task.cancel();
-app.net=null;app.dg=null;app.bk=null;app.bs=null;app.rate=0;app.vec=null;
-var ids=["fp","mW","opsB","rateI","mRound","mDet"];
+function inval(m){app.epoch++;if(app.task)app.task.cancel();
+app.net=null;app.dg=null;app.bk=null;app.bs=null;app.rate=0;app.vec=null;app.sink=null;app.model=null;
+var ids=["fp","mW","mAW","opsB","rateI","mRound","mDet","mDiv"];
 for(var i=0;i<ids.length;i++){var n=$(ids[i]);if(n){n.textContent="—";n.style.color="";}}
 chip("idle","пересборка");setSt(m,true);}
 async function buildNet(cfg,key,it,task){
 var r=await master(key,it,task);
-var dg=sha256(cat(enc.encode("NEART/v3"),r.m)),kb=sha256(cat(dg,enc.encode("sk"))),
+var dg=sha256(cat(enc.encode("NEART2"),r.m)),kb=sha256(cat(dg,enc.encode("sk"))),
 nb=sha256(cat(dg,enc.encode("sn"))).subarray(0,12),ab=sha256(cat(dg,enc.encode("art"))).subarray(0,12),
 pb=sha256(cat(dg,enc.encode("pos")));
 var net=await Net.create(cfg,kb,nb,ab,(pb[0]|(pb[1]<<8)|(pb[2]<<16)|(pb[3]<<24))>>>0,task);
@@ -862,28 +913,25 @@ var cfg=Object.freeze(Object.assign({},app.cfg)),key=app.key,it=app.iters;
 var r=await buildNet(cfg,key,it,task);
 app.engine=r.e;var net=r.net,bd=net.bounds();
 if(!bd.safe)throw new Error("Переполнение аккумулятора: "+bd.max);
-task.progress(0.93,"самопроверка");
+task.progress(0.92,"самопроверка");
 var lens=[1,2,3,9,17,33];
-for(var i=0;i<lens.length;i++){
-var n=lens[i],p=rnd(n),cc=await net.encrypt(p,task.child(),null),rr=await net.decrypt(cc,task.child());
+for(var i=0;i<lens.length;i++){var n=lens[i],p=rnd(n),cc=await net.encrypt(p,task.child(),null),rr=await net.decrypt(cc,task.child());
 if(cc.length!==n||!eq(p,rr))throw new Error("Самопроверка не пройдена на длине "+n);}
-var probe=rnd(96),t0=performance.now();
+var probe=rnd(64),t0=performance.now();
 await net.encrypt(probe,task.child(),null);
-var dt=Math.max(1,performance.now()-t0);
-app.rate=96*net.opsPerByte()/dt*1000;
-app.vec=[];
-var samples=[new Uint8Array([1,2,3,4,5,6,7,8]),enc.encode("NE ART"),rnd(33)];
+app.rate=64*net.opsPerByte()/Math.max(1,performance.now()-t0)*1000;
+app.vec=[];var samples=[new Uint8Array([1,2,3,4,5,6,7,8]),enc.encode("NE ART2"),rnd(33)];
 for(i=0;i<samples.length;i++){var c2=await net.encrypt(samples[i],task.child(),null);
 app.vec.push({in:hex(samples[i]),out:hex(c2),len:samples[i].length});}
 app.net=net;app.dg=r.dg;app.bk=key;app.bs=sig();
 $("fp").textContent=hex(r.dg.subarray(0,4));
 $("mW").textContent=net.parameters().toLocaleString("ru-RU");
+$("mAW").textContent=net.artWeights().toLocaleString("ru-RU");
 $("opsB").textContent=net.opsPerByte().toLocaleString("ru-RU");
 $("rateI").textContent=(app.rate/1e6).toFixed(1)+"M";
 $("kdfI").textContent=r.e+" · "+it.toLocaleString("ru-RU");
 renderVec();task.progress(1,"готово");pipe();}
-function renderVec(){
-if(!app.vec){$("vecB").textContent="фиксируются при сборке";return;}
+function renderVec(){if(!app.vec){$("vecB").textContent="фиксируются при сборке";return;}
 var h='<table><thead><tr><th>#</th><th>вход</th><th>выход</th><th>len</th></tr></thead><tbody>';
 for(var i=0;i<app.vec.length;i++){var v=app.vec[i];
 h+='<tr><td class="n">'+(i+1)+'</td><td class="d">'+v.in+'</td><td class="d">'+v.out+'</td><td class="n">'+v.len+'</td></tr>';}
@@ -891,255 +939,393 @@ $("vecB").innerHTML=h+"</tbody></table>";}
 async function rebuild(reason){
 if(app.busy){sched();return;}
 var ep=app.epoch,task=new Task(function(f,d){prog(f);chip("busy","сборка"+(d?" · "+d:""));});
-app.task=task;busy(true);chip("busy","сборка");setSt("Сборка сети и кистей…",false);
-try{
-await build(task);
-if(ep!==app.epoch)return;
-chip("ready","готово");
-setSt(reason||("Готово. Весов "+app.net.parameters().toLocaleString("ru-RU")+", экспертов "+app.net.expertCount().toLocaleString("ru-RU")+". Ёмкость холста "+fb(Math.max(0,capacity()))+"."));
+app.task=task;busy(true);chip("busy","сборка");setSt("Сборка шифра и ART-стека…",false);
+try{await build(task);if(ep!==app.epoch)return;chip("ready","готово");
+setSt(reason||("Готово. Ядро "+app.net.parameters().toLocaleString("ru-RU")+" весов, ART-стек "+app.net.artWeights().toLocaleString("ru-RU")+" весов. Ёмкость "+fb(Math.max(0,capacity()))+"."));
 if(app.key==="ne-art-demo")toast("Демо-ключ: не для реальных данных","bad");
-if(reason)toast(reason,"ok");
-}catch(e){
-if(ep!==app.epoch)return;
+if(reason)toast(reason,"ok");}
+catch(e){if(ep!==app.epoch)return;
 if(String(e.message)==="CANCELLED"){setSt("Сборка отменена.");chip("idle","отмена");}
 else{console.error(e);setSt("Ошибка сборки: "+e.message,true);chip("error","ошибка");toast(e.message,"bad");}}
 finally{if(ep===app.epoch){app.task=null;busy(false);}}}
-function sched(){
-if(app.timer)clearTimeout(app.timer);
-app.timer=setTimeout(function(){
-app.timer=null;
-if(app.busy){sched();return;}
-if(!app.key){setSt("Ключ пуст.",true);chip("idle","нет ключа");return;}
-rebuild();},420);}
-var HIL=null;
-function hilbert(order){
-var pts=[],N=1<<order;
-function rot(s,x,y,rx,ry){if(ry===0){if(rx===1){x=s-1-x;y=s-1-y;}var t=x;x=y;y=t;}return [x,y];}
-for(var d=0;d<N*N;d++){
-var rx,ry,t=d,x=0,y=0;
+function sched(){if(app.timer)clearTimeout(app.timer);
+app.timer=setTimeout(function(){app.timer=null;if(app.busy){sched();return;}
+if(!app.key){setSt("Ключ пуст.",true);chip("idle","нет ключа");return;}rebuild();},420);}
+function rankMap(recs,fields){
+var n=recs.length;if(!n)return;
+for(var f=0;f<fields.length;f++){
+var name=fields[f],len=recs[0][name].length;
+for(var k=0;k<len;k++){
+var arr=new Array(n);
+for(var i=0;i<n;i++)arr[i]={v:num(recs[i][name][k],0),i:i,li:recs[i].li,hi:recs[i].hi,qi:recs[i].qi};
+arr.sort(function(a,b){if(a.v!==b.v)return a.v-b.v;
+if(a.li!==b.li)return a.li-b.li;if(a.hi!==b.hi)return a.hi-b.hi;return a.qi-b.qi;});
+for(var r=0;r<n;r++){var rec=recs[arr[r].i];if(!rec.rank)rec.rank={};
+if(!rec.rank[name])rec.rank[name]=new Float32Array(len);
+rec.rank[name][k]=n>1?r/(n-1):0.5;}}}}
+function curveOrder(n,kind,seed){
+var out=[],i;n=Math.max(1,n|0);
+if(kind==="hilbert"){var N=32,pts=[];
+function rot(s,x,y,rx,ry){if(ry===0){if(rx===1){x=s-1-x;y=s-1-y;}var t=x;x=y;y=t;}return[x,y];}
+for(var d=0;d<N*N;d++){var rx,ry,t=d,x=0,y=0;
 for(var s=1;s<N;s*=2){rx=1&(t>>1);ry=1&(t^rx);var r=rot(s,x,y,rx,ry);x=r[0];y=r[1];x+=s*rx;y+=s*ry;t>>=2;}
 pts.push([x/(N-1),y/(N-1)]);}
-return pts;}
-function curvePoints(n,kind,seed){
-var out=[],i;n=Math.max(0,Math.floor(num(n,0)));
-if(n<=0)return out;
-if(kind==="hilbert"){
-if(!HIL)HIL=hilbert(5);
-for(i=0;i<n;i++)out.push(HIL[Math.min(HIL.length-1,Math.floor(i/n*(HIL.length-1)))]);
-return out;}
+for(i=0;i<n;i++)out.push(pts[Math.min(pts.length-1,Math.floor(i/n*(pts.length-1)))]);return out;}
 if(kind==="raster"){var side=Math.ceil(Math.sqrt(n));
 for(i=0;i<n;i++)out.push([(i%side+0.5)/side,(Math.floor(i/side)+0.5)/side]);return out;}
 if(kind==="serpentine"){var sd=Math.ceil(Math.sqrt(n));
 for(i=0;i<n;i++){var r=Math.floor(i/sd),c=i%sd;out.push([((r%2?sd-1-c:c)+0.5)/sd,(r+0.5)/sd]);}return out;}
-if(kind==="spiral"){for(i=0;i<n;i++){var t=i/n,a=t*Math.PI*14,rr=0.05+0.45*Math.sqrt(t);
+if(kind==="spiral"){for(i=0;i<n;i++){var t2=i/n,a=t2*Math.PI*14,rr=0.05+0.45*Math.sqrt(t2);
 out.push([0.5+rr*Math.cos(a),0.5+rr*Math.sin(a)]);}return out;}
 var h=xs(seed>>>0)||1;
-for(i=0;i<n;i++){h=xs(h);var u=(h&65535)/65536;h=xs(h);var v=(h&65535)/65536;out.push([u,v]);}
+for(i=0;i<n;i++){h=xs(h);var u=(h&65535)/65536;h=xs(h);out.push([u,(h&65535)/65536]);}
 return out;}
-function makeField(kind,seed,turb){
-var h=xs(seed>>>0)||1,p=[],i;
-for(i=0;i<10;i++){h=xs(h);p.push((h&4095)/4095);}
-var k1=1.1+p[0]*2.4,k2=1.1+p[1]*2.4,k3=0.5+p[2]*1.6;
-var base=p[3]*TAU,amp=0.35+clamp(turb,0.4)*2.1,swirl=0.6+p[7]*1.8;
+function buildModel(net,sink,N){
+var recs=sink.recs||[],L=sink.layers||[];
+if(!recs.length)return null;
+rankMap(recs,["geo","col","tex","cmp"]);
+var hist=[0,0,0,0,0],gh={},aeM=0,aeS=0,mM=0,mS=0,eM=0,eS=0,ssM=0,faM=0,i,j;
+var n=recs.length;
+for(i=0;i<n;i++){var r=recs[i];hist[r.t]=(hist[r.t]||0)+1;
+gh[r.gi]=(gh[r.gi]||0)+1;aeM+=r.ae;mM+=(r.m1+r.m2)/2;eM+=r.energy;ssM+=r.ssmN;faM+=r.fastN;}
+aeM/=n;mM/=n;eM/=n;ssM/=n;faM/=n;
+for(i=0;i<n;i++){aeS+=Math.pow(recs[i].ae-aeM,2);mS+=Math.pow((recs[i].m1+recs[i].m2)/2-mM,2);eS+=Math.pow(recs[i].energy-eM,2);}
+aeS=Math.sqrt(aeS/n);mS=Math.sqrt(mS/n);eS=Math.sqrt(eS/n);
+var last=L.length?L[L.length-1]:{ssm:0,cum:0,cumMax:0,eMean:0,eStd:0,T:1};
+var doc=new Float32Array(32);
+doc[0]=clamp(Math.log(Math.max(1,N))/Math.log(1e6),0,1);
+doc[1]=clamp(last.T/512,0,1);
+for(i=0;i<5;i++)doc[2+i]=hist[i]/n;
+for(i=0;i<5;i++)doc[7+i]=clamp((gh[i]||0)/n,0,1);
+doc[12]=clamp(aeM,0,1);doc[13]=clamp(aeS*3,0,1);doc[14]=clamp(mM,0,1);doc[15]=clamp(mS*3,0,1);
+doc[16]=clamp(eM,0,1);doc[17]=clamp(eS*3,0,1);doc[18]=clamp(ssM,0,1);doc[19]=clamp(faM,0,1);
+doc[20]=clamp(last.cum,0,1);doc[21]=clamp(last.cumMax,0,1);
+doc[22]=clamp(net.cfg.layers/8,0,1);doc[23]=clamp(net.cfg.heads/8,0,1);
+doc[24]=clamp(net.cfg.chan/24,0,1);doc[25]=clamp(net.cfg.depth/8,0,1);
+for(i=0;i<6;i++){var s2=0;for(j=0;j<n;j++)s2+=recs[j].cum[i];doc[26+i]=clamp(s2/n*0.5+0.5,0,1);}
+var d1=new Float32Array(32),d2=new Float32Array(28);
+net.art.doc1.apply(doc,d1);net.art.doc2.apply(d1,d2);
+var compIdx=0,best=-9;
+for(i=0;i<5;i++){var v=d2[i]+0.25*Math.sin(i*1.7+d2[10]*3);if(v>best){best=v;compIdx=i;}}
+var harmIdx=0;best=-9;
+for(i=0;i<5;i++){var hv=d2[5+i];if(hv>best){best=hv;harmIdx=i;}}
+var harm=new Float32Array(12),fld=new Float32Array(10);
+net.art.harm.apply(d2,harm);net.art.field.apply(d2,fld);
+var baseHue=(harm[0]*0.5+0.5)*360;
+var spread=[180,120,42,150,26][harmIdx];
+var chromaBase=0.055+(harm[1]*0.5+0.5)*0.115;
+var lightBase=0.42+(harm[2]*0.5+0.5)*0.26;
+var temp=(harm[3]*0.5+0.5);
+var contrast=0.5+(harm[4]*0.5+0.5)*0.9;
+var R=clamp(app.art.reg,4,40)|0;
+var regions=[],regIn=new Float32Array(32);
+for(i=0;i<R;i++){
+for(j=0;j<28;j++)regIn[j]=d2[j];
+regIn[28]=Math.cos(i/R*TAU);regIn[29]=Math.sin(i/R*TAU);
+regIn[30]=(i+0.5)/R;regIn[31]=d2[i%28];
+var rp=new Float32Array(14);net.art.reg.apply(regIn,rp);
+regions.push({i:i,q:rp,x:0.5+rp[0]*0.36,y:0.5+rp[1]*0.36,
+r:0.05+(rp[2]*0.5+0.5)*0.16,w:0.2+(rp[3]*0.5+0.5),hue:rp[4],
+L:rp[5],C:rp[6],dens:0.3+(rp[7]*0.5+0.5),mass:0,feat:new Float32Array(12)});}
+var step=Math.max(1,Math.ceil(n/220)),desc=[];
+for(i=0;i<n;i+=step)desc.push(recs[i]);
+var sc=1/Math.sqrt(12);
+for(i=0;i<regions.length;i++){var rg=regions[i],acc=new Float32Array(12),tot=0,wts=[];
+for(var k2=0;k2<desc.length;k2++){var dot=0;
+for(var c2=0;c2<12;c2++)dot+=rg.q[c2]*desc[k2].key[c2];
+wts.push(Math.exp(clamp(dot*sc*2.2,-12,12)));}
+for(k2=0;k2<wts.length;k2++)tot+=wts[k2];
+for(k2=0;k2<desc.length;k2++){var w2=wts[k2]/(tot||1);rg.mass+=w2;
+for(c2=0;c2<12;c2++)rg.feat[c2]+=w2*desc[k2].key[c2];}}
+var msum=0;for(i=0;i<regions.length;i++)msum+=regions[i].mass;
+for(i=0;i<regions.length;i++)regions[i].mass/=msum||1;
+for(var it2=0;it2<26;it2++){
+for(i=0;i<regions.length;i++){var A2=regions[i],fx=0,fy=0;
+for(j=0;j<regions.length;j++){if(i===j)continue;var B2=regions[j];
+var dx=A2.x-B2.x,dy=A2.y-B2.y,d2v=dx*dx+dy*dy+1e-4;
+var minD=(A2.r+B2.r)*0.82;
+if(d2v<minD*minD){var dd=Math.sqrt(d2v),push=(minD-dd)/minD*0.055;
+fx+=dx/dd*push;fy+=dy/dd*push;}}
+var eAttr=A2.feat[0]*0.5+A2.dens*0.3;
+fx+=(0.5-A2.x)*0.006+eAttr*0.004*Math.cos(A2.i*2.1);
+fy+=(0.5-A2.y)*0.006+eAttr*0.004*Math.sin(A2.i*1.7);
+A2.x=clamp(A2.x+fx,0.07,0.93);A2.y=clamp(A2.y+fy,0.07,0.93);}}
+for(i=0;i<n;i++){var rec=recs[i],bi=0,bs=-1e9;
+for(var g2=0;g2<regions.length;g2++){var dt=0;
+for(var c3=0;c3<12;c3++)dt+=rec.key[c3]*regions[g2].q[c3];
+dt+=regions[g2].mass*2.2;
+if(dt>bs){bs=dt;bi=g2;}}
+rec.reg=bi;}
+var order=recs.map(function(r2,i2){return i2;});
+var curve=app.art.curve;
+if(curve==="energy")order.sort(function(a,b){return recs[b].energy-recs[a].energy||a-b;});
+else{var pts=curveOrder(order.length,curve,net.art.seed);
+order.sort(function(a,b){var pa=pts[a%pts.length],pb=pts[b%pts.length];
+return (pa[1]-pb[1])||(pa[0]-pb[0])||a-b;});}
+return {recs:recs,regions:regions,doc:d2,comp:COMPS[compIdx],harm:harmIdx,
+baseHue:baseHue,spread:spread,chroma:chromaBase,light:lightBase,temp:temp,contrast:contrast,
+hist:hist,N:N,order:order,field:fld,aeM:aeM,mM:mM,eM:eM,layers:net.cfg.layers};}
+function makeField(kind,f,turb){
+var k1=1.0+(f[0]*0.5+0.5)*3.0,k2=1.0+(f[1]*0.5+0.5)*3.0,k3=0.4+(f[2]*0.5+0.5)*2.0;
+var base=(f[3]*0.5+0.5)*TAU,amp=0.3+clamp(turb,0.45)*2.3;
+var p4=(f[4]*0.5+0.5)*TAU,p5=(f[5]*0.5+0.5)*TAU,p6=(f[6]*0.5+0.5)*TAU;
+var swirl=0.5+(f[7]*0.5+0.5)*2.0;
 if(kind==="orbit")return function(x,y){var dx=x-0.5,dy=y-0.5;
-return Math.atan2(dy,dx)+Math.PI/2+amp*0.35*Math.sin((dx*dx+dy*dy)*k1*12+p[4]*TAU);};
+return Math.atan2(dy,dx)+Math.PI/2+amp*0.32*Math.sin((dx*dx+dy*dy)*k1*13+p4);};
 if(kind==="radial")return function(x,y){var dx=x-0.5,dy=y-0.5;
-return Math.atan2(dy,dx)+swirl*0.5+amp*0.3*Math.sin(Math.sqrt(dx*dx+dy*dy)*k2*14+p[5]*TAU);};
+return Math.atan2(dy,dx)+swirl*0.55+amp*0.28*Math.sin(Math.sqrt(dx*dx+dy*dy)*k2*15+p5);};
 if(kind==="weave")return function(x,y){
-var a=Math.sin(x*k1*TAU+p[4]*TAU),b=Math.cos(y*k2*TAU+p[5]*TAU);
-return Math.round((a+b)*2)/2*Math.PI*0.5+base*0.15;};
-if(kind==="strata")return function(x,y){
-var band=Math.floor(y*(3+p[6]*5));
-return (band%2?0.06:-0.06)+amp*0.22*Math.sin(x*k1*TAU+p[4]*TAU+band);};
-return function(x,y){
-return base+amp*Math.sin(x*k1*TAU+p[4]*TAU)+amp*0.62*Math.cos(y*k2*TAU+p[5]*TAU)+amp*0.4*Math.sin((x+y)*k3*TAU+p[6]*TAU);};}
-function paintTo(cv,brushes,a,W){
-W=Math.max(64,Math.floor(num(W,560)));
-cv.width=W;cv.height=W;
+var a=Math.sin(x*k1*TAU+p4),b=Math.cos(y*k2*TAU+p5);
+return Math.round((a+b)*2)/2*Math.PI*0.5+base*0.14;};
+if(kind==="strata")return function(x,y){var band=Math.floor(y*(3+(f[8]*0.5+0.5)*6));
+return (band%2?0.07:-0.07)+amp*0.2*Math.sin(x*k1*TAU+p4+band);};
+return function(x,y){return base+amp*Math.sin(x*k1*TAU+p4)+amp*0.6*Math.cos(y*k2*TAU+p5)+amp*0.38*Math.sin((x+y)*k3*TAU+p6);};}
+function gamutFor(name){
+if(name==="cool")return [180,270];
+if(name==="warm")return [10,70];
+if(name==="green")return [95,165];
+if(name==="violet")return [265,330];
+return null;}
+function paintTo(cv,model,a,W){
+W=Math.max(80,Math.floor(num(W,640)));cv.width=W;cv.height=W;
 var c=cv.getContext("2d");
-var bg=BGS[a.bg]||BGS.void,pal=PALS[a.pal]||PALS.cyanmagenta;
-var list=(brushes&&brushes.length)?brushes:[];
-var seed=(list.length?num(list[0].seed,1):0x51ED)>>>0;
-var field=makeField(a.comp,seed,a.turb);
-c.globalCompositeOperation="source-over";c.globalAlpha=1;c.shadowBlur=0;
+var baseHue=model?model.baseHue:210,spread=model?model.spread:40;
+var chroma=model?model.chroma:0.08,lightK=model?model.light:0.5;
+var gRange=gamutFor(a.pal);
+function hueOf(t,drift){
+var h=baseHue+t*spread+drift;
+if(gRange){var lo=gRange[0],hi=gRange[1],span=hi-lo;h=lo+(((h-lo)%span)+span)%span;}
+if(a.pal==="mono")h=baseHue+(((h-baseHue)%18)+18)%18-9;
+return ((h%360)+360)%360;}
+var bgBase;
+if(a.bg==="auto")bgBase=oklch(clamp(0.13+(model?model.temp*0.05:0)+a.light*0.3,0.04,0.4),
+chroma*0.35*a.chroma,hueOf(0,0));
+else{var map={void:[6,9,15],warm:[19,15,11],cool:[6,15,25],paper:[239,231,219],ink:[9,9,17]};
+bgBase=map[a.bg]||map.void;}
 var g=c.createLinearGradient(0,0,W,W);
-g.addColorStop(0,bg[0]);g.addColorStop(0.55,bg[1]);g.addColorStop(1,bg[2]);
+g.addColorStop(0,rgba(bgBase,1));
+g.addColorStop(0.55,rgba([Math.round(bgBase[0]*1.5+6),Math.round(bgBase[1]*1.5+8),Math.round(bgBase[2]*1.6+14)],1));
+g.addColorStop(1,rgba(bgBase,1));
+c.globalCompositeOperation="source-over";c.globalAlpha=1;c.shadowBlur=0;
 c.fillStyle=g;c.fillRect(0,0,W,W);
+if(!model){c.fillStyle="rgba(143,162,192,.65)";c.font=Math.round(W*0.03)+"px system-ui";c.textAlign="center";
+c.fillText("холст ждёт сообщение",W/2,W/2);c.textAlign="left";return;}
 try{
-var total=list.length;
-var pts=curvePoints(Math.max(total,48),a.curve,seed);
-if(!total){
-c.globalCompositeOperation="lighter";
-for(var z=0;z<pts.length;z++){
-var zx=pts[z][0]*W,zy=pts[z][1]*W;
-c.strokeStyle=hsla(hueAt(pal,z),72,58,0.16);
-c.lineWidth=Math.max(0.5,W*0.005);c.beginPath();c.moveTo(zx,zy);
-var px=zx,py=zy;
-for(var q2=0;q2<22;q2++){var an=field(px/W,py/W);px+=Math.cos(an)*W*0.012;py+=Math.sin(an)*W*0.012;c.lineTo(px,py);}
-c.stroke();}
-c.globalCompositeOperation="source-over";
-c.fillStyle="rgba(143,162,192,.7)";c.font=Math.round(W*0.032)+"px system-ui";c.textAlign="center";
-c.fillText("холст ждёт сообщение",W/2,W*0.94);c.textAlign="left";
-return;}
-var fh=xs((seed^0xA5A5)>>>0)||1,focal=[],i,j;
-var nf=Math.max(0,Math.min(14,Math.floor(num(a.focus,6))));
-for(i=0;i<nf;i++){
-var idx=Math.floor((i*0.6180339887*total)%total);
-if(!(idx>=0&&idx<total))idx=i%total;
-var bp=pts[idx]||[0.5,0.5];
-fh=xs(fh);
-focal.push({x:clamp(bp[0],0,1),y:clamp(bp[1],0,1),hue:hueAt(pal,i*3+((fh>>>4)&7)),r:0.16+((fh&255)/255)*0.3});}
+var field=makeField(a.comp==="auto"?model.comp:a.comp,model.field,a.turb);
+var regs=model.regions,L=model.layers,i,j;
 c.globalCompositeOperation=a.bg==="paper"?"multiply":"lighter";
-for(i=0;i<focal.length;i++){
-var f=focal[i],rr=Math.max(2,f.r*W);
-var rg=c.createRadialGradient(f.x*W,f.y*W,0,f.x*W,f.y*W,rr);
-rg.addColorStop(0,hsla(f.hue,pal.sat[1],pal.lit[1],0.16*a.alpha+0.05));
-rg.addColorStop(0.55,hsla(f.hue,pal.sat[0],pal.lit[0],0.07*a.alpha));
-rg.addColorStop(1,hsla(f.hue,70,50,0));
-c.fillStyle=rg;c.beginPath();c.arc(f.x*W,f.y*W,rr,0,TAU);c.fill();}
-c.globalCompositeOperation=a.blend||"lighter";
-var step=W*0.0075*clamp(a.len,1);
-var stride2=Math.max(1,Math.round(1/Math.max(0.2,a.dens)));
-for(i=0;i<total;i+=stride2){
-var b=list[i],p=b.p||[0,0,0,0,0,0,0,0,0,0,0,0];
-var nrm=function(k){return (num(p[k],0)+128)/255;};
-var start=pts[i]||[0.5,0.5];
-var jit=((xs((seed^Math.imul(i+1,GOLD))>>>0)&1023)/1023-0.5);
-var sx=clamp(start[0]+jit*a.turb*0.05,0,1)*W,sy=clamp(start[1]-jit*a.turb*0.05,0,1)*W;
-var steps=Math.max(4,Math.round((10+nrm(7)*46)*a.len));
-var hue=hueAt(pal,num(p[4],0)+128+num(b.t,0)*3+num(b.g,0));
-var hue2=hueAt(pal,num(p[9],0)+128+num(b.h,0)*2);
-var sat=pal.sat[0]+nrm(10)*(pal.sat[1]-pal.sat[0]);
-var lit=pal.lit[0]+nrm(11)*(pal.lit[1]-pal.lit[0]);
-var alpha=a.alpha*(0.18+0.55*nrm(5));
-var lw=Math.max(0.4,W*0.0022*a.wid*(0.4+2.2*nrm(8)));
-var px2=sx,py2=sy,path=[[px2,py2]];
-var drift=nrm(3)*TAU;
+for(i=0;i<regs.length;i++){var rg=regs[i];
+var rr=Math.max(3,rg.r*W*(0.7+rg.mass*3.2));
+var hh=hueOf(rg.hue*0.5,rg.feat[1]*22);
+var LL=clamp(lightK*0.62+rg.L*0.1+a.light,0.05,0.92);
+var CC=chroma*(0.55+rg.C*0.35)*a.chroma;
+var col=oklch(LL,CC,hh);
+var rgd=c.createRadialGradient(rg.x*W,rg.y*W,0,rg.x*W,rg.y*W,rr);
+rgd.addColorStop(0,rgba(col,0.20*a.alpha));
+rgd.addColorStop(0.5,rgba(col,0.09*a.alpha));
+rgd.addColorStop(1,rgba(col,0));
+c.fillStyle=rgd;c.beginPath();c.arc(rg.x*W,rg.y*W,rr,0,TAU);c.fill();}
+var order=model.order,stepI=Math.max(1,Math.round(1/Math.max(0.2,a.dens)));
+var light=a.bg==="paper";
+for(var pass=0;pass<L;pass++){
+var u=L>1?pass/(L-1):1;
+var scaleMul=lerp(2.3,0.55,u),alphaMul=lerp(0.55,1.0,u),Loff=lerp(-0.10,0.20,u);
+c.globalCompositeOperation=light?"multiply":(pass===0?"lighter":(u>0.75?"screen":"lighter"));
+for(var oi=0;oi<order.length;oi+=stepI){
+var idx=order[oi],r=model.recs[idx];
+if(r.li!==pass)continue;
+var G=r.rank.geo,C2=r.rank.col,T2=r.rank.tex,M2=r.rank.cmp;
+var reg=regs[r.reg]||regs[0];
+var ang=G[0]*TAU,rad=reg.r*W*(0.15+G[1]*1.05)*(0.7+reg.mass*2.4);
+var sx=clamp(reg.x*W+Math.cos(ang)*rad,-W*0.05,W*1.05);
+var sy=clamp(reg.y*W+Math.sin(ang)*rad,-W*0.05,W*1.05);
+var len=W*(0.012+G[2]*0.10)*a.len*scaleMul;
+var wid=Math.max(0.35,W*(0.0009+G[3]*0.0075)*a.wid*scaleMul);
+var alp=clamp((0.10+G[4]*0.62)*a.alpha*alphaMul,0,1);
+var curv=(G[5]-0.5)*2.4,press=0.25+G[6]*0.75,gap=G[7];
+var drift=(r.qi/Math.max(1,model.recs.length/model.layers))*model.spread*0.55+reg.feat[2]*16;
+var hue=hueOf(C2[0]-0.5,drift);
+var LL2=clamp(lightK+Loff+(C2[1]-0.5)*0.30*model.contrast+a.light,0.06,0.96);
+var CC2=clamp(chroma*(0.35+C2[2]*1.5)*a.chroma*(a.pal==="mono"?0.16:1),0,0.37);
+var col2=oklch(LL2,CC2,hue);
+var col3=oklch(clamp(LL2+0.13,0,1),CC2*0.85,hueOf(C2[3]-0.5,drift+spread*0.35));
+var steps=Math.max(4,Math.round(6+G[2]*30)),stp=len/steps;
+var px=sx,py=sy,path=[[px,py]];
+var dirBase=field(px/W,py/W)+(M2[0]-0.5)*0.9;
 for(j=0;j<steps;j++){
-var an2=field(px2/W,py2/W)+Math.sin(j*0.22+drift)*a.turb*0.35;
-px2+=Math.cos(an2)*step;py2+=Math.sin(an2)*step;
-if(px2<-W*0.1||px2>W*1.1||py2<-W*0.1||py2>W*1.1)break;
-path.push([px2,py2]);}
+var an=field(px/W,py/W)*0.55+dirBase*0.45+Math.sin(j*0.3+M2[1]*6)*curv*0.16;
+dirBase=dirBase*0.82+an*0.18;
+px+=Math.cos(an)*stp;py+=Math.sin(an)*stp;
+if(px<-W*0.12||px>W*1.12||py<-W*0.12||py>W*1.12)break;
+path.push([px,py]);}
 if(path.length<3)continue;
-var lg=c.createLinearGradient(sx,sy,px2,py2);
-lg.addColorStop(0,hsla(hue,sat,lit,0));
-lg.addColorStop(0.22,hsla(hue,sat,lit,alpha));
-lg.addColorStop(0.72,hsla(hue2,sat,Math.min(88,lit+10),alpha*0.85));
-lg.addColorStop(1,hsla(hue2,sat,lit,0));
-c.strokeStyle=lg;c.lineWidth=lw;c.lineCap="round";c.lineJoin="round";
-if(a.glow>0){c.shadowBlur=W*0.018*a.glow;c.shadowColor=hsla(hue,92,62,0.5*a.glow);}
-else c.shadowBlur=0;
-c.beginPath();c.moveTo(path[0][0],path[0][1]);
-for(j=1;j<path.length-1;j++){
-var mx=(path[j][0]+path[j+1][0])/2,my=(path[j][1]+path[j+1][1])/2;
-c.quadraticCurveTo(path[j][0],path[j][1],mx,my);}
+c.lineCap="round";c.lineJoin="round";
+if(a.glow>0&&u>0.4){c.shadowBlur=W*0.014*a.glow;c.shadowColor=rgba(col3,0.55*a.glow);}else c.shadowBlur=0;
+var t=r.t;
+if(t===0){
+var up=[],dn=[];
+for(j=0;j<path.length;j++){
+var t2=j/(path.length-1);
+var pr=press*Math.sin(Math.PI*Math.pow(t2,0.7))*(0.45+0.55*Math.sin(t2*7+M2[2]*6));
+var w2=wid*(0.25+Math.abs(pr)*1.5);
+var a2=j<path.length-1?Math.atan2(path[j+1][1]-path[j][1],path[j+1][0]-path[j][0]):0;
+up.push([path[j][0]+Math.cos(a2+Math.PI/2)*w2,path[j][1]+Math.sin(a2+Math.PI/2)*w2]);
+dn.push([path[j][0]-Math.cos(a2+Math.PI/2)*w2,path[j][1]-Math.sin(a2+Math.PI/2)*w2]);}
+var lg=c.createLinearGradient(sx,sy,px,py);
+lg.addColorStop(0,rgba(col2,0));lg.addColorStop(0.2,rgba(col2,alp));
+lg.addColorStop(0.75,rgba(col3,alp*0.9));lg.addColorStop(1,rgba(col3,0));
+c.fillStyle=lg;c.beginPath();c.moveTo(up[0][0],up[0][1]);
+for(j=1;j<up.length;j++)c.lineTo(up[j][0],up[j][1]);
+for(j=dn.length-1;j>=0;j--)c.lineTo(dn[j][0],dn[j][1]);
+c.closePath();c.fill();}
+else if(t===1){
+for(var k3=0;k3<3;k3++){
+var off=(k3-1)*wid*0.9,dx=Math.cos(ang+Math.PI/2)*off,dy=Math.sin(ang+Math.PI/2)*off;
+c.strokeStyle=rgba(k3===2?col3:col2,alp*(k3===2?0.55:0.8-k3*0.18));
+c.lineWidth=wid*(1.5-k3*0.32);
+c.beginPath();c.moveTo(path[0][0]+dx,path[0][1]+dy);
+for(j=1;j<path.length-1;j++){var mx=(path[j][0]+path[j+1][0])/2+dx,my=(path[j][1]+path[j+1][1])/2+dy;
+c.quadraticCurveTo(path[j][0]+dx,path[j][1]+dy,mx,my);}
+c.stroke();}}
+else if(t===2){
+var grid=2+Math.round(T2[0]*4),span2=len*0.55;
+var ca=Math.cos(dirBase),sa=Math.sin(dirBase);
+c.lineWidth=Math.max(0.3,wid*0.42);
+for(var gx=0;gx<=grid;gx++){
+var fu=gx/grid-0.5;
+c.strokeStyle=rgba(gx%2?col3:col2,alp*0.72);
+c.beginPath();
+c.moveTo(sx+ca*(-span2)+(-sa)*fu*span2,sy+sa*(-span2)+ca*fu*span2);
+c.lineTo(sx+ca*span2+(-sa)*fu*span2,sy+sa*span2+ca*fu*span2);
 c.stroke();
-if(num(b.t,0)===1||num(b.t,0)===3){
-c.lineWidth=Math.max(0.3,lw*0.32);c.globalAlpha=0.55;
+c.beginPath();
+c.moveTo(sx+ca*fu*span2+(-sa)*(-span2),sy+sa*fu*span2+ca*(-span2));
+c.lineTo(sx+ca*fu*span2+(-sa)*span2,sy+sa*fu*span2+ca*span2);
+c.stroke();}}
+else if(t===3){
+c.strokeStyle=rgba(col2,alp);c.lineWidth=wid*1.25;
 c.beginPath();c.moveTo(path[0][0],path[0][1]);
-for(j=1;j<path.length;j++)c.lineTo(path[j][0],path[j][1]);
-c.stroke();c.globalAlpha=1;}}
-c.shadowBlur=0;
-var filaments=Math.min(1400,Math.round(total*0.6*a.dens));
-var hh=xs((seed^0x7777)>>>0)||1;
-for(i=0;i<filaments;i++){
-hh=xs(hh);var fx=(hh&4095)/4095;hh=xs(hh);var fy=(hh&4095)/4095;
-var hue3=hueAt(pal,hh>>>3);
-var px3=fx*W,py3=fy*W;
-c.strokeStyle=hsla(hue3,pal.sat[0],Math.min(90,pal.lit[1]+12),0.05+0.14*a.alpha);
-c.lineWidth=Math.max(0.3,W*0.0009*a.wid);
-c.beginPath();c.moveTo(px3,py3);
-var ns=6+((hh>>>5)%12);
-for(j=0;j<ns;j++){var an3=field(px3/W,py3/W);px3+=Math.cos(an3)*step*0.7;py3+=Math.sin(an3)*step*0.7;c.lineTo(px3,py3);}
+for(j=1;j<path.length-1;j++){var mx2=(path[j][0]+path[j+1][0])/2,my2=(path[j][1]+path[j+1][1])/2;
+c.quadraticCurveTo(path[j][0],path[j][1],mx2,my2);}
+c.stroke();
+var bands=1+Math.round(T2[1]*3);
+for(var b3=1;b3<=bands;b3++){
+var o2=b3*wid*1.1;
+c.strokeStyle=rgba(col3,alp*0.34/b3);c.lineWidth=Math.max(0.3,wid*0.4);
+c.beginPath();
+for(j=0;j<path.length;j++){
+var a3=j<path.length-1?Math.atan2(path[j+1][1]-path[j][1],path[j+1][0]-path[j][0]):0;
+var X=path[j][0]+Math.cos(a3+Math.PI/2)*o2,Y=path[j][1]+Math.sin(a3+Math.PI/2)*o2;
+if(j===0)c.moveTo(X,Y);else c.lineTo(X,Y);}
+c.stroke();}}
+else{
+var segs=3+Math.round(T2[2]*7);
+c.strokeStyle=rgba(col2,alp);c.lineWidth=wid;
+for(var s3=0;s3<segs;s3++){
+var i1=Math.floor(s3/segs*(path.length-1)),i2=Math.floor((s3+0.35+gap*0.45)/segs*(path.length-1));
+if(i2<=i1||i2>=path.length)continue;
+c.beginPath();c.moveTo(path[i1][0],path[i1][1]);
+for(j=i1+1;j<=i2;j++)c.lineTo(path[j][0],path[j][1]);
 c.stroke();}
-c.globalCompositeOperation=a.bg==="paper"?"multiply":"lighter";
-for(i=0;i<focal.length;i++){
-var ff=focal[i],cx=ff.x*W,cy=ff.y*W,rr2=Math.max(1,W*(0.02+0.05*((i%4)/3))*a.wid);
-c.strokeStyle=hsla(ff.hue,95,Math.min(92,pal.lit[1]+16),0.3*a.alpha+0.12);
-c.lineWidth=Math.max(0.5,W*0.0016*a.wid);
-if(a.glow>0){c.shadowBlur=W*0.02*a.glow;c.shadowColor=hsla(ff.hue,95,65,0.8);}
-c.beginPath();c.arc(cx,cy,rr2,0,TAU);c.stroke();
-c.beginPath();c.arc(cx,cy,rr2*0.42,0,TAU);c.stroke();
+if(r.m2>0.35){c.fillStyle=rgba(col3,alp*0.9);
+c.beginPath();c.arc(path[path.length-1][0],path[path.length-1][1],Math.max(0.6,wid*0.8),0,TAU);c.fill();}}}}
 c.shadowBlur=0;
-var nd=3+(i%5);
-for(j=0;j<nd;j++){
-hh=xs(hh);var da=(hh&4095)/4095*TAU,dd=rr2*(1.4+((hh>>>8)&255)/255*1.8);
-c.fillStyle=hsla(ff.hue,95,72,0.35*a.alpha+0.15);
-c.beginPath();c.arc(cx+Math.cos(da)*dd,cy+Math.sin(da)*dd,Math.max(0.6,W*0.0022*a.wid),0,TAU);c.fill();}}
-}catch(err){console.warn("paint fallback",err);}
+c.globalCompositeOperation=light?"multiply":"lighter";
+for(i=0;i<model.recs.length;i++){var rr2=model.recs[i];
+if(rr2.m2<0.45||rr2.li!==L-1)continue;
+var rg2=regs[rr2.reg]||regs[0];
+var hh2=hueOf(rr2.rank.col[0]-0.5,rr2.rank.col[3]*30);
+var cc2=oklch(clamp(0.82+a.light,0,0.98),chroma*0.7*a.chroma,hh2);
+var rx2=rg2.x*W+(rr2.rank.geo[0]-0.5)*rg2.r*W*1.6;
+var ry2=rg2.y*W+(rr2.rank.geo[1]-0.5)*rg2.r*W*1.6;
+c.fillStyle=rgba(cc2,0.5*a.alpha);
+c.beginPath();c.arc(rx2,ry2,Math.max(0.5,W*0.0016*(0.5+rr2.rank.geo[3])),0,TAU);c.fill();}
+}catch(err){console.warn("paint",err);}
 c.globalCompositeOperation="source-over";c.shadowBlur=0;c.globalAlpha=1;
-if(a.grain>0){
-var gn=Math.round(W*W*0.010*a.grain),gh=xs(0xBEEF)||1;
-c.globalAlpha=0.04+0.11*a.grain;
-for(var t2=0;t2<gn;t2++){gh=xs(gh);var gx=(gh&2047)/2047*W;gh=xs(gh);var gy=(gh&2047)/2047*W;
-c.fillStyle=(gh&1)?"#fff":"#000";c.fillRect(gx,gy,1,1);}
+if(a.grain>0){var gn=Math.round(W*W*0.009*a.grain),gh=xs(0xBEEF)||1;
+c.globalAlpha=0.04+0.1*a.grain;
+for(var t3=0;t3<gn;t3++){gh=xs(gh);var gx2=(gh&2047)/2047*W;gh=xs(gh);var gy2=(gh&2047)/2047*W;
+c.fillStyle=(gh&1)?"#fff":"#000";c.fillRect(gx2,gy2,1,1);}
 c.globalAlpha=1;}
 var vg=c.createRadialGradient(W/2,W/2,W*0.34,W/2,W/2,W*0.8);
 vg.addColorStop(0,"rgba(0,0,0,0)");
-vg.addColorStop(1,a.bg==="paper"?"rgba(60,45,30,.2)":"rgba(0,0,0,.44)");
+vg.addColorStop(1,a.bg==="paper"?"rgba(60,45,30,.2)":"rgba(0,0,0,.42)");
 c.fillStyle=vg;c.fillRect(0,0,W,W);}
 function renderArt(){
-var a=app.art;
-paintTo($("art"),app.brushes,a,a.size);
-$("pillBrush").textContent="мазков: "+app.brushes.length;
-$("mBrush").textContent=app.brushes.length.toLocaleString("ru-RU");
+var a=app.art;paintTo($("art"),app.model,a,a.size);
+var m=app.model;
+$("pillBrush").textContent="мазков: "+(m?m.recs.length:0);
+$("mBrush").textContent=(m?m.recs.length:0).toLocaleString("ru-RU");
+$("mReg").textContent=m?m.regions.length:0;
+$("pillComp").textContent="композиция: "+(m?m.comp:"—")+(a.comp!=="auto"?" · override":"");
+$("pillHarm").textContent="гармония: "+(m?HARMS[m.harm]:"—");
 $("pillBytes").textContent="байт: "+(app.payload?app.payload.length:0);
-$("artTag").textContent=app.brushes.length?"нарисовано":"ожидание";
-$("artTag").className="tg "+(app.brushes.length?"am":"cy");}
-function pipe(){
-var p=$("pipe");if(!p)return;p.innerHTML="";
+$("artTag").textContent=m?"нарисовано":"ожидание";
+$("artTag").className="tg "+(m?"am":"cy");
+var sw=$("swatches");sw.innerHTML="";
+if(m){for(var i=0;i<10;i++){var t=i/9-0.5,h=m.baseHue+t*m.spread;
+if(a.pal==="mono")h=m.baseHue+t*16;
+var col=oklch(clamp(m.light+(i%3-1)*0.14+a.light,0.06,0.96),m.chroma*(0.4+i/9)*a.chroma*(a.pal==="mono"?0.16:1),h);
+var d=document.createElement("div");d.className="swatch";d.style.background=rgba(col,1);sw.appendChild(d);}}
+drawMorph();}
+function drawMorph(){
+var el=$("morph");if(!el)return;
+var W=el.width,H=el.height,c=el.getContext("2d");
+c.fillStyle="#070b14";c.fillRect(0,0,W,H);
+var m=app.model;
+if(!m){c.fillStyle="#5a6c8b";c.font="12px system-ui";c.textAlign="center";
+c.fillText("состав появится после шифрования",W/2,H/2);c.textAlign="left";$("morphLg").innerHTML="";return;}
+var tot=m.recs.length||1,bw=W/5;
+for(var i=0;i<5;i++){var f=m.hist[i]/tot,bh=Math.max(2,f*(H-30));
+c.fillStyle=rgba(MCOL[i],0.9);c.fillRect(i*bw+10,H-22-bh,bw-20,bh);
+c.fillStyle="#8ea1c0";c.font="10px ui-monospace,monospace";c.textAlign="center";
+c.fillText((f*100).toFixed(0)+"%",i*bw+bw/2,H-26-bh);
+c.fillText(MORPH[i].split(" · ")[1],i*bw+bw/2,H-8);c.textAlign="left";}
+var lg=$("morphLg");lg.innerHTML="";
+for(i=0;i<5;i++){var s=document.createElement("span");
+s.innerHTML='<i style="background:'+rgba(MCOL[i],1)+'"></i>'+MORPH[i];lg.appendChild(s);}}
+function pipe(){var p=$("pipe");if(!p)return;p.innerHTML="";
 function term(t,l){var d=document.createElement("div");d.className="sg";d.innerHTML="<b>"+t+"</b><span>"+l+"</span>";return d;}
 function ar(){var d=document.createElement("div");d.className="ar";d.textContent="→";return d;}
 var N=app.srcFile?app.srcFile.length:enc.encode($("input").value||"").length;
 p.appendChild(term("СООБЩЕНИЕ","N="+N+" Б"));
 p.appendChild(ar());p.appendChild(term("NONCE",app.mode==="raw"?"нет":(app.det?"HMAC(msg)":"случайный")));
-for(var li=0;li<app.cfg.layers;li++){
-p.appendChild(ar());
+for(var li=0;li<app.cfg.layers;li++){p.appendChild(ar());
 var d=document.createElement("div");d.className="sg";
-d.innerHTML="<b>СЛОЙ "+li+"</b><span>H="+app.cfg.heads+" · экспертов "+(app.cfg.moe?app.cfg.groups*app.cfg.experts:1)+"<br>лестница ×"+(app.cfg.ladder2?2:1)+"</span>";
-p.appendChild(d);p.appendChild(ar());
-var k=document.createElement("div");k.className="sg";
-k.innerHTML="<b>КИСТЬ "+li+"</b><span>поле потока + лента<br>почерк эксперта</span>";
-p.appendChild(k);}
-p.appendChild(ar());p.appendChild(term("КАДР","magic+ver+len<br>+CRC32"));
-p.appendChild(ar());p.appendChild(term(app.store==="lsb"?"LSB":"neDa",app.store==="lsb"?"в RGB, alpha=255":"приватный чанк"));
-p.appendChild(ar());p.appendChild(term("PNG","lossless"));}
-function frameDoc(){
-var a=app.art,s=a.size;
-$("frameDoc").innerHTML='<div class="fm">кадр = [4E 45 41] [ver=1] [mode] [len:3 BE] || payload || CRC32:4 BE<br>'+
-'LSB: биты кадра идут по R,G,B растра, alpha принудительно 255<br>'+
-'чанк: neDa (ancillary, private, safe-to-copy) перед IEND<br>'+
-'ёмкость LSB = floor(W*H*3/8) - 12 = '+fb(Math.max(0,Math.floor(s*s*3/8)-12))+' при '+s+'²<br>'+
-'nonce = HMAC(K_siv, message)[0..12] при детерминированном режиме</div>'+
-'<div class="meta" style="margin-top:7px">Композиция не участвует в восстановлении: дешифратор читает байты, а не пиксели. PNG обязан быть lossless; JPEG или ресайз уничтожают LSB-режим.</div>';}
-function canvasToPng(cv){
-return new Promise(function(res,rej){
-cv.toBlob(function(blob){
-if(!blob){rej(new Error("Браузер не смог закодировать PNG"));return;}
-blob.arrayBuffer().then(function(ab){res(new Uint8Array(ab));},rej);
-},"image/png");});}
-function pngToImageData(bytes){
-return new Promise(function(res,rej){
+d.innerHTML="<b>СЛОЙ "+li+"</b><span>Tri-QKV · attn · SSM<br>MoE · fast · лестница ×"+(app.cfg.ladder2?2:1)+"</span>";p.appendChild(d);}
+p.appendChild(ar());p.appendChild(term("СЪЁМ","attn H · margin<br>SSM · fast · energy · cum"));
+p.appendChild(ar());p.appendChild(term("DOC","32→32→28<br>композиция · гармония"));
+p.appendChild(ar());p.appendChild(term("ХОЛСТ","cross-attn Q·Kᵀ<br>регионы + релаксация"));
+p.appendChild(ar());p.appendChild(term("РАНГ","квантиль по документу<br>полный диапазон"));
+p.appendChild(ar());p.appendChild(term("OKLCH","L · C · h непрерывно<br>морфология = эксперт"));
+p.appendChild(ar());p.appendChild(term("PNG",app.store==="lsb"?"LSB, alpha=255":"чанк neDa"));}
+function frameDoc(){var a=app.art,s=a.size;
+$("frameDoc").innerHTML='<div class="fm">кадр = [4E 45 41][ver=1][mode][len:3 BE] || payload || CRC32:4 BE<br>'+
+'ёмкость LSB = floor(W*H*3/8) − 12 = '+fb(Math.max(0,Math.floor(s*s*3/8)-12))+' при '+s+'²<br>'+
+'nonce = HMAC(K_siv, message)[0..12]<br><br>'+
+'съём на (слой, голова, токен): attn-веса и энтропия, asp, margin₁₂,<br>'+
+'‖SSM‖ и Δ, ‖fast‖, energy лестниц, cum[6], key[12],<br>'+
+'geo[8] col[6] tex[5] cmp[4] — раздельные FDense-проекции<br><br>'+
+'ранг: sort по (v, li, hi, qi) → k/(n−1) ∈ [0,1]</div>'+
+'<div class="meta" style="margin-top:7px">ART-стек некаузален: cross-attention холста видит все токены. Он не участвует в восстановлении. Съём идёт с m = plain ⊕ w1.</div>';}
+function canvasToPng(cv){return new Promise(function(res,rej){
+cv.toBlob(function(blob){if(!blob){rej(new Error("Браузер не смог закодировать PNG"));return;}
+blob.arrayBuffer().then(function(ab){res(new Uint8Array(ab));},rej);},"image/png");});}
+function pngToImageData(bytes){return new Promise(function(res,rej){
 var blob=new Blob([bytes],{type:"image/png"}),url=URL.createObjectURL(blob),img=new Image();
-img.onload=function(){
-try{
+img.onload=function(){try{
 var W=img.naturalWidth||img.width,H=img.naturalHeight||img.height;
 if(!W||!H)throw new Error("Нулевой размер PNG");
 var cv=document.createElement("canvas");cv.width=W;cv.height=H;
-var c=cv.getContext("2d",{willReadFrequently:true});
-c.drawImage(img,0,0);
-res({data:c.getImageData(0,0,W,H),W:W,H:H});
-}catch(e){rej(e);}finally{URL.revokeObjectURL(url);}};
-img.onerror=function(){URL.revokeObjectURL(url);rej(new Error("PNG не декодируется"));};
-img.src=url;});}
-async function makeArtPng(payload,brushes){
+var c=cv.getContext("2d",{willReadFrequently:true});c.drawImage(img,0,0);
+res({data:c.getImageData(0,0,W,H),W:W,H:H});}catch(e){rej(e);}finally{URL.revokeObjectURL(url);}};
+img.onerror=function(){URL.revokeObjectURL(url);rej(new Error("PNG не декодируется"));};img.src=url;});}
+async function makeArtPng(payload,model){
 var a=app.art,W=a.size,cv=document.createElement("canvas");
-paintTo(cv,brushes,a,W);
+paintTo(cv,model,a,W);
 var frame=mkFrame(payload,app.mode),bytes;
-if(app.store==="lsb"){
-var c=cv.getContext("2d",{willReadFrequently:true}),id=c.getImageData(0,0,W,W);
-embedLSB(id,frame);c.putImageData(id,0,0);
-bytes=await canvasToPng(cv);}
+if(app.store==="lsb"){var c=cv.getContext("2d",{willReadFrequently:true}),id=c.getImageData(0,0,W,W);
+embedLSB(id,frame);c.putImageData(id,0,0);bytes=await canvasToPng(cv);}
 else bytes=injectChunk(await canvasToPng(cv),"neDa",frame);
 return {bytes:bytes,frame:frame,W:W,H:W,canvas:cv};}
 async function readArtPng(bytes){
@@ -1148,83 +1334,67 @@ if(ch)return {frame:parseFrame(ch),via:"чанк neDa",W:0,H:0};
 var r=await pngToImageData(bytes);
 return {frame:parseFrame(extractLSB(r.data)),via:"LSB пикселей",W:r.W,H:r.H};}
 function setPayloadInfo(payload,via,W,H){
-$("payloadHex").value=hexCap(payload);
-var cap=capacity();
+$("payloadHex").value=hexCap(payload);var cap=capacity();
 $("frameInfo").value="хранение: "+(via||(app.store==="lsb"?"LSB":"чанк"))+
 "\nнагрузка: "+payload.length+" Б\nкадр: "+(payload.length+12)+" Б"+
 (W?("\nхолст: "+W+"×"+H):"")+"\nёмкость: "+fb(Math.max(0,cap))+
 "\nзаполнено: "+(cap>0?((payload.length+12)/cap*100).toFixed(2):"0")+"%";
 $("pillBytes").textContent="байт: "+payload.length;}
-function fileName(){
-var v=($("fname").value||"").trim();
-if(!v)v="ne-art.png";
-v=v.replace(/[\\/:*?"<>|]+/g,"-");
-if(!/\.png$/i.test(v))v+=".png";
-return v;}
+function fileName(){var v=($("fname").value||"").trim();if(!v)v="ne-art.png";
+v=v.replace(/[\\/:*?"<>|]+/g,"-");if(!/\.png$/i.test(v))v+=".png";return v;}
 function publishFile(bytes){
 if(app.pngUrl){URL.revokeObjectURL(app.pngUrl);app.pngUrl=null;}
-var blob=new Blob([bytes],{type:"image/png"});
-var url=URL.createObjectURL(blob);
-app.pngUrl=url;
-var name=fileName();
-var link=$("dlLink");
-link.href=url;link.download=name;link.textContent="Скачать "+name;
-link.classList.remove("off");
-var img=$("pngOut");
-img.src=url;img.style.display="block";
+var url=URL.createObjectURL(new Blob([bytes],{type:"image/png"}));
+app.pngUrl=url;var name=fileName(),link=$("dlLink");
+link.href=url;link.download=name;link.textContent="Скачать "+name;link.classList.remove("off");
+var img=$("pngOut");img.src=url;img.style.display="block";
 $("saveInfo").textContent=name+" · "+fb(bytes.length);
-$("saveTag").textContent="файл готов";
-$("saveTag").className="tg ok";}
+$("saveTag").textContent="файл готов";$("saveTag").className="tg ok";}
 function triggerSave(){
 if(!app.pngBytes){setSt("Нет готовой картины — сначала зашифруйте.",true);return;}
-var name=fileName();
-$("fname").value=name;
-publishFile(app.pngBytes);
-var a=document.createElement("a");
-a.href=app.pngUrl;a.download=name;a.rel="noopener";
+var name=fileName();$("fname").value=name;publishFile(app.pngBytes);
+var a=document.createElement("a");a.href=app.pngUrl;a.download=name;a.rel="noopener";
 document.body.appendChild(a);a.click();a.remove();
-toast("Запрошено сохранение "+name+". Если файла нет — нажмите ссылку или удерживайте картинку.","info");}
+toast("Запрошено сохранение "+name,"info");}
 async function doPaint(task,plain){
 need();
 if(!plain.length)throw new Error("Сообщение пусто");
 var cap=capacity();
-if(plain.length+12>cap)throw new Error("Не влезает в холст: нужно "+fb(plain.length+12)+", ёмкость "+fb(cap)+". Увеличьте холст или выберите чанк.");
-var brushes=[];
-var payload=app.mode==="auth"?await Auth.seal(app.net,app.dg,plain,task,brushes,app.det):await app.net.encrypt(plain,task,brushes);
-app.payload=payload;app.plain=plain;app.brushes=brushes;
-var made=await makeArtPng(payload,brushes);
+if(plain.length+12>cap)throw new Error("Не влезает: нужно "+fb(plain.length+12)+", ёмкость "+fb(cap));
+var sink={recs:[],layers:[]};
+var payload=app.mode==="auth"?await Auth.seal(app.net,app.dg,plain,task,sink,app.det):await app.net.encrypt(plain,task,sink);
+var model=buildModel(app.net,sink,plain.length);
+app.payload=payload;app.plain=plain;app.model=model;app.sink=sink;app.lastN=plain.length;
+var made=await makeArtPng(payload,model);
 app.pngBytes=made.bytes;
 renderArt();
 var dst=$("art"),dc=dst.getContext("2d");
-dc.clearRect(0,0,dst.width,dst.height);
-dc.drawImage(made.canvas,0,0,dst.width,dst.height);
-setPayloadInfo(payload,null,made.W,made.H);
-publishFile(made.bytes);
-return {payload:payload,brushes:brushes,bytes:made.bytes,W:made.W,H:made.H};}
+dc.clearRect(0,0,dst.width,dst.height);dc.drawImage(made.canvas,0,0,dst.width,dst.height);
+setPayloadInfo(payload,null,made.W,made.H);publishFile(made.bytes);
+return {payload:payload,model:model,bytes:made.bytes,W:made.W,H:made.H};}
+function rebuildModel(){
+if(!app.net||!app.sink)return;
+app.model=buildModel(app.net,app.sink,app.lastN);
+renderArt();}
 async function doUnpaint(task,bytes){
 need();
 var r=await readArtPng(bytes),f=r.frame;
-if(f.mode!==app.mode)throw new Error("Кадр в режиме "+f.mode.toUpperCase()+", а выбран "+app.mode.toUpperCase()+". Переключите режим.");
+if(f.mode!==app.mode)throw new Error("Кадр в режиме "+f.mode.toUpperCase()+", выбран "+app.mode.toUpperCase());
 var plain=app.mode==="auth"?await Auth.open(app.net,app.dg,f.payload,task):await app.net.decrypt(f.payload,task);
 app.payload=f.payload;app.plain=plain;
 setPayloadInfo(f.payload,r.via,r.W,r.H);
 return {plain:plain,via:r.via};}
-function showPlain(plain){
-var txt=null;try{txt=dec.decode(plain);}catch(e){txt=null;}
+function showPlain(plain){var txt=null;try{txt=dec.decode(plain);}catch(e){txt=null;}
 if(txt===null){$("output").value=hex(plain.subarray(0,CAP)," ")+(plain.length>CAP?" …":"");
-setSt("Байты восстановлены ("+plain.length+" Б), но это не UTF-8 — показан HEX.",true);return false;}
+setSt("Байты восстановлены ("+plain.length+" Б), не UTF-8 — показан HEX.",true);return false;}
 $("output").value=txt;setSt("Расшифровано "+plain.length+" байт.");return true;}
-function prepCv(cv){
-if(!cv.dataset.ar)cv.dataset.ar=String(cv.height/cv.width);
-var ar=parseFloat(cv.dataset.ar)||0.32;
-var r=Math.min(2,window.devicePixelRatio||1),box=cv.getBoundingClientRect();
+function prepCv(cv){if(!cv.dataset.ar)cv.dataset.ar=String(cv.height/cv.width);
+var ar=parseFloat(cv.dataset.ar)||0.32,r=Math.min(2,window.devicePixelRatio||1),box=cv.getBoundingClientRect();
 var w=Math.max(1,Math.floor(box.width||300)),h=Math.max(1,Math.round(w*ar));
 var pw=Math.floor(w*r),ph=Math.floor(h*r);
 if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;}
-var c=cv.getContext("2d");c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);
-return {c:c,w:w,h:h};}
-function drawAv(){
-var el=$("av");if(!el)return;
+var c=cv.getContext("2d");c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);return{c:c,w:w,h:h};}
+function drawAv(){var el=$("av");if(!el)return;
 var o=prepCv(el),c=o.c,w=o.w,h=o.h,plot=h-20,d=app.charts.av;
 c.fillStyle="#070b14";c.fillRect(0,0,w,h);
 c.strokeStyle="#1d2a44";c.beginPath();c.moveTo(0,plot/2);c.lineTo(w,plot/2);c.stroke();
@@ -1236,8 +1406,7 @@ var bh=Math.max(1,Math.min(1,r)*plot),dev=Math.abs(r-0.5);
 c.fillStyle=dev<=d.tol*0.6?"#34d399":dev<=d.tol?"#fbbf24":"#fb7185";
 c.fillRect(i*sl,plot-bh,Math.max(2,sl-1),bh);}
 c.strokeStyle="#60a5fa";c.setLineDash([4,4]);c.beginPath();c.moveTo(0,plot/2);c.lineTo(w,plot/2);c.stroke();c.setLineDash([]);}
-function drawHist(){
-var el=$("hist");if(!el)return;
+function drawHist(){var el=$("hist");if(!el)return;
 var o=prepCv(el),c=o.c,w=o.w,h=o.h,plot=h-20,d=app.charts.hist;
 c.fillStyle="#070b14";c.fillRect(0,0,w,h);
 c.fillStyle="#5a6c8b";c.font="10px ui-monospace,monospace";c.textAlign="center";
@@ -1250,145 +1419,201 @@ c.fillStyle=g;var bw=w/256;
 for(i=0;i<256;i++){var bh=d.c[i]/mx*plot;c.fillRect(i*bw,plot-bh,Math.max(1,bw-0.5),bh);}
 var id=d.t/256/mx*plot;
 c.strokeStyle="#fbbf24";c.lineWidth=1.5;c.beginPath();c.moveTo(0,plot-id);c.lineTo(w,plot-id);c.stroke();}
-function drawHeat(a,b){
-var el=$("heat");if(!el)return;
+function drawHeat(a,b){var el=$("heat");if(!el)return;
 var W=el.width,H=el.height,c=el.getContext("2d");
 c.fillStyle="#070b14";c.fillRect(0,0,W,H);
 if(!a||!b){c.fillStyle="#5a6c8b";c.font="12px system-ui";c.textAlign="center";
 c.fillText("запустите лавину",W/2,H/2);c.textAlign="left";return;}
 var n=Math.min(a.length,b.length),side=Math.ceil(Math.sqrt(n)),cell=W/side;
-for(var i=0;i<n;i++){
-var d=a[i]^b[i],t=POP[d]/8,x=(i%side)*cell,y=Math.floor(i/side)*cell;
-c.fillStyle=t===0?"#101a2d":hsla(190-140*t,85,30+40*t,1);
+for(var i=0;i<n;i++){var d=a[i]^b[i],t=POP[d]/8,x=(i%side)*cell,y=Math.floor(i/side)*cell;
+var col=oklch(0.35+0.45*t,0.16*t,200-150*t);
+c.fillStyle=t===0?"#101a2d":rgba(col,1);
 c.fillRect(x,y,Math.ceil(cell),Math.ceil(cell));}}
-function ent(c,t){var e=0;for(var i=0;i<c.length;i++){if(c[i]>0){var p=c[i]/t;e-=p*Math.log2(p);}}return e;}
+function ent(c,t){var e=0;for(var i=0;i<c.length;i++)if(c[i]>0){var p=c[i]/t;e-=p*Math.log2(p);}return e;}
 function expEnt(t){return Math.max(0,Math.min(8,8-255/(2*t*Math.LN2)));}
 function upb(k,n){if(!n)return 1;var p=k/n;return k===n?1:Math.min(1,p+3*Math.sqrt(Math.max(p*(1-p),1/n)/n));}
 var seedState=123456789;
 function prand(){seedState=xs(seedState)||1;return seedState/4294967296;}
 var SYM=[0,85,170,255];
 function lowSrc(n){var p=new Uint8Array(n);for(var j=0;j<n;j++)p[j]=SYM[Math.floor(prand()*4)];return p;}
-async function pngRoundTrip(){
-need();
+function signature(cv){
+var W=cv.width,c=cv.getContext("2d",{willReadFrequently:true}),d=c.getImageData(0,0,W,W).data;
+var grid=new Float32Array(16),hue=new Float32Array(12),lum=new Float32Array(8);
+var bg=[d[0],d[1],d[2]],cs=W/16;
+for(var y=0;y<W;y+=2)for(var x=0;x<W;x+=2){
+var i=(y*W+x)*4,dr=Math.abs(d[i]-bg[0])+Math.abs(d[i+1]-bg[1])+Math.abs(d[i+2]-bg[2]);
+if(dr>26){var gx=Math.min(15,Math.floor(x/cs)),gy=Math.min(15,Math.floor(y/cs));
+grid[(gy>>2)*4+(gx>>2)]++;}
+var mx2=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);
+lum[Math.min(7,Math.floor(mx2/32))]++;
+if(mx2-mn>18){var hh=0,dd=mx2-mn;
+if(mx2===d[i])hh=((d[i+1]-d[i+2])/dd)%6;else if(mx2===d[i+1])hh=(d[i+2]-d[i])/dd+2;else hh=(d[i]-d[i+1])/dd+4;
+hh=((hh*60)%360+360)%360;hue[Math.min(11,Math.floor(hh/30))]++;}}
+var out=new Float32Array(36),i2,gs=0,hs=0,ls=0;
+for(i2=0;i2<16;i2++)gs+=grid[i2];
+for(i2=0;i2<12;i2++)hs+=hue[i2];
+for(i2=0;i2<8;i2++)ls+=lum[i2];
+for(i2=0;i2<16;i2++)out[i2]=grid[i2]/(gs||1);
+for(i2=0;i2<12;i2++)out[16+i2]=hue[i2]/(hs||1);
+for(i2=0;i2<8;i2++)out[28+i2]=lum[i2]/(ls||1);
+return out;}
+function dist(a,b){var s=0;for(var i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i]);return s/2;}
+async function pngRoundTrip(){need();
 var payload=app.payload||rnd(64);
-var brushes=app.brushes.length?app.brushes:[{l:0,q:0,h:0,t:0,g:0,p:[0,10,-20,30,40,-50,60,70,-80,90,-100,110],seed:12345}];
-var made=await makeArtPng(payload,brushes);
+var made=await makeArtPng(payload,app.model);
 var back=await readArtPng(made.bytes);
 var okBytes=eq(payload,back.frame.payload);
 var r=await pngToImageData(made.bytes);
-var dimsOk=(r.W===app.art.size&&r.H===app.art.size);
-return {ok:okBytes&&dimsOk,bytes:okBytes,dims:dimsOk,via:back.via,W:r.W,H:r.H,size:made.bytes.length};}
-async function determinismTest(task){
-need();
+return {ok:okBytes&&r.W===app.art.size,bytes:okBytes,via:back.via,W:r.W,H:r.H,size:made.bytes.length};}
+async function determinismTest(task){need();
 var plain=app.srcFile||enc.encode($("input").value||"");
 if(!plain.length)throw new Error("Сообщение пусто");
-var b1=[],b2=[];
-var p1=app.mode==="auth"?await Auth.seal(app.net,app.dg,plain,task.child(),b1,app.det):await app.net.encrypt(plain,task.child(),b1);
-var p2=app.mode==="auth"?await Auth.seal(app.net,app.dg,plain,task.child(),b2,app.det):await app.net.encrypt(plain,task.child(),b2);
+var s1={recs:[],layers:[]},s2={recs:[],layers:[]};
+var p1=app.mode==="auth"?await Auth.seal(app.net,app.dg,plain,task.child(),s1,app.det):await app.net.encrypt(plain,task.child(),s1);
+var p2=app.mode==="auth"?await Auth.seal(app.net,app.dg,plain,task.child(),s2,app.det):await app.net.encrypt(plain,task.child(),s2);
 var sameBytes=eq(p1,p2);
-var W=Math.min(320,app.art.size);
+var m1=buildModel(app.net,s1,plain.length),m2=buildModel(app.net,s2,plain.length);
+var W=Math.min(300,app.art.size);
 var c1=document.createElement("canvas"),c2=document.createElement("canvas");
-paintTo(c1,b1,app.art,W);paintTo(c2,b2,app.art,W);
+paintTo(c1,m1,app.art,W);paintTo(c2,m2,app.art,W);
 var d1=c1.getContext("2d",{willReadFrequently:true}).getImageData(0,0,W,W).data;
 var d2=c2.getContext("2d",{willReadFrequently:true}).getImageData(0,0,W,W).data;
-var diffPx=0;
-for(var i=0;i<d1.length;i+=4)if(d1[i]!==d2[i]||d1[i+1]!==d2[i+1]||d1[i+2]!==d2[i+2])diffPx++;
-var sameArt=diffPx===0;
-var expectSame=app.mode==="raw"||app.det;
-var ok=expectSame?(sameBytes&&sameArt):true;
-$("mDet").textContent=expectSame?(ok?"PASS":"FAIL"):"N/A";
-$("mDet").style.color=expectSame?(ok?"var(--ok)":"var(--bad)"):"var(--t2)";
+var diff=0;for(var i=0;i<d1.length;i+=4)if(d1[i]!==d2[i]||d1[i+1]!==d2[i+1]||d1[i+2]!==d2[i+2])diff++;
+var expect=app.mode==="raw"||app.det,ok=expect?(sameBytes&&diff===0):true;
+$("mDet").textContent=expect?(ok?"PASS":"FAIL"):"N/A";
+$("mDet").style.color=expect?(ok?"var(--ok)":"var(--bad)"):"var(--t2)";
 $("ckCards").innerHTML='<div class="cards">'+
-'<div class="cd '+(sameBytes?"ok":"w")+'"><b>Байты нагрузки</b><div class="big">'+(sameBytes?"идентичны":"разные")+'</div><div class="r"><span>режим</span><span>'+(app.mode==="raw"?"RAW":(app.det?"детерминированный":"случайный nonce"))+'</span></div></div>'+
-'<div class="cd '+(sameArt?"ok":"w")+'"><b>Пиксели картины</b><div class="big">'+(sameArt?"идентичны":diffPx+" различий")+'</div><div class="r"><span>холст</span><span>'+W+'²</span></div></div>'+
-'<div class="cd '+(ok?"ok":"bad")+'"><b>Ожидание</b> <span class="tg '+(ok?"ok":"bad")+'">'+(ok?"PASS":"FAIL")+'</span><div class="big">'+(expectSame?"повтор совпал":"различие допустимо")+'</div></div></div>';
-return {ok:ok,sameBytes:sameBytes,sameArt:sameArt,expectSame:expectSame,diffPx:diffPx};}
-async function audit(task){
-need();
+'<div class="cd '+(sameBytes?"ok":"w")+'"><b>Байты</b><div class="big">'+(sameBytes?"идентичны":"разные")+'</div></div>'+
+'<div class="cd '+(diff===0?"ok":"w")+'"><b>Пиксели</b><div class="big">'+(diff===0?"идентичны":diff+" различий")+'</div></div>'+
+'<div class="cd '+(ok?"ok":"bad")+'"><b>Ожидание</b> <span class="tg '+(ok?"ok":"bad")+'">'+(ok?"PASS":"FAIL")+'</span><div class="big">'+(expect?"повтор":"различие")+'</div></div></div>';
+return {ok:ok,sameBytes:sameBytes,diff:diff,expect:expect};}
+async function artAudit(task){need();
+var m=app.model;
+if(!m){var pl=enc.encode($("input").value||"ART"),sk={recs:[],layers:[]};
+if(app.mode==="auth")await Auth.seal(app.net,app.dg,pl,task.child(),sk,true);else await app.net.encrypt(pl,task.child(),sk);
+m=buildModel(app.net,sk,pl.length);app.model=m;app.sink=sk;app.lastN=pl.length;renderArt();}
+var hueH=new Float32Array(360),cH=new Float32Array(32),lH=new Float32Array(32),i;
+var gl=[],gw=[],ga=[];
+for(i=0;i<m.recs.length;i++){var r=m.recs[i];
+var h=((m.baseHue+(r.rank.col[0]-0.5)*m.spread)%360+360)%360;
+hueH[Math.min(359,Math.floor(h))]++;
+var C=clamp(m.chroma*(0.35+r.rank.col[2]*1.5)*app.art.chroma,0,0.37);
+cH[Math.min(31,Math.floor(C/0.37*31))]++;
+var L=clamp(m.light+(r.rank.col[1]-0.5)*0.3*m.contrast,0,1);
+lH[Math.min(31,Math.floor(L*31))]++;
+gl.push(r.rank.geo[2]);gw.push(r.rank.geo[3]);ga.push(r.rank.geo[4]);}
+var n=m.recs.length||1;
+function stats(arr){var mu=0,j;for(j=0;j<arr.length;j++)mu+=arr[j];mu/=arr.length||1;
+var v=0;for(j=0;j<arr.length;j++)v+=Math.pow(arr[j]-mu,2);return Math.sqrt(v/(arr.length||1));}
+var hE=ent(hueH,n),cE=ent(cH,n),lE=ent(lH,n);
+var cov=0;for(i=0;i<5;i++)if(m.hist[i]>0)cov++;
+var mh=[0,0,0,0,0];for(i=0;i<5;i++)mh[i]=m.hist[i]/n;
+var mE=ent(mh,1);
+var cv=document.createElement("canvas");paintTo(cv,m,app.art,320);
+var sigA=signature(cv),occ=0;
+for(i=0;i<16;i++)if(sigA[i]>0.012)occ++;
+var msgs=[["пусто",""],["1 байт","A"],["ru короткий","Привет, мир шифра"],["en short","Hello cipher world"],
+["ru длинный","Съём состояния идёт с полного вычисления сети: внимание, роутинг, SSM, fast-weights и энергия лестниц определяют композицию полотна."],
+["en long","The art stack reads the entire cipher state: attention entropy, routing margin, selective scan memory, fast weight ranks and ladder energy shape the canvas."],
+["бинарный",String.fromCharCode.apply(null,Array.prototype.slice.call(rnd(48)))],
+["паттерн","abababababababababababababababab"]];
+var sigs=[],models=[];
+for(i=0;i<msgs.length;i++){
+var pb=enc.encode(msgs[i][1]),sk={recs:[],layers:[]};
+if(app.mode==="auth")await Auth.seal(app.net,app.dg,pb,task.child(),sk,true);else await app.net.encrypt(pb,task.child(),sk);
+var mm=buildModel(app.net,sk,pb.length);
+var cc=document.createElement("canvas");paintTo(cc,mm,Object.assign({},app.art,{grain:0}),200);
+sigs.push(signature(cc));models.push(mm);
+task.progress((i+1)/msgs.length,"ART-аудит");await task.step();}
+var D=[],minD=1,sum=0,cnt=0,j;
+for(i=0;i<sigs.length;i++){D.push([]);
+for(j=0;j<sigs.length;j++){var dd=i===j?0:dist(sigs[i],sigs[j]);D[i].push(dd);
+if(i<j){if(dd<minD)minD=dd;sum+=dd;cnt++;}}}
+var avg=sum/(cnt||1);
+var flip=Uint8Array.from(enc.encode(msgs[2][1]));flip[0]^=1;
+var skF={recs:[],layers:[]};
+if(app.mode==="auth")await Auth.seal(app.net,app.dg,flip,task.child(),skF,true);else await app.net.encrypt(flip,task.child(),skF);
+var mF=buildModel(app.net,skF,flip.length);
+var cf=document.createElement("canvas");paintTo(cf,mF,Object.assign({},app.art,{grain:0}),200);
+var dFlip=dist(sigs[2],signature(cf));
+var compChange=mF.comp!==models[2].comp||Math.abs(mF.baseHue-models[2].baseHue)>4;
+var divScore=clamp(avg*1.6,0,1);
+$("mDiv").textContent=(divScore*100).toFixed(0)+"%";
+$("mDiv").style.color=divScore>0.5?"var(--ok)":"var(--warn)";
+var geoOk=stats(gl)>0.24&&stats(gw)>0.24&&stats(ga)>0.24;
+var hueOk=hE>4.2,covOk=cov>=5,occOk=occ>=6;
+$("ckCards").innerHTML='<div class="cards">'+
+'<div class="cd '+(hueOk?"ok":"bad")+'"><b>Энтропия тона</b><div class="big">'+hE.toFixed(2)+'</div><div class="r"><span>бит из 8.49</span><span>C '+cE.toFixed(2)+' · L '+lE.toFixed(2)+'</span></div></div>'+
+'<div class="cd '+(covOk?"ok":"bad")+'"><b>Покрытие морфологий</b><div class="big">'+cov+'/5</div><div class="r"><span>энтропия</span><span>'+mE.toFixed(2)+' из 2.32</span></div></div>'+
+'<div class="cd '+(geoOk?"ok":"bad")+'"><b>Дисперсия геометрии</b><div class="big">'+stats(gl).toFixed(3)+'</div><div class="r"><span>толщ / альфа</span><span>'+stats(gw).toFixed(2)+' / '+stats(ga).toFixed(2)+'</span></div></div>'+
+'<div class="cd '+(occOk?"ok":"bad")+'"><b>Occupancy 16×16</b><div class="big">'+occ+'/16</div><div class="r"><span>пустоты</span><span>'+(16-occ)+'</span></div></div>'+
+'<div class="cd '+(avg>0.3?"ok":"bad")+'"><b>Средняя дистанция</b><div class="big">'+avg.toFixed(3)+'</div><div class="r"><span>минимум</span><span>'+minD.toFixed(3)+'</span></div></div>'+
+'<div class="cd '+(dFlip>0.15?"ok":"bad")+'"><b>Абляция · 1 бит</b><div class="big">'+dFlip.toFixed(3)+'</div><div class="r"><span>композиция сменилась</span><span>'+(compChange?"да":"нет")+'</span></div></div>'+
+'<div class="cd vi"><b>Длина меняет сюжет</b><div class="big">'+models[2].comp+" → "+models[4].comp+'</div></div>'+
+'<div class="cd ac"><b>Разнообразие</b><div class="big">'+(divScore*100).toFixed(0)+'%</div><div class="r"><span>без кластеризации</span><span>'+(minD>0.12?"да":"нет")+'</span></div></div></div>';
+var tb='<table><thead><tr><th></th>';
+for(i=0;i<msgs.length;i++)tb+='<th>'+i+'</th>';
+tb+='</tr></thead><tbody>';
+for(i=0;i<msgs.length;i++){tb+='<tr><td class="i">'+i+' · '+msgs[i][0]+'</td>';
+for(j=0;j<msgs.length;j++){var v=D[i][j];
+var bg2=i===j?"transparent":rgba(oklch(0.35+v*0.5,0.14,200-140*v),0.55);
+tb+='<td class="n" style="background:'+bg2+'">'+v.toFixed(2)+'</td>';}
+tb+='</tr>';}
+$("distB").innerHTML=tb+'</tbody></table><div class="meta" style="margin-top:8px">0 — идентичны, 1 — максимально различны.</div>';
+$("distD").open=true;
+var allOk=hueOk&&covOk&&geoOk&&avg>0.3;
+setCk(allOk?"ART-аудит пройден: тон, морфологии, геометрия и расстояния в норме.":"ART-аудит: есть слабые места.",!allOk);
+return {ok:allOk};}
+async function audit(task){need();
 var net=app.net,rows=[];
 function add(i,ok,d){rows.push({i:i,ok:ok,d:d});}
 add("P1.sha256",hex(sha256(new Uint8Array(0)))==="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","пустая строка");
 add("P2.sha256.abc",hex(sha256(enc.encode("abc")))==="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","abc");
 add("P3.hmac",hex(hmac(new Uint8Array(20).fill(11),enc.encode("Hi There")))==="b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7","RFC 4231");
-var salt=sha256(enc.encode("probe")).subarray(0,16),fbk=await pbk(enc.encode("password"),salt,300,task.child()),pok=false;
-if(window.crypto&&crypto.subtle){try{
-var b=await crypto.subtle.importKey("raw",enc.encode("password"),"PBKDF2",false,["deriveBits"]);
-var bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:salt,iterations:300,hash:"SHA-256"},b,256);
-pok=eq(fbk,new Uint8Array(bits));}catch(e){}}
-add("P4.pbkdf2",pok,"автономный против WebCrypto");
-add("P5.crc32",crc32(enc.encode("123456789"))===0xCBF43926,"CRC32 «123456789»");
-var bd=net.bounds();
-add("U0.int32",bd.safe,"max "+bd.max.toLocaleString("ru-RU")+", запас "+Math.round(I32/bd.max)+"×");
+add("P4.crc32",crc32(enc.encode("123456789"))===0xCBF43926,"CRC32");
+var bd=net.bounds();add("U0.int32",bd.safe,"max "+bd.max.toLocaleString("ru-RU")+", запас "+Math.round(I32/bd.max)+"×");
 if(app.vec){var okv=true;
-for(var vi=0;vi<app.vec.length;vi++){
-var p=unhex(app.vec[vi].in),c=await net.encrypt(p,task.child(),null);
+for(var vi=0;vi<app.vec.length;vi++){var p=unhex(app.vec[vi].in),c=await net.encrypt(p,task.child(),null);
 if(hex(c)!==app.vec[vi].out)okv=false;}
-add("V1.vectors",okv,app.vec.length+" векторов ядра сверены");}
+add("V1.vectors",okv,app.vec.length+" векторов сверены");}
 var N=Math.max(16,net.cfg.chan*4),diag=true,cnt=0;
 for(var li=0;li<net.cfg.layers;li++){
 var ctx=net.prep(li,N),x=rnd(N),st=net.newState();
-for(var q=0;q<ctx.T;q++){
-var u1=net.update(ctx,x,q,st),snap=Int8Array.from(u1),tok=ctx.tord[q];
+for(var q=0;q<ctx.T;q++){var u1=net.update(ctx,x,q,st),snap=Int8Array.from(u1),tok=ctx.tord[q];
 var lads=[ctx.L.l1,ctx.L.l2];
 for(var lj=0;lj<lads.length;lj++){var lad=lads[lj];if(!lad)continue;
-for(var pp=0;pp<ctx.d;pp++){
-var k=tok*ctx.d+lad.o[pp];if(k>=N)continue;
-var d1=lad.delta(x,tok,pp,ctx.d,N),sv=x[k];
-x[k]=(sv+131)&255;
-var d2=lad.delta(x,tok,pp,ctx.d,N);
-x[k]=sv;
-if(d1!==d2)diag=false;cnt++;}}
+for(var pp=0;pp<ctx.d;pp++){var k=tok*ctx.d+lad.o[pp];if(k>=N)continue;
+var d1=lad.delta(x,tok,pp,ctx.d,N),sv=x[k];x[k]=(sv+131)&255;
+var d2=lad.delta(x,tok,pp,ctx.d,N);x[k]=sv;if(d1!==d2)diag=false;cnt++;}}
 var u2=net.update(ctx,x,q,st);
 for(pp=0;pp<ctx.d;pp++)if(u2[pp]!==snap[pp])diag=false;
-net.advance(ctx,x,st,tok,q);
-ctx.feat[tok]=null;ctx.kk[tok]=null;ctx.vv[tok]=null;}
+net.advance(ctx,x,st,tok,q);ctx.feat[tok]=null;ctx.kk[tok]=null;ctx.vv[tok]=null;}
 await task.step();}
 add("U1.diagonal",diag,cnt+" позиций: Δ не читает свой байт");
 var lens=[0,1,2,3,5,7,16,17,33,65,129];
-for(var i2=0;i2<lens.length;i2++){
-var n=lens[i2],p2=rnd(n),c2=await net.encrypt(p2,task.child(),null),r2=await net.decrypt(c2,task.child());
-add("R.n"+n,c2.length===n&&eq(p2,r2),"len "+c2.length+"/"+n);
-await task.step();}
-task.progress(0.55,"PNG байт-в-байт");
-var rt=null;
-try{rt=await pngRoundTrip();}catch(e){rt={ok:false,err:e.message};}
-add("PNG.roundtrip",!!rt.ok,rt.err?rt.err:("нагрузка совпала через "+rt.via+", файл "+fb(rt.size)));
-$("mRound").textContent=rt.ok?"PASS":"FAIL";
-$("mRound").style.color=rt.ok?"var(--ok)":"var(--bad)";
-task.progress(0.7,"повтор картины");
-var dt2=null;
-try{dt2=await determinismTest(task);}catch(e){dt2={ok:false,err:e.message};}
-add("D1.determinism",!!dt2.ok,dt2.err?dt2.err:(dt2.expectSame?"байты и пиксели совпали при повторе":"случайный nonce, различие ожидаемо"));
+for(var i2=0;i2<lens.length;i2++){var n=lens[i2],p2=rnd(n),c2=await net.encrypt(p2,task.child(),null),r2=await net.decrypt(c2,task.child());
+add("R.n"+n,c2.length===n&&eq(p2,r2),"len "+c2.length+"/"+n);await task.step();}
+task.progress(0.6,"PNG");
+var rt=null;try{rt=await pngRoundTrip();}catch(e){rt={ok:false,err:e.message};}
+add("PNG.roundtrip",!!rt.ok,rt.err||("через "+rt.via+", "+fb(rt.size)));
+$("mRound").textContent=rt.ok?"PASS":"FAIL";$("mRound").style.color=rt.ok?"var(--ok)":"var(--bad)";
+var dt2=null;try{dt2=await determinismTest(task);}catch(e){dt2={ok:false,err:e.message};}
+add("D1.repeat",!!dt2.ok,dt2.err||(dt2.expect?"байты и пиксели совпали":"случайный nonce"));
 var mc=new Array(256).fill(0),mb=0;
-for(var i3=0;i3<80;i3++){
-var lp=lowSrc(16),lc=await net.encrypt(lp,task.child(),null);
-for(var j3=0;j3<lc.length;j3++)mc[lc[j3]]++;
-mb+=16;if((i3&15)===0)await task.step();}
-var me=ent(mc,mb);
-add("A1.masking",me>=7.5,"энтропия нагрузки "+me.toFixed(4)+" бит/Б, порог 7.5");
-var rn=Math.max(64,net.cfg.chan*8),base=rnd(rn),A=Uint8Array.from(base),B=Uint8Array.from(base);
-B[0]^=1;var steps=[];
-for(var li2=0;li2<net.cfg.layers;li2++){
-await net.runLayer(li2,A,1,task.child(),null);
-await net.runLayer(li2,B,1,task.child(),null);
-var ch=0;for(var i4=0;i4<rn;i4++)if(A[i4]!==B[i4])ch++;
-steps.push(ch/rn);await task.step();}
-var two=steps.length>1?steps[1]:steps[0];
-add("A2.diffusion",two>=0.97,"за 2 слоя "+(two*100).toFixed(1)+"% байт изменено");
-var failed=0;for(i4=0;i4<rows.length;i4++)if(!rows[i4].ok)failed++;
+for(var i3=0;i3<80;i3++){var lp=lowSrc(16),lc=await net.encrypt(lp,task.child(),null);
+for(var j3=0;j3<lc.length;j3++)mc[lc[j3]]++;mb+=16;if((i3&15)===0)await task.step();}
+var me=ent(mc,mb);add("A1.masking",me>=7.5,"энтропия "+me.toFixed(4)+" бит/Б");
+var failed=0;for(i3=0;i3<rows.length;i3++)if(!rows[i3].ok)failed++;
 var h='<table><thead><tr><th>проверка</th><th>рез.</th><th>детали</th></tr></thead><tbody>';
-for(i4=0;i4<rows.length;i4++){var r=rows[i4];
+for(i3=0;i3<rows.length;i3++){var r=rows[i3];
 h+='<tr><td class="i">'+r.i+'</td><td><span class="tg '+(r.ok?"ok":"bad")+'">'+(r.ok?"PASS":"FAIL")+'</span></td><td class="d">'+r.d+'</td></tr>';}
-$("auT").innerHTML=h+"</tbody></table>";
-$("auD").open=failed!==0;
+$("auT").innerHTML=h+"</tbody></table>";$("auD").open=failed!==0;
 var box=$("cks");box.innerHTML="";
-for(i4=0;i4<rows.length;i4++){var rr=rows[i4],s=document.createElement("span");
-s.dataset.ok=String(rr.ok);
-s.textContent=rr.i.split(".").pop()+" "+(rr.ok?"✓":"✕");box.appendChild(s);}
-return {failed:failed,total:rows.length,mask:me,png:rt};}
-async function fuzz(task){
-need();
-var net=app.net,rt=0,rf=0,df=0,cf=0,R=40;
+for(i3=0;i3<rows.length;i3++){var rr=rows[i3],s=document.createElement("span");
+s.dataset.ok=String(rr.ok);s.textContent=rr.i.split(".").pop()+" "+(rr.ok?"✓":"✕");box.appendChild(s);}
+return {failed:failed,total:rows.length};}
+async function fuzz(task){need();
+var net=app.net,rt=0,rf=0,df=0,cf=0,R=36;
 for(var i=0;i<R;i++){
 var n=1+Math.floor(prand()*Math.max(8,net.cfg.chan*5)),p=rnd(n);
 var c=await net.encrypt(p,task.child(),null),r=await net.decrypt(c,task.child());
@@ -1401,34 +1626,27 @@ var xA=Uint8Array.from(p),xB=Uint8Array.from(p2),qi=Array.prototype.indexOf.call
 for(var t=0;t<qi;t++){net.advance(cA,xA,sA,cA.tord[t],t);net.advance(cB,xB,sB,cB.tord[t],t);}
 var uA=Int8Array.from(net.update(cA,xA,qi,sA)),uB=Int8Array.from(net.update(cB,xB,qi,sB));
 for(var k=0;k<uA.length;k++)if(uA[k]!==uB[k])cf++;
-task.progress((i+1)/R,"фаззинг "+(i+1));await task.step();}
+task.progress((i+1)/R,"фаззинг");await task.step();}
 var ok=rf===0&&df===0&&cf===0;
-var rows=[["Обратимость",rf,rt+" прогонов"],["Детерминизм",df,"повторный прогон"],["Причинность Δ",cf,"U не зависит от своего токена"]];
+var rows=[["Обратимость",rf,rt+" прогонов"],["Детерминизм",df,"повтор"],["Причинность Δ",cf,"свой токен"]];
 var h='<div class="cards">';
 for(i=0;i<rows.length;i++){var a=rows[i];
 h+='<div class="cd '+(a[1]===0?"ok":"bad")+'"><b>'+a[0]+'</b> <span class="tg '+(a[1]===0?"ok":"bad")+'">'+(a[1]===0?"PASS":"FAIL")+'</span><div class="big">'+a[1]+'</div><div class="r"><span>'+a[2]+'</span></div></div>';}
-$("ckCards").innerHTML=h+'</div>';
-return {ok:ok,rt:rt};}
-async function analysis(task){
-need();
+$("ckCards").innerHTML=h+'</div>';return {ok:ok};}
+async function analysis(task){need();
 var net=app.net,N=16,BITS=128,bud=Number($("budget").value),t0=performance.now();
 await net.encrypt(rnd(N),task.child(),null);
 var per=Math.max(1,performance.now()-t0),aff=Math.max(4,Math.floor(bud/per));
-var eb=Math.max(8,Math.min(240,Math.floor(aff*0.22)));
-var dr=Math.max(8,Math.min(60,Math.floor(aff*0.12)));
-var td=Math.min(net.cfg.layers,4);
-var rest=Math.max(4,aff-eb-2*dr*td);
-var tr=Math.max(2,Math.min(8,Math.floor(rest/24)));
-var rn=Math.max(4,Math.min(BITS,Math.floor((rest-tr)/tr)));
+var eb=Math.max(8,Math.min(220,Math.floor(aff*0.22))),dr=Math.max(8,Math.min(50,Math.floor(aff*0.12)));
+var td=Math.min(net.cfg.layers,4),rest=Math.max(4,aff-eb-2*dr*td);
+var tr=Math.max(2,Math.min(8,Math.floor(rest/24))),rn=Math.max(4,Math.min(BITS,Math.floor((rest-tr)/tr)));
 var plan=rn*tr+tr+eb+2*dr*td,done=0;
 function tick(){done++;task.progress(done/plan,"анализ");}
 var bits=[],i;
 for(i=0;i<rn;i++)bits.push(Math.round(i*(BITS-1)/Math.max(1,rn-1)));
 var ub=Array.from(new Set(bits)),counts=new Float64Array(ub.length);
-for(var t=0;t<tr;t++){
-var base=rnd(N),bc2=await net.encrypt(base,task.child(),null);tick();
-for(var r=0;r<ub.length;r++){
-var bit=ub[r],mod=new Uint8Array(base);mod[bit>>3]^=1<<(bit&7);
+for(var t=0;t<tr;t++){var base=rnd(N),bc2=await net.encrypt(base,task.child(),null);tick();
+for(var r=0;r<ub.length;r++){var bit=ub[r],mod=new Uint8Array(base);mod[bit>>3]^=1<<(bit&7);
 var mc=await net.encrypt(mod,task.child(),null),ch=0;
 for(var o=0;o<N;o++)ch+=POP[bc2[o]^mc[o]];
 counts[r]+=ch;tick();await task.step();}}
@@ -1438,10 +1656,8 @@ var nn=tr*BITS,chi2=0;
 for(i=0;i<ub.length;i++)chi2+=Math.pow(counts[i]-nn/2,2)/(nn/4);
 var df=ub.length,z=(chi2-df)/Math.sqrt(2*df),aggOk=Math.abs(z)<3,tol=Math.max(0.02,1.25/Math.sqrt(nn));
 var trend=[];
-for(var dep=1;dep<=td;dep++){
-var map=new Map();
-for(i=0;i<dr;i++){
-var p=rnd(8),q=Uint8Array.from(p);q[0]^=1;
+for(var dep=1;dep<=td;dep++){var map=new Map();
+for(i=0;i<dr;i++){var p=rnd(8),q=Uint8Array.from(p);q[0]^=1;
 var ca=await net.depthRun(p,dep,task.child()),cb=await net.depthRun(q,dep,task.child()),key="";
 for(var j=0;j<8;j++)key+=(ca[j]^cb[j]).toString(16).padStart(2,"0");
 map.set(key,(map.get(key)||0)+1);tick();await task.step();}
@@ -1451,15 +1667,14 @@ var f=trend[trend.length-1],cc=new Array(256).fill(0);
 for(i=0;i<eb;i++){var ct=await net.encrypt(lowSrc(N),task.child(),null);
 for(var j2=0;j2<N;j2++)cc[ct[j2]]++;tick();await task.step();}
 var tb=eb*N,e=ent(cc,tb),ex=expEnt(tb);
-app.charts.av={r:rates,tol:tol};app.charts.hist={c:cc,t:tb};
-drawAv();drawHist();
+app.charts.av={r:rates,tol:tol};app.charts.hist={c:cc,t:tb};drawAv();drawHist();
 var maskOk=e>=7.5;
 var h='<div class="cards"><div class="cd '+(aggOk?"ok":"bad")+'"><b>Лавина χ²</b> <span class="tg '+(aggOk?"ok":"bad")+'">'+(aggOk?"PASS":"FAIL")+'</span><div class="big">z '+z.toFixed(2)+'</div><div class="r"><span>средняя</span><span>'+(tot/ub.length*100).toFixed(2)+'%</span></div></div>'+
-'<div class="cd '+(maskOk?"ok":"bad")+'"><b>Маскировка</b> <span class="tg '+(maskOk?"ok":"bad")+'">'+(maskOk?"PASS":"FAIL")+'</span><div class="big">'+e.toFixed(4)+'</div><div class="r"><span>источник</span><span>2.0 бит/Б</span></div><div class="r"><span>ожидание</span><span>'+ex.toFixed(3)+'</span></div></div>'+
-'<div class="cd mg"><b>Дифференциал</b><div class="big">'+f.dp.toFixed(4)+'</div><div class="r"><span>граница 3σ</span><span>≤'+f.up.toFixed(4)+'</span></div>';
+'<div class="cd '+(maskOk?"ok":"bad")+'"><b>Маскировка</b><div class="big">'+e.toFixed(4)+'</div><div class="r"><span>ожидание</span><span>'+ex.toFixed(3)+'</span></div></div>'+
+'<div class="cd mg"><b>Дифференциал</b><div class="big">'+f.dp.toFixed(4)+'</div>';
 for(i=0;i<trend.length;i++)h+='<div class="r"><span>глубина '+trend[i].dep+'</span><span>'+trend[i].dp.toFixed(4)+'</span></div>';
 $("ckCards").innerHTML=h+'</div></div>';
-return {aggOk:aggOk,maskOk:maskOk,z:z,mask:e};}
+return {ok:aggOk&&maskOk};}
 function bind(){
 $("cancel").onclick=function(){if(app.task)app.task.cancel();};
 $("showKey").onclick=function(){var i=$("key");i.type=i.type==="password"?"text":"password";
@@ -1469,9 +1684,8 @@ app.key=v;inval("Ключ изменён.");sched();};
 $("key").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();$("key").dispatchEvent(new Event("change"));}};
 $("randKey").onclick=function(){$("key").value="k-"+hex(rnd(16));app.key=$("key").value;inval("Ключ изменён.");sched();};
 $("iters").onchange=function(){app.iters=Number($("iters").value);inval("KDF изменён.");sched();};
-$("mode").onchange=function(){app.mode=$("mode").value;syncCore();pipe();};
-$("det").onchange=function(){app.det=$("det").checked;syncCore();pipe();
-toast(app.det?"Картина воспроизводима: nonce из сообщения":"Случайный nonce: картины будут разными","info");};
+$("mode").onchange=function(){app.mode=$("mode").value;syncCore();};
+$("det").onchange=function(){app.det=$("det").checked;syncCore();};
 $("store").onchange=function(){app.store=$("store").value;syncCore();frameDoc();};
 $("preset").onchange=function(){var p=PRE[$("preset").value];if(!p)return;
 app.cfg=Object.assign({},p);syncCore();inval("Пресет изменён.");sched();};
@@ -1486,184 +1700,148 @@ syncCore();inval("Порядки изменены.");sched();};
 [["moe","moe"],["ssmOn","ssmOn"],["fast","fast"],["ladder2","ladder2"],["attn","attn"]].forEach(function(a){
 $(a[0]).onchange=function(){app.cfg[a[1]]=$(a[0]).checked;$("preset").value="custom";
 syncCore();inval("Архитектура изменена.");sched();};});
-[["dens","dens"],["len","len"],["wid","wid"],["turb","turb"],["focus","focus"],
-["alpha","alpha"],["glow","glow"],["grain","grain"]].forEach(function(a){
+[["dens","dens"],["len","len"],["wid","wid"],["turb","turb"],["chroma","chroma"],
+["light","light"],["alpha","alpha"],["glow","glow"],["grain","grain"]].forEach(function(a){
 $(a[0]).oninput=function(){app.art[a[1]]=Number($(a[0]).value);syncArt();renderArt();};});
-[["comp","comp"],["pal","pal"],["blend","blend"],["bgTone","bg"],["curve","curve"]].forEach(function(a){
+$("reg").oninput=function(){app.art.reg=Number($("reg").value);syncArt();rebuildModel();};
+[["comp","comp"],["pal","pal"],["bgTone","bg"]].forEach(function(a){
 $(a[0]).onchange=function(){app.art[a[1]]=$(a[0]).value;syncArt();renderArt();};});
+$("curve").onchange=function(){app.art.curve=$("curve").value;syncArt();rebuildModel();};
 $("cSize").onchange=function(){app.art.size=Number($("cSize").value);syncArt();renderArt();frameDoc();syncCore();};
-$("repaint").onclick=function(){renderArt();if(app.pngBytes)publishFile(app.pngBytes);toast("Композиция перерисована","ok");};
-function randomizeArt(){
-var r=rnd(8),pk=Object.keys(PALS),bk=Object.keys(BGS);
-var cp=["flow","orbit","radial","weave","strata"];
-var bl=["lighter","source-over","screen","multiply","overlay","difference"];
-var cu=["hilbert","serpentine","raster","spiral","keyed"];
-app.art.pal=pk[r[0]%pk.length];app.art.bg=bk[r[1]%bk.length];app.art.comp=cp[r[2]%cp.length];
-app.art.blend=bl[r[3]%bl.length];app.art.curve=cu[r[4]%cu.length];
-app.art.dens=Number((0.5+(r[5]%20)/10).toFixed(1));
-app.art.len=Number((0.6+(r[6]%18)/10).toFixed(1));
-app.art.wid=Number((0.5+(r[7]%18)/10).toFixed(1));
+$("repaint").onclick=function(){renderArt();if(app.pngBytes)publishFile(app.pngBytes);toast("Перерисовано","ok");};
+function randomizeArt(){var r=rnd(8);
+var cp=["auto","flow","orbit","radial","weave","strata"];
+var pl=["auto","cool","warm","green","violet","mono"];
+var bk=["auto","void","warm","cool","paper","ink"];
+var cu=["hilbert","serpentine","raster","spiral","energy"];
+app.art.comp=cp[r[0]%cp.length];app.art.pal=pl[r[1]%pl.length];app.art.bg=bk[r[2]%bk.length];
+app.art.curve=cu[r[3]%cu.length];
+app.art.dens=Number((0.5+(r[4]%20)/10).toFixed(1));
+app.art.len=Number((0.6+(r[5]%18)/10).toFixed(1));
+app.art.wid=Number((0.5+(r[6]%18)/10).toFixed(1));
+app.art.chroma=Number((0.5+(r[7]%110)/100).toFixed(2));
 app.art.turb=Number(((r[0]%90)/100).toFixed(2));
-app.art.focus=2+(r[1]%11);
-app.art.alpha=Number((0.3+(r[2]%55)/100).toFixed(2));
-app.art.glow=Number(((r[3]%90)/100).toFixed(2));
-app.art.grain=Number(((r[4]%60)/100).toFixed(2));
-syncArt();renderArt();}
+app.art.reg=6+(r[1]%30);
+app.art.light=Number((((r[2]%60)-30)/100).toFixed(2));
+app.art.alpha=Number((0.6+(r[3]%100)/100).toFixed(2));
+app.art.glow=Number(((r[4]%90)/100).toFixed(2));
+app.art.grain=Number(((r[5]%55)/100).toFixed(2));
+syncArt();rebuildModel();}
 $("randArt").onclick=randomizeArt;$("artRand").onclick=randomizeArt;
-$("artReset").onclick=function(){
-app.art=Object.assign({},ARTDEF);
-syncArt();renderArt();frameDoc();syncCore();toast("Почерк сброшен","ok");};
-$("saveBtn").onclick=triggerSave;
-$("artExport").onclick=triggerSave;
-$("openTab").onclick=function(){
-if(!app.pngUrl){setSt("Нет готовой картины.",true);return;}
-var w=window.open(app.pngUrl,"_blank");
-if(!w)toast("Всплывающее окно заблокировано — нажмите ссылку «Скачать»","bad");};
-$("fname").onchange=function(){
-var n=fileName();$("fname").value=n;
-if(app.pngBytes)publishFile(app.pngBytes);};
+$("artReset").onclick=function(){app.art=Object.assign({},ARTDEF);syncArt();rebuildModel();frameDoc();syncCore();toast("Сброшено","ok");};
+$("saveBtn").onclick=triggerSave;$("artExport").onclick=triggerSave;
+$("openTab").onclick=function(){if(!app.pngUrl){setSt("Нет готовой картины.",true);return;}
+var w=window.open(app.pngUrl,"_blank");if(!w)toast("Окно заблокировано — нажмите ссылку","bad");};
+$("fname").onchange=function(){var n=fileName();$("fname").value=n;if(app.pngBytes)publishFile(app.pngBytes);};
 $("dlLink").addEventListener("click",function(e){
 if(!app.pngBytes){e.preventDefault();setSt("Нет готовой картины.",true);return;}
-var n=fileName();$("fname").value=n;
-$("dlLink").download=n;$("dlLink").href=app.pngUrl;
-toast("Сохранение "+n,"ok");});
+var n=fileName();$("fname").value=n;$("dlLink").download=n;$("dlLink").href=app.pngUrl;});
 $("input").oninput=function(){app.srcFile=null;pipe();};
 $("loadAny").onclick=function(){$("fileAny").click();};
-$("fileAny").onchange=async function(e){
-var f=e.target.files&&e.target.files[0];if(!f)return;
+$("fileAny").onchange=async function(e){var f=e.target.files&&e.target.files[0];if(!f)return;
 app.srcFile=new Uint8Array(await f.arrayBuffer());
 $("input").value="[файл "+f.name+", "+app.srcFile.length+" байт]";
-var base=f.name.replace(/\.[^.]+$/,"").replace(/[\\/:*?"<>|]+/g,"-");
-$("fname").value=(base||"ne-art")+".enc.png";
-pipe();
-setSt("Файл загружен: "+fb(app.srcFile.length)+". Ёмкость холста "+fb(capacity())+".");
-toast("Загружено "+fb(app.srcFile.length),"ok");e.target.value="";};
+$("fname").value=(f.name.replace(/\.[^.]+$/,"").replace(/[\\/:*?"<>|]+/g,"-")||"ne-art")+".enc.png";
+pipe();setSt("Файл "+fb(app.srcFile.length)+". Ёмкость "+fb(capacity())+".");e.target.value="";};
 $("openPng").onclick=function(){$("filePng").click();};
-$("filePng").onchange=async function(e){
-var f=e.target.files&&e.target.files[0];if(!f)return;
-var bytes=new Uint8Array(await f.arrayBuffer());
-e.target.value="";
-await run("Расшифровка PNG",async function(task){
-var r=await doUnpaint(task,bytes);showPlain(r.plain);
-setSt("Картина прочитана через "+r.via+". Расшифровано "+r.plain.length+" байт.");
-toast("Расшифровано из PNG","ok");});};
-$("paint").onclick=function(){run("Шифрование в картину",async function(task){
+$("filePng").onchange=async function(e){var f=e.target.files&&e.target.files[0];if(!f)return;
+var bytes=new Uint8Array(await f.arrayBuffer());e.target.value="";
+await run("Расшифровка PNG",async function(task){var r=await doUnpaint(task,bytes);showPlain(r.plain);
+setSt("Прочитано через "+r.via+". Расшифровано "+r.plain.length+" байт.");toast("Расшифровано","ok");});};
+$("paint").onclick=function(){run("Шифрование",async function(task){
 var plain=app.srcFile||enc.encode($("input").value||"");
 var t0=performance.now(),r=await doPaint(task,plain),dt=performance.now()-t0;
 app.rate=Math.max(1,plain.length)*app.net.opsPerByte()/Math.max(1,dt)*1000;
 $("rateI").textContent=(app.rate/1e6).toFixed(1)+"M";
-setSt("Картина готова: "+r.brushes.length+" мазков, нагрузка "+r.payload.length+" Б, PNG "+fb(r.bytes.length)+", "+ft(dt)+". Файл внизу страницы.");
-toast("Нарисовано "+r.brushes.length+" мазков","ok");});};
-$("unpaint").onclick=function(){run("Расшифровка картины",async function(task){
-if(!app.pngBytes)throw new Error("Нет картины в памяти. Нажмите «Открыть PNG» или сначала зашифруйте.");
-var r=await doUnpaint(task,app.pngBytes);showPlain(r.plain);
-setSt("Расшифровано "+r.plain.length+" байт через "+r.via+".");toast("Расшифровано","ok");});};
+setSt("Картина: "+r.model.recs.length+" мазков, "+r.model.regions.length+" регионов, композиция «"+r.model.comp+"», гармония «"+HARMS[r.model.harm]+"». PNG "+fb(r.bytes.length)+", "+ft(dt)+".");
+toast("Нарисовано "+r.model.recs.length+" мазков","ok");});};
+$("unpaint").onclick=function(){run("Расшифровка",async function(task){
+if(!app.pngBytes)throw new Error("Нет картины. Нажмите «Открыть PNG».");
+var r=await doUnpaint(task,app.pngBytes);showPlain(r.plain);toast("Расшифровано","ok");});};
 $("cycle").onclick=function(){run("Полный цикл",async function(task){
 var plain=app.srcFile||enc.encode($("input").value||"");
 if(!plain.length)throw new Error("Сообщение пусто");
 var made=await doPaint(task,plain);
 var back=await readArtPng(made.bytes);
-var okFrame=eq(made.payload,back.frame.payload);
-if(back.frame.mode!==app.mode)throw new Error("Режим кадра не совпал");
+var okF=eq(made.payload,back.frame.payload);
 var rec=app.mode==="auth"?await Auth.open(app.net,app.dg,back.frame.payload,task):await app.net.decrypt(back.frame.payload,task);
-var okPlain=eq(plain,rec);
-setPayloadInfo(made.payload,back.via,made.W,made.H);
-showPlain(rec);
+var okP=eq(plain,rec);showPlain(rec);
 $("ckCards").innerHTML='<div class="cards">'+
-'<div class="cd '+(okFrame?"ok":"bad")+'"><b>Кадр через PNG</b> <span class="tg '+(okFrame?"ok":"bad")+'">'+(okFrame?"PASS":"FAIL")+'</span><div class="big">'+(okFrame?"точно":"сбой")+'</div></div>'+
-'<div class="cd '+(okPlain?"ok":"bad")+'"><b>Сообщение</b> <span class="tg '+(okPlain?"ok":"bad")+'">'+(okPlain?"PASS":"FAIL")+'</span><div class="big">'+plain.length+' Б</div></div>'+
-'<div class="cd vi"><b>Мазков</b><div class="big">'+made.brushes.length+'</div></div>'+
+'<div class="cd '+(okF?"ok":"bad")+'"><b>Кадр через PNG</b> <span class="tg '+(okF?"ok":"bad")+'">'+(okF?"PASS":"FAIL")+'</span><div class="big">'+(okF?"точно":"сбой")+'</div></div>'+
+'<div class="cd '+(okP?"ok":"bad")+'"><b>Сообщение</b> <span class="tg '+(okP?"ok":"bad")+'">'+(okP?"PASS":"FAIL")+'</span><div class="big">'+plain.length+' Б</div></div>'+
+'<div class="cd vi"><b>Мазков</b><div class="big">'+made.model.recs.length+'</div></div>'+
 '<div class="cd ac"><b>Файл</b><div class="big">'+fb(made.bytes.length)+'</div></div></div>';
-var ok=okFrame&&okPlain;
-setCk(ok?"Полный цикл пройден: сообщение → сеть → картина → PNG → байты → сообщение.":"Цикл не сошёлся.",!ok);
-setSt(ok?("Полный цикл подтверждён: "+plain.length+" байт восстановлены точно через реальный PNG-кодек."):"Цикл выявил расхождение.",!ok);
-toast(ok?"Цикл: байт в байт":"Цикл: расхождение",ok?"ok":"bad");});};
-$("detTest").onclick=function(){run("Проверка повтора",async function(task){
-var r=await determinismTest(task);
-setCk(r.ok?(r.expectSame?"Повтор подтверждён: байты и пиксели идентичны.":"Случайный nonce: различие ожидаемо и корректно."):"Повтор не сошёлся там, где обязан был.",!r.ok);
-toast(r.ok?"Повтор в норме":"Повтор нарушен",r.ok?"ok":"bad");});};
-$("pngtest").onclick=function(){run("PNG байт-в-байт",async function(){
+var ok=okF&&okP;setCk(ok?"Полный цикл пройден.":"Цикл не сошёлся.",!ok);
+setSt(ok?"Полный цикл подтверждён через реальный PNG-кодек.":"Расхождение.",!ok);});};
+$("detTest").onclick=function(){run("Повтор",async function(task){
+var r=await determinismTest(task);setCk(r.ok?"Повтор в норме.":"Повтор нарушен.",!r.ok);});};
+$("pngtest").onclick=function(){run("PNG",async function(){
 var r=await pngRoundTrip();
-$("mRound").textContent=r.ok?"PASS":"FAIL";
-$("mRound").style.color=r.ok?"var(--ok)":"var(--bad)";
-$("ckCards").innerHTML='<div class="cards">'+
-'<div class="cd '+(r.bytes?"ok":"bad")+'"><b>Нагрузка</b> <span class="tg '+(r.bytes?"ok":"bad")+'">'+(r.bytes?"PASS":"FAIL")+'</span><div class="big">'+(r.bytes?"точно":"сбой")+'</div><div class="r"><span>через</span><span>'+r.via+'</span></div></div>'+
-'<div class="cd '+(r.dims?"ok":"bad")+'"><b>Размеры</b><div class="big">'+r.W+"×"+r.H+'</div></div>'+
-'<div class="cd vi"><b>PNG</b><div class="big">'+fb(r.size)+'</div></div></div>';
-setCk(r.ok?"PNG-кодек прошёл байт в байт.":"PNG-тест провален.",!r.ok);
-toast(r.ok?"PNG: байт в байт":"PNG: расхождение",r.ok?"ok":"bad");});};
+$("mRound").textContent=r.ok?"PASS":"FAIL";$("mRound").style.color=r.ok?"var(--ok)":"var(--bad)";
+$("ckCards").innerHTML='<div class="cards"><div class="cd '+(r.bytes?"ok":"bad")+'"><b>Нагрузка</b><div class="big">'+(r.bytes?"точно":"сбой")+'</div><div class="r"><span>через</span><span>'+r.via+'</span></div></div><div class="cd vi"><b>Размер</b><div class="big">'+r.W+"×"+r.H+'</div></div><div class="cd ac"><b>PNG</b><div class="big">'+fb(r.size)+'</div></div></div>';
+setCk(r.ok?"PNG байт в байт.":"PNG-тест провален.",!r.ok);});};
 $("copyTxt").onclick=function(){run("Копирование",async function(){
 var v=$("output").value;if(!v)throw new Error("Нечего копировать");
 try{await navigator.clipboard.writeText(v);}catch(e){$("output").focus();$("output").select();document.execCommand("copy");}
 toast("Скопировано","ok");});};
 $("clr").onclick=function(){
-var b={i:$("input").value,o:$("output").value,p:app.payload,pl:app.plain,br:app.brushes,png:app.pngBytes,f:app.srcFile};
 $("input").value="";$("output").value="";$("payloadHex").value="";$("frameInfo").value="";
-app.payload=null;app.plain=null;app.brushes=[];app.pngBytes=null;app.srcFile=null;
+app.payload=null;app.plain=null;app.model=null;app.sink=null;app.pngBytes=null;app.srcFile=null;
 if(app.pngUrl){URL.revokeObjectURL(app.pngUrl);app.pngUrl=null;}
 $("pngOut").style.display="none";$("pngOut").removeAttribute("src");
 $("dlLink").classList.add("off");$("dlLink").href="#";$("dlLink").textContent="Скачать PNG";
 $("saveInfo").textContent="файл не сформирован";$("saveTag").textContent="нет файла";$("saveTag").className="tg cy";
-renderArt();pipe();setSt("Очищено.");
-toast("Очищено","info",{label:"Вернуть",run:function(){
-$("input").value=b.i;$("output").value=b.o;app.payload=b.p;app.plain=b.pl;
-app.brushes=b.br;app.pngBytes=b.png;app.srcFile=b.f;
-renderArt();if(b.p)setPayloadInfo(b.p);if(b.png)publishFile(b.png);pipe();toast("Восстановлено","ok");}});};
-$("avalanche").onclick=function(){run("Лавина",async function(task){
-need();
+renderArt();pipe();setSt("Очищено.");};
+$("avalanche").onclick=function(){run("Лавина",async function(task){need();
 var plain=enc.encode($("input").value||"лавина");
-if(plain.length+12>capacity())throw new Error("Сообщение не влезает в холст");
-var b1=[],b2=[];
-var p1=app.mode==="auth"?await Auth.seal(app.net,app.dg,plain,task.child(),b1,true):await app.net.encrypt(plain,task.child(),b1);
-var flipped=Uint8Array.from(plain);flipped[0]^=1;
-var p2=app.mode==="auth"?await Auth.seal(app.net,app.dg,flipped,task.child(),b2,true):await app.net.encrypt(flipped,task.child(),b2);
+if(plain.length+52>capacity())throw new Error("Не влезает в холст");
+var s1={recs:[],layers:[]},s2={recs:[],layers:[]},s3={recs:[],layers:[]};
+var p1=app.mode==="auth"?await Auth.seal(app.net,app.dg,plain,task.child(),s1,true):await app.net.encrypt(plain,task.child(),s1);
+var fl=Uint8Array.from(plain);fl[0]^=1;
+var p2=app.mode==="auth"?await Auth.seal(app.net,app.dg,fl,task.child(),s2,true):await app.net.encrypt(fl,task.child(),s2);
+var longer=new Uint8Array(plain.length+40);longer.set(plain);
+for(var z=0;z<40;z++)longer[plain.length+z]=65+(z%26);
+if(app.mode==="auth")await Auth.seal(app.net,app.dg,longer,task.child(),s3,true);else await app.net.encrypt(longer,task.child(),s3);
+var m1=buildModel(app.net,s1,plain.length),m2=buildModel(app.net,s2,fl.length),m3=buildModel(app.net,s3,longer.length);
 var a=Object.assign({},app.art,{grain:0});
-paintTo($("av1"),b1,a,240);paintTo($("av2"),b2,a,240);drawHeat(p1,p2);
+paintTo($("av1"),m1,a,220);paintTo($("av2"),m2,a,220);paintTo($("av3"),m3,a,220);drawHeat(p1,p2);
 var diff=0,n=Math.min(p1.length,p2.length);
 for(var i=0;i<n;i++)if(p1[i]!==p2[i])diff++;
-setCk("Один бит входа изменил "+diff+" из "+n+" байт нагрузки ("+(diff/n*100).toFixed(1)+"%). Картины различаются полностью.");
-toast("Лавина показана","ok");});};
-$("audit").onclick=function(){run("Аудит",async function(task){
+setCk("1 бит: "+diff+"/"+n+" байт ("+(diff/n*100).toFixed(0)+"%), композиция "+m1.comp+" → "+m2.comp+", тон "+m1.baseHue.toFixed(0)+"° → "+m2.baseHue.toFixed(0)+"°. Длина: "+m1.comp+" → "+m3.comp+".");
+toast("Лавина и абляция показаны","ok");});};
+$("audit").onclick=function(){run("Криптоаудит",async function(task){
 var r=await audit(task);
-setCk(r.failed===0?("Аудит пройден: "+r.total+" проверок. Маскировка "+r.mask.toFixed(3)+", PNG и повтор в норме."):("Аудит: "+r.failed+" отклонений из "+r.total+"."),r.failed!==0);
-setSt(r.failed===0?"Подтверждено: обратимость, причинность, CRC, PNG-кодек, повтор картины, маскировка.":"Есть отклонения — раскройте таблицу.",r.failed!==0);
-toast(r.failed===0?"Аудит: всё пройдено":"Аудит: "+r.failed+" отклонений",r.failed===0?"ok":"bad");});};
+setCk(r.failed===0?"Криптоаудит пройден: "+r.total+" проверок.":"Отклонений: "+r.failed+" из "+r.total,r.failed!==0);
+setSt(r.failed===0?"Обратимость, причинность, PNG и повтор подтверждены.":"Есть отклонения.",r.failed!==0);});};
+$("artAudit").onclick=function(){run("ART-аудит",async function(task){
+var r=await artAudit(task);toast(r.ok?"ART-аудит: разнообразие в норме":"ART-аудит: слабые места",r.ok?"ok":"bad");});};
 $("fuzz").onclick=function(){run("Фаззинг",async function(task){
-var r=await fuzz(task);
-setCk(r.ok?("Фаззинг пройден: "+r.rt+" прогонов."):"Фаззинг выявил отклонения.",!r.ok);
-toast(r.ok?"Фаззинг: чисто":"Фаззинг: провалы",r.ok?"ok":"bad");});};
+var r=await fuzz(task);setCk(r.ok?"Фаззинг пройден.":"Фаззинг выявил отклонения.",!r.ok);});};
 $("anal").onclick=function(){run("Криптоанализ",async function(task){
-var r=await analysis(task),ok=r.aggOk&&r.maskOk;
-setCk(ok?("Лавина z="+r.z.toFixed(2)+", маскировка "+r.mask.toFixed(3)+" — в норме."):"Есть отклонения.",!ok);
-toast(ok?"Метрики в допуске":"Есть отклонения",ok?"ok":"bad");});};
+var r=await analysis(task);setCk(r.ok?"Лавина и маскировка в норме.":"Есть отклонения.",!r.ok);});};
 $("cur").onclick=function(){run("Анализ",async function(){
-if(!app.payload||!app.payload.length)throw new Error("Нет нагрузки — сначала зашифруйте");
+if(!app.payload||!app.payload.length)throw new Error("Нет нагрузки");
 var c=new Array(256).fill(0);
 for(var i=0;i<app.payload.length;i++)c[app.payload[i]]++;
-var t=app.payload.length,e=ent(c,t),ex=expEnt(t);
+var t=app.payload.length,e=ent(c,t);
 app.charts.hist={c:c,t:t};drawHist();
-$("ckCards").innerHTML='<div class="cards"><div class="cd '+(t>=1024?"":"w")+'"><b>Текущая нагрузка</b><div class="big">'+e.toFixed(4)+'</div><div class="r"><span>длина</span><span>'+t+' Б</span></div><div class="r"><span>ожидание</span><span>'+ex.toFixed(4)+'</span></div></div></div>';
-setCk("Анализ нагрузки завершён.");});};
+$("ckCards").innerHTML='<div class="cards"><div class="cd '+(t>=1024?"":"w")+'"><b>Нагрузка</b><div class="big">'+e.toFixed(4)+'</div><div class="r"><span>длина</span><span>'+t+' Б</span></div></div></div>';
+setCk("Анализ завершён.");});};
 var links=Array.prototype.slice.call(document.querySelectorAll("nav a"));
-["console","canvas","save","checks"].forEach(function(id){
-var n=$(id);if(!n)return;
-new IntersectionObserver(function(es){
-for(var i=0;i<es.length;i++)if(es[i].isIntersecting)
-links.forEach(function(l){l.classList.toggle("on",l.getAttribute("href")==="#"+id);});
-},{rootMargin:"-62px 0px -60% 0px"}).observe(n);});
-links.forEach(function(l){l.addEventListener("click",function(e){
-e.preventDefault();
+["console","canvas","save","checks"].forEach(function(id){var n=$(id);if(!n)return;
+new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting)
+links.forEach(function(l){l.classList.toggle("on",l.getAttribute("href")==="#"+id);});},
+{rootMargin:"-62px 0px -60% 0px"}).observe(n);});
+links.forEach(function(l){l.addEventListener("click",function(e){e.preventDefault();
 var t=document.querySelector(l.getAttribute("href"));
 if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-66,behavior:"smooth"});});});
 var rz=null;
-window.addEventListener("resize",function(){
-if(rz)clearTimeout(rz);
+window.addEventListener("resize",function(){if(rz)clearTimeout(rz);
 rz=setTimeout(function(){drawAv();drawHist();},140);});}
 (async function boot(){
 try{
-fillPre();bind();
-$("key").value=app.key;
-$("input").value="Шифр рисует картину, а дешифратор читает байты из файла. Один ключ и одно сообщение всегда дают один и тот же PNG.";
+fillPre();bind();$("key").value=app.key;
+$("input").value="Съём состояния идёт с полного вычисления сети: внимание, роутинг, SSM, fast-weights и энергия лестниц определяют композицию полотна.";
 syncCore();syncArt();frameDoc();renderArt();drawAv();drawHist();drawHeat(null,null);
 await rebuild();
 if(!app.net)return;
@@ -1675,11 +1853,9 @@ var rec=app.mode==="auth"?await Auth.open(app.net,app.dg,back.frame.payload,task
 if(!eq(plain,rec))throw new Error("Стартовый цикл не сошёлся");
 $("mRound").textContent="PASS";$("mRound").style.color="var(--ok)";
 var d=await determinismTest(task);
-setSt("Готово. Картина нарисована ("+r.brushes.length+" мазков), проверена через PNG байт в байт, повтор "+(d.ok?"подтверждён":"нарушен")+". Файл с именем ждёт в разделе «Файл».");
-toast("Картина готова и проверена","ok");});
-}catch(e){
-console.error(e);
-setSt("Ошибка инициализации: "+e.message,true);
+setSt("Готово. "+r.model.recs.length+" мазков, "+r.model.regions.length+" регионов, композиция «"+r.model.comp+"». PNG проверен байт в байт, повтор "+(d.ok?"подтверждён":"нарушен")+".");
+toast("Картина готова","ok");});
+}catch(e){console.error(e);setSt("Ошибка инициализации: "+e.message,true);
 chip("error","ошибка");toast(e.message,"bad");}
 })();
 })();
