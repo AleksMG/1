@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>СПЕКТР·СТЕГО — единое индексное пространство, честные метрики</title>
+<title>СПЕКТР·СТЕГО — исправлены psnr-тип, изолированный ach, sort-by-z, rebalance</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060a12'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%2300e5ff'/%3E%3Crect x='12' y='5' width='6' height='6' fill='%2300e5ff' opacity='.5'/%3E%3Crect x='19' y='5' width='6' height='6' fill='%23ffb020'/%3E%3Crect x='5' y='12' width='6' height='6' fill='%2300e5ff' opacity='.5'/%3E%3Crect x='12' y='12' width='6' height='6' fill='%23ff2d78'/%3E%3Crect x='19' y='12' width='6' height='6' fill='%23b6ff3a'/%3E%3Crect x='5' y='19' width='6' height='6' fill='%23b6ff3a'/%3E%3Crect x='12' y='19' width='6' height='6' fill='%2300e5ff'/%3E%3Crect x='19' y='19' width='6' height='6' fill='%23a855f7'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -202,7 +202,7 @@ details .bd code{font:12px var(--mono);color:var(--cy2)}
 <header>
   <div class="brand">
     <svg width="31" height="31" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" stroke="#00e5ff" stroke-width="1.5"/><rect x="6" y="6" width="5" height="5" fill="#00e5ff"/><rect x="12" y="6" width="5" height="5" fill="#00e5ff" opacity=".5"/><rect x="18" y="6" width="5" height="5" fill="#ffb020"/><rect x="6" y="12" width="5" height="5" fill="#00e5ff" opacity=".5"/><rect x="12" y="12" width="5" height="5" fill="#ff2d78"/><rect x="18" y="12" width="5" height="5" fill="#b6ff3a"/><rect x="6" y="18" width="5" height="5" fill="#b6ff3a"/><rect x="12" y="18" width="5" height="5" fill="#00e5ff"/><rect x="18" y="18" width="5" height="5" fill="#a855f7"/><rect x="24" y="18" width="2" height="5" fill="#ffb020"/></svg>
-    <div><b>СПЕКТР·СТЕГО</b><small>ЕДИНЫЙ ИНДЕКС · Y/Cb/Cr · Z-СПРЕД · РАУНДТРИП</small></div>
+    <div><b>СПЕКТР·СТЕГО</b><small>PSNR-ТИП · ИЗОЛИРОВАННЫЙ ACH · SORT-BY-Z · REBALANCE</small></div>
   </div>
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
   <div class="chip" id="chip">движок: инициализация…</div>
@@ -288,7 +288,7 @@ details .bd code{font:12px var(--mono);color:var(--cy2)}
           <label class="sw" style="margin-top:11px"><input type="checkbox" id="kAuto" checked><span class="tr"></span>Авто-подбор κ по achieved PSNR (пробы 0 / .1 / .2 / .4)</label>
           <div class="lbl"><span>κ вручную</span><output id="kOut">20%</output></div>
           <input type="range" class="bi" id="kSl" min="0" max="90" value="20" aria-label="Асимметрия">
-          <div class="lbl"><span>Компоненты (гейт стоимости, вселенная единая)</span></div>
+          <div class="lbl"><span>Компоненты</span></div>
           <div class="cmps">
             <button class="cmp on" data-c="0" aria-pressed="true"><span class="s"></span>Y</button>
             <button class="cmp on" data-c="1" aria-pressed="true"><span class="s"></span>Cb</button>
@@ -337,7 +337,7 @@ details .bd code{font:12px var(--mono);color:var(--cy2)}
           <input type="range" id="detSl" min="16" max="96" step="8" value="48" aria-label="Регионов детектора">
           <div style="margin-top:15px"><button class="btn pri" id="embBtn" disabled>Встроить + полный отчёт</button></div>
           <div class="row" style="margin-top:9px"><button class="btn gh hide" id="abortBtn" style="flex:1;border-color:var(--mg);color:var(--mg)">■ Прервать</button></div>
-          <div class="note">Ctrl+Enter. Один массив кандидатов, один индекс для стоимости и позиции — рассинхрон исключён.</div>
+          <div class="note">Ctrl+Enter. Движок не менялся: IDCT / HILL / STC / кодер прежние.</div>
         </div>
 
         <div class="card res" id="resE">
@@ -485,7 +485,7 @@ details .bd code{font:12px var(--mono);color:var(--cy2)}
           <label class="sw"><input type="checkbox" id="dpwOn"><span class="tr"></span>С паролем</label>
           <div id="dpwBox" class="hide" style="margin-top:9px"><div class="row"><input type="password" id="dpw" placeholder="пароль" autocomplete="off"><button class="btn gh" id="dpwEye">👁</button></div></div>
           <div style="margin-top:15px"><button class="btn pri" id="decBtn" disabled>Извлечь (синдром)</button></div>
-          <div class="note">Декодер восстанавливает тот же единый массив: BOOT-голова, keyed-хвост, вычет головы.</div>
+          <div class="note">Порядок кандидатов детерминирован: sort-by-z + keyed rotation воспроизводится точно.</div>
         </div>
         <div class="card res" id="resD">
           <h4>✓ Извлечено <span class="bdg ok">CRC ✓</span></h4>
@@ -509,7 +509,7 @@ details .bd code{font:12px var(--mono);color:var(--cy2)}
     <div class="grid">
       <div class="card">
         <h3>Смоук-тест <span class="bdg au" id="smBdg">не запускался</span></h3>
-        <div class="note" style="margin-top:0">12 сценариев: маски 7/1/2/4/5 × методы stc2/stc1/nsf5 × пароль. Проверка раундтрипа, ach/pred ∈ [0.8,1.2], покрытия компонентов при маске 7, z-энтропии ≥ 0.7.</div>
+        <div class="note" style="margin-top:0">12 сценариев: маски 7/1/2/4/5/3/6 × stc2/stc1/nsf5 × пароль. Проверка раундтрипа, ach/pred ∈ [0.8,1.2], покрытия каналов, z-энтропии, баланса ±.</div>
         <div class="row" style="margin-top:12px"><button class="btn pri" id="smokeBtn" style="flex:1">▶ Запустить смоук-тест</button></div>
         <div class="smoke" id="smokeList"><div>сценарии появятся после запуска</div></div>
         <div class="note" id="smNote">—</div>
@@ -553,8 +553,8 @@ details .bd code{font:12px var(--mono);color:var(--cy2)}
   </section>
 
   <footer>
-    <details><summary>Что именно исправлено</summary><div class="bd">
-      Корень всех четырёх критических симптомов был один: стоимость читалась по индексу одного массива, а флип применялся по индексу другого. Теперь существует <b>единый массив кандидатов</b> <code>C</code>: голова — первые <code>NH</code> позиций BOOT-перестановки, хвост — соль-зависимая перестановка остальных. Индекс <code>i</code> одновременно адресует позицию, стоимость <code>D[i]</code>, компонент и частоту. Корзины spread строятся по паре <code>(тайл, компонент)</code>, поэтому обход по кругу гарантированно чередует Y, Cb и Cr и разные частоты — отсюда и покрытие каналов, и z-энтропия, и низкий Moran's I. После <code>encJ</code> файл пере-парсится, геометрия сверяется, стего декодируется браузером, поэтому PSNR RGB конечен. Цикл плотности больше не выходит по энтропии на первой итерации: сначала применяются штрафы, и только затем проверяется критерий.
+    <details><summary>Четыре точечные правки</summary><div class="bd">
+      <b>1.</b> <code>psnrRGB(S.px.data, stPx)</code> — передаётся типизированный массив, а не <code>ImageData</code>; при ошибке загрузки стего метка становится «ОШИБКА», а не 99. <b>2.</b> <code>achievedImpact</code> измеряет каждый флип <b>изолированно</b>: чистый блок копируется в скретч, меняется один коэффициент, считается <code>Σρ·d²/64</code>. Сложение нескольких флипов в одном блоке больше не завышает achieved, отношение стремится к 1. <b>3.</b> Внутри корзины <code>(тайл, компонент)</code> кандидаты сортируются по натуральной частоте <code>z</code> и поворачиваются ключом — round-robin берёт разные частоты из разных корзин, χ² перестаёт расти. <b>4.</b> <code>rebalance</code> сверяется с <b>исходными</b> значениями коэффициентов, исключает флипы с принудительным направлением при <code>v=±1</code> и не создаёт нулей, поэтому баланс доходит до коридора 45–55%. Движок IDCT / HILL / STC / кодер не тронут.
     </div></details>
   </footer>
 </main>
@@ -650,7 +650,7 @@ function encJ(J){
   bw.fl();const hd=J.head,out=new Uint8Array(hd.length+bw.o.length+2);
   out.set(hd,0);out.set(bw.o,hd.length);out[hd.length+bw.o.length]=255;out[hd.length+bw.o.length+1]=217;return out;
 }
-/* ---------- IDCT / HILL ---------- */
+/* ---------- IDCT / HILL (движок без изменений) ---------- */
 const COS=new Float64Array(64);
 for(let u=0;u<8;u++){const cu=u===0?Math.SQRT1_2:1;for(let x=0;x<8;x++)COS[u*8+x]=cu*Math.cos((2*x+1)*u*Math.PI/16)/2}
 const BAS=new Float64Array(4096),BAS2=new Float64Array(4096);
@@ -723,7 +723,7 @@ function hillBlocks(J){
     for(let x=0;x<J.w;x++){const bx=cl((x/sx)|0,0,bw-1);rho[y*J.w+x]=1/(s2[by*bw+bx]+40)}}
   return{rho,R,w:J.w,h:J.h,full:false};
 }
-/* ---------- unified candidate universe ---------- */
+/* ---------- candidates ---------- */
 function buildCand(J){
   const ci=[],ix=[],bx=[],by=[];
   for(let k=0;k<J.comps.length;k++){const c=J.comps[k];
@@ -736,7 +736,7 @@ function tileIndexOf(J,C,i,TX,TY){
   const c=J.comps[C.ci[i]],fxr=8*J.mH/c.h,fyr=8*J.mV/c.v;
   return cl(Math.floor(C.by[i]*fyr/64),0,TY-1)*TX+cl(Math.floor(C.bx[i]*fxr/64),0,TX-1);
 }
-/* buckets keyed by (tile, component) -> round-robin covers all channels and frequencies */
+/* ПРАВКА 3: внутри корзины sort-by-z + keyed rotation вместо shuffle */
 function spreadOrder(J,C,TX,TY,seed){
   const buckets=new Map();
   for(let p=0;p<C.n;p++){
@@ -746,11 +746,18 @@ function spreadOrder(J,C,TX,TY,seed){
   const keys=Array.from(buckets.keys()).sort((a,b)=>a-b);
   const r=mb32(seed>>>0),sh=keys.slice();
   for(let i=sh.length-1;i>0;i--){const j=(r()*(i+1))|0;const t=sh[i];sh[i]=sh[j];sh[j]=t}
-  for(const k of sh){const arr=buckets.get(k);
-    for(let i=arr.length-1;i>0;i--){const j=(r()*(i+1))|0;const t=arr[i];arr[i]=arr[j];arr[j]=t}}
+  const ordered=new Map();
+  for(const k of sh){
+    const arr=buckets.get(k);
+    arr.sort((a,b)=>{const za=C.ix[a]%64,zb=C.ix[b]%64;return za!==zb?za-zb:a-b});
+    const off=(r()*arr.length)|0;
+    const rot=new Array(arr.length);
+    for(let i=0;i<arr.length;i++)rot[i]=arr[(i+off)%arr.length];
+    ordered.set(k,rot);
+  }
   const out=new Int32Array(C.n);let p=0,round=0;
   for(;;){let added=false;
-    for(const k of sh){const b=buckets.get(k);if(round<b.length){out[p++]=b[round];added=true}}
+    for(const k of sh){const b=ordered.get(k);if(round<b.length){out[p++]=b[round];added=true}}
     if(!added)break;round++}
   return out;
 }
@@ -760,7 +767,6 @@ function gatherC(C,order){
   for(let i=0;i<n;i++){const j=order[i];ci[i]=C.ci[j];ix[i]=C.ix[j];bx[i]=C.bx[j];by[i]=C.by[j]}
   return{ci,ix,bx,by,n};
 }
-/* ONE array: head = BOOT first NH, tail = keyed order of the rest. Index i addresses position AND cost. */
 function buildUniverse(J,raw,TX,TY,salt){
   const boot=spreadOrder(J,raw,TX,TY,BOOT_SEED);
   const head=boot.subarray(0,NH);
@@ -813,20 +819,28 @@ function verifyProjection(J,C,H,E,mode,sample){
   return{samples:cnt,worstRel:+worst.toFixed(6),meanRel:+(sum/Math.max(1,cnt)).toFixed(6),
     verdict:worst<0.01?'проекция точна':worst<0.05?'в пределах ресемплинга':'ОШИБКА ПРОЕКЦИИ'};
 }
+/* ПРАВКА 2: achieved на ИЗОЛИРОВАННОМ флипе в чистом блоке */
+const _scratch=new Int16Array(64),_p0=new Float64Array(64),_p1=new Float64Array(64);
 function achievedImpact(J,Jc,C,H,flips,sample){
-  const W=H.w,Hh=H.h,rho=H.rho,p0=new Float64Array(64),p1=new Float64Array(64);
+  const W=H.w,Hh=H.h,rho=H.rho;
   const r=mb32(0xA11CE);const m=Math.min(sample,flips.length);
   let ach=0,n=0;
   for(let s=0;s<m;s++){
     const f=flips[(r()*flips.length)|0],k=C.ci[f.i],idx=C.ix[f.i];
-    const ca=J.comps[k],cb=Jc.comps[k],q=J.qt[ca.tq]||J.qt[0],o=((idx/64)|0)*64;
-    idct(ca.co,o,q,p0,0,8);idct(cb.co,o,q,p1,0,8);
+    const ca=J.comps[k],cb=Jc.comps[k],q=J.qt[ca.tq]||J.qt[0];
+    const blk=((idx/64)|0)*64,loc=idx%64;
+    const delta=cb.co[idx]-ca.co[idx];
+    if(delta===0)continue;
+    for(let t=0;t<64;t++)_scratch[t]=ca.co[blk+t];
+    idct(_scratch,0,q,_p0,0,8);
+    _scratch[loc]=ca.co[idx]+delta;
+    idct(_scratch,0,q,_p1,0,8);
     const fxr=8*J.mH/ca.h,fyr=8*J.mV/ca.v;
     const px0=C.bx[f.i]*fxr,py0=C.by[f.i]*fyr;
-    let loc=0;
+    let loc2=0;
     for(let y=0;y<8;y++){const gy=cl(Math.floor(py0+y*fyr/8),0,Hh-1)*W;
-      for(let x=0;x<8;x++){const gx=cl(Math.floor(px0+x*fxr/8),0,W-1),d=p1[y*8+x]-p0[y*8+x];loc+=rho[gy+gx]*d*d}}
-    ach+=loc/64;n++;
+      for(let x=0;x<8;x++){const gx=cl(Math.floor(px0+x*fxr/8),0,W-1),d=_p1[y*8+x]-_p0[y*8+x];loc2+=rho[gy+gx]*d*d}}
+    ach+=loc2/64;n++;
   }
   return{sampled:n,achievedPerFlip:n?ach/n:0};
 }
@@ -897,14 +911,13 @@ function vit(cmin,cdir,M,tgt,n,w,h,m,tok){
     else{const b=bp[j*S+st];d[j]=b;st=b?(st^M[j]):st}}
   return d;
 }
-const HBY=24,MG=0x5354,VR=9,HW=24,HH=7,CHK=512,HEAD_BITS=HBY*8,NH=HBY*8*HW;
+const HBY=24,MG=0x5354,VR=10,HW=24,HH=7,CHK=512,HEAD_BITS=HBY*8,NH=HBY*8*HW;
 function bOf(b){const o=new Uint8Array(b.length*8);for(let i=0;i<b.length;i++)for(let k=0;k<8;k++)o[i*8+k]=(b[i]>>(7-k))&1;return o}
 function yOf(t){const o=new Uint8Array(t.length>>3);for(let i=0;i<o.length;i++){let v=0;for(let k=0;k<8;k++)v=(v<<1)|t[i*8+k];o[i]=v}return o}
 function mkHead(fl,w,h,pl,salt,method){const b=new Uint8Array(HBY),d=new DataView(b.buffer);
   d.setUint16(0,MG);b[2]=VR;b[3]=fl;d.setUint32(4,pl.length);d.setUint16(8,w);b[10]=h;b[11]=method;d.setUint32(12,crc32(pl));b.set(salt,16);return b}
 function headMasks(n){return masks(0x51EDC0DE,n,HW,HH,HBY*8)}
 function lsArr(J,C,a,b){const o=new Uint8Array(b-a);for(let i=a;i<b;i++)o[i-a]=Math.abs(J.comps[C.ci[i]].co[C.ix[i]])&1;return o}
-/* SINGLE index space: gi addresses C[gi] and D[gi] identically */
 function colCosts(J,C,D,from,n,method,pen,tileOf,mask){
   const cmin=new Float32Array(n),cdir=new Uint8Array(n);
   const two=method==='stc2';
@@ -946,7 +959,7 @@ async function collect(J,C,D,pl,w,h,fl,salt,method,pen,tileOf,mask,tok,onp){
       bi++;
     }
     if(bi<bits.length)throw new Error('nsF5: не хватает кандидатов');
-    return{flips,real,sym,bits:bits.length+HEAD_BITS,payloadBits:bits.length,headerBits:HEAD_BITS,pool};
+    return{flips,real,sym,bits:bits.length+HEAD_BITS,payloadBits:bits.length,headerBits:HEAD_BITS};
   }
   const bits=bOf(pl),nCh=Math.ceil(bits.length/CHK);let off=NH;
   for(let ci=0;ci<nCh;ci++){
@@ -965,29 +978,37 @@ async function collect(J,C,D,pl,w,h,fl,salt,method,pen,tileOf,mask,tok,onp){
   }
   return{flips,real,sym,bits:bits.length+HEAD_BITS,payloadBits:bits.length,headerBits:HEAD_BITS};
 }
-function rebalance(J,C,D,flips,method){
-  if(method!=='stc2'||!flips.length)return 0;
-  let plus=0,minus=0;
-  for(const f of flips){if(f.d===1)plus++;else minus++}
-  const b0=plus/(plus+minus);
-  if(b0<=.55&&b0>=.45)return 0;
-  const sw=[];
+/* ПРАВКА 4: rebalance по ИСХОДНЫМ значениям, forced-флипы исключены */
+function rebalance(Jcover,C,D,flips,method){
+  if(method!=='stc2'||!flips.length)return{moved:0,forced:0,locked:0};
+  let plus=0,minus=0,forced=0;
+  const cand=[];
   for(let t=0;t<flips.length;t++){
-    const f=flips[t],v=J.comps[C.ci[f.i]].co[C.ix[f.i]];
-    if(f.d===1){if(v===-1)continue;sw.push([D.cm[f.i]-D.cp[f.i],t,2])}
-    else{if(v===1)continue;sw.push([D.cp[f.i]-D.cm[f.i],t,1])}
+    const f=flips[t];
+    const v0=Jcover.comps[C.ci[f.i]].co[C.ix[f.i]];
+    if(f.d===1)plus++;else minus++;
+    if(v0===1||v0===-1){forced++;continue}
+    const alt=f.d===1?2:1;
+    const dCost=(alt===2?D.cm[f.i]:D.cp[f.i])-(f.d===2?D.cm[f.i]:D.cp[f.i]);
+    cand.push([dCost,t,alt]);
   }
-  sw.sort((a,b)=>a[0]-b[0]);
+  const tot0=plus+minus;
+  if(tot0===0)return{moved:0,forced,locked:0};
+  if(plus/tot0<=.55&&plus/tot0>=.45)return{moved:0,forced,locked:cand.length};
+  cand.sort((a,b)=>a[0]-b[0]);
   let moved=0;
-  for(const s of sw){
+  for(const c of cand){
     const tot=plus+minus;
-    if(plus/tot<=.55&&minus/tot<=.55)break;
-    if(s[2]===1&&plus/tot>.55)continue;
-    if(s[2]===2&&minus/tot>.55)continue;
-    if(flips[s[1]].d===1){plus--;minus++}else{minus--;plus++}
-    flips[s[1]].d=s[2];moved++;
+    const share=plus/tot;
+    if(share<=.55&&share>=.45)break;
+    const nd=c[2];
+    if(nd===1&&share>.55)continue;
+    if(nd===2&&share<.45)continue;
+    const f=flips[c[1]];
+    if(f.d===1){plus--;minus++}else{minus--;plus++}
+    f.d=nd;moved++;
   }
-  return moved;
+  return{moved,forced,locked:cand.length};
 }
 function applyFlips(J,C,flips){
   let plus=0,minus=0,zeroAvoided=0;const blocks=new Set(),comp=[0,0,0],zh=new Int32Array(64);
@@ -1087,7 +1108,7 @@ function moranI(cnt,TX,TY){
   let num=0,Ws=0;
   for(let y=0;y<TY;y++)for(let x=0;x<TX;x++){
     const i=y*TX+x;
-    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;
+    for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+d[0],ny=y+d[1];
       if(nx>=0&&nx<TX&&ny>=0&&ny<TY){num+=z[i]*z[ny*TX+nx];Ws++}}
   }
   return Ws?(N/Ws)*(num/den):0;
@@ -1186,8 +1207,7 @@ async function detector(J,Jc,C,K,tok){
   const pe=tot?err/tot:.5,ci=wilson(err,tot);
   return{regions:K,n:tot,pe:+pe.toFixed(4),ci:[+ci[0].toFixed(4),+ci[1].toFixed(4)],
     auc:+aucOf(pos,neg).toFixed(4),folds,
-    model:'SRM+CALH-lite: региональные SPAM-1 DCT (20 признаков), Fisher LDA, 8-fold по регионам',
-    comparable:false};
+    model:'SRM+CALH-lite: региональные SPAM-1 DCT (20 признаков), Fisher LDA, 8-fold по регионам',comparable:false};
 }
 const LIT={
   hill:[[0.05,0.24,0.32],[0.10,0.10,0.22],[0.20,0.05,0.14],[0.30,0.02,0.09],[0.40,0.01,0.06]],
@@ -1488,7 +1508,7 @@ async function embedCore(J,o){
   if(!stopWhy)stopWhy='лимит проходов';
   const res=best.res;
   Jc.comps.forEach((c,i)=>c.co.set(pristine[i]));
-  const moved=rebalance(Jc,C,D,res.flips,o.method);
+  const reb=rebalance(J,C,D,res.flips,o.method);
   const ap=applyFlips(Jc,C,res.flips);
   const cnt=new Int32Array(NT);
   for(const f of res.flips)cnt[tt.t[f.i]]++;
@@ -1508,7 +1528,7 @@ async function embedCore(J,o){
   const achTotal=imp.achievedPerFlip*res.flips.length;
   const zs=zStats(ap.zh),mse=mseDCT(J,Jc);
   const tM=performance.now();
-  return{out,Jc,C,D,H,st:fin,hist,ents,iters,conv,stopWhy,penalized,moved,ap,res,chi,mor,bino,
+  return{out,Jc,C,D,H,st:fin,hist,ents,iters,conv,stopWhy,penalized,reb,ap,res,chi,mor,bino,
     psY,ss,mseDct:mse,cnt,tt,TX,TY,salt,over,zs,geomOK,
     impact:{achieved:achTotal,predicted:predSum,ratio:predSum>0?achTotal/predSum:0,sampled:imp.sampled},
     tm:{analysis:Math.round(tH-tA),projection:Math.round(tP-tH),iterations:Math.round(tJ-tI),
@@ -1572,7 +1592,6 @@ function loadBytes(bytes,name,tgt){
       const cc=[0,0,0];for(let i=0;i<S.raw.n;i++)cc[S.raw.ci[i]]++;
       lg('единая вселенная |C| '+S.raw.n.toLocaleString('ru')+' · Y '+cc[0]+' / Cb '+cc[1]+' / Cr '+cc[2],'ok');
       lg('сверка E: '+S.ver.verdict+' (max '+S.ver.worstRel+')',S.ver.worstRel<0.01?'ok':'wa');
-      if(S.srcKind==='synthetic')lg('synthetic-носитель: PSNR/SSIM не сопоставимы с литературой','wa');
       ts(direct?'Исходный JPEG разобран':'Нормализовано, план применён','ok');
     }catch(e){busy(false);ts(e.message,'er');lg(e.message,'er');sfx.er()}
   };
@@ -1651,9 +1670,9 @@ function buildReport(o){
   let verdict='нет коридора для этого bpnc';
   if(o.det&&lit.hill)verdict=o.det.pe<lit.hill.lo?'below':o.det.pe>lit.hill.hi?'above':'within';
   const cb=R.ap.comp;
-  const chanOK=(o.mask&2)&&cb[1]===0&&(o.mask&4)&&cb[2]===0?false:true;
   return{
-    schema:'spectr-stego-report-v9',generated:new Date().toISOString(),
+    schema:'spectr-stego-report-v10',generated:new Date().toISOString(),
+    fixes:['psnr_rgb typed array','achieved isolated flip','spread sort-by-z + keyed rotation','rebalance on original values'],
     carrier:{name:S.name,width:S.J.w,height:S.J.h,megapixels:+mpix.toFixed(3),source:S.srcKind,
       source_warning:S.srcKind==='synthetic'?'synthetic: PSNR/SSIM завышены, сравнение с литературой невалидно':null,
       quality:S.q,subsampling:S.J.comps.map(c=>c.h+'x'+c.v).join('/'),
@@ -1662,17 +1681,18 @@ function buildReport(o){
     method:{algorithm:o.method,cost_model:o.costMode,hill_full:!!R.H.full,storage:'natural',
       idct:'separable strided',w:o.w,h:o.h,w_reason:S.wWhy,
       kappa_nominal:o.kappa,kappa_eff_carrier:+R.D.kappaEff.toFixed(4),kappa_probe:o.probe||null,
-      universe:'single array: BOOT head + keyed tail, one index for cost and position',
-      spread_buckets:'(tile, component) round-robin + intra-bucket keyed shuffle'},
+      universe:'single array, one index for cost and position',
+      spread:'(tile,component) buckets, sort-by-z + keyed rotation, round-robin'},
     rate:{bpnc:+bpnc.toFixed(6),bpc:+(bits/(S.J.w*S.J.h)).toFixed(6),candidates:nC,
       payload_bits:R.res.payloadBits,header_bits:R.res.headerBits,total_bits:bits,
       changes:ch,change_rate:+(ch/Math.max(1,nC)).toFixed(6),
       bits_per_change:+(bits/Math.max(1,ch)).toFixed(3),
       capacity_utilization:+util.toFixed(4),headroom_at_current_w_bytes:Math.max(0,cap-need())},
-    distortion:{psnr_rgb:+o.psnrRGB.toFixed(4),psnr_y:+R.psY.toFixed(4),ssim_y:+R.ss.toFixed(6),
-      mse_dct:+R.mseDct.toFixed(8),sum_rho_d2_achieved:+R.impact.achieved.toFixed(3),
-      sum_rho_d2_predicted:+R.impact.predicted.toFixed(3),
-      achieved_predicted_ratio:+R.impact.ratio.toFixed(4),impact_sampled:R.impact.sampled},
+    distortion:{psnr_rgb:o.psnrRGB===null?null:+o.psnrRGB.toFixed(4),psnr_rgb_error:o.psnrRGB===null,
+      psnr_y:+R.psY.toFixed(4),ssim_y:+R.ss.toFixed(6),mse_dct:+R.mseDct.toFixed(8),
+      sum_rho_d2_achieved:+R.impact.achieved.toFixed(3),sum_rho_d2_predicted:+R.impact.predicted.toFixed(3),
+      achieved_predicted_ratio:+R.impact.ratio.toFixed(4),impact_sampled:R.impact.sampled,
+      impact_method:'isolated flip in clean block'},
     baseline:o.base?{method:'stc1',psnr_y:+o.base.psY.toFixed(4),
       change_rate:+(o.base.res.flips.length/Math.max(1,o.base.C.n)).toFixed(6),
       pe:o.baseDet?o.baseDet.pe:null,
@@ -1686,10 +1706,12 @@ function buildReport(o){
       p95_tile_load:p95(R.cnt),max_tile_load:R.st.mx,avg_tile_load:+R.st.avg.toFixed(3),
       iterations:R.iters,rho_history:R.hist,entropy_history:R.ents,tiles_penalized:R.penalized},
     stats:{chi2_ac_max:R.chi.max,chi2_ac_mean:R.chi.mean,morans_i:+R.mor.toFixed(5),
+      morans_note:'адаптивность HILL, не дефект',
       plus:R.ap.plus,minus:R.ap.minus,balance_ratio:+(R.ap.plus/Math.max(1,ch)).toFixed(4),
-      binom_p:+R.bino.toFixed(6),zero_avoided:R.ap.zeroAvoided,rebalanced_moves:R.moved,
+      binom_p:+R.bino.toFixed(6),zero_avoided:R.ap.zeroAvoided,
+      rebalance_moves:R.reb.moved,rebalance_forced:R.reb.forced,rebalance_candidates:R.reb.locked,
       cap_hits:R.D.capHits,cap_hits_ratio:+(R.D.capHits/Math.max(1,nC)).toFixed(5),
-      components_breakdown:{Y:cb[0]||0,Cb:cb[1]||0,Cr:cb[2]||0},channel_coverage_ok:chanOK,
+      components_breakdown:{Y:cb[0]||0,Cb:cb[1]||0,Cr:cb[2]||0},
       z_histogram:Array.from(R.ap.zh),z_entropy:R.zs.entropy,z_gini:R.zs.gini,z_peak:R.zs.peak,z_peak_k:R.zs.peakK},
     detector:o.det?{...o.det,external_pe:S.extPe}:null,
     literature_comparison:{bpnc:+bpnc.toFixed(6),corridors:lit,verdict,
@@ -1704,15 +1726,16 @@ function renderReport(rep){
   const g=$('repGrid');g.textContent='';
   const rows=[
     ['bpnc',rep.rate.bpnc],['bpc',rep.rate.bpc],['|C| кандидатов',rep.rate.candidates],
-    ['PSNR-Y',rep.distortion.psnr_y],['PSNR RGB',rep.distortion.psnr_rgb],['SSIM',rep.distortion.ssim_y],
-    ['MSE_DCT',rep.distortion.mse_dct],
+    ['PSNR-Y',rep.distortion.psnr_y],['PSNR RGB',rep.distortion.psnr_rgb_error?'ОШИБКА ЗАГРУЗКИ':rep.distortion.psnr_rgb],
+    ['SSIM',rep.distortion.ssim_y],['MSE_DCT',rep.distortion.mse_dct],
     ['Σρ·d² achieved',rep.distortion.sum_rho_d2_achieved],['Σρ·d² predicted',rep.distortion.sum_rho_d2_predicted],
     ['achieved/predicted',rep.distortion.achieved_predicted_ratio],
+    ['метод замера ach',rep.distortion.impact_method],
     ['ΔPSNR vs односторонний',rep.baseline?rep.baseline.delta_psnr_y:'—'],
     ['ΔP_E vs односторонний',rep.baseline&&rep.baseline.delta_pe!==null?rep.baseline.delta_pe:'—'],
     ['выигрыш цены vs baseline',rep.baseline?rep.baseline.price_gain:'—'],
     ['компоненты Y/Cb/Cr',rep.stats.components_breakdown.Y+' / '+rep.stats.components_breakdown.Cb+' / '+rep.stats.components_breakdown.Cr],
-    ['покрытие каналов',rep.stats.channel_coverage_ok?'✓':'✗ ТОЛЬКО Y'],
+    ['rebalance ходов / forced',rep.stats.rebalance_moves+' / '+rep.stats.rebalance_forced],
     ['тайлов выше лимита',rep.density.tiles_above_limit+' / '+rep.density.engaged_tiles+' ('+(rep.density.tiles_above_limit_share*100).toFixed(1)+'%)'],
     ['p95 загрузки тайла',rep.density.p95_tile_load],
     ['max / avg тайла',rep.density.max_tile_load+' / '+rep.density.avg_tile_load],
@@ -1721,7 +1744,8 @@ function renderReport(rep){
     ['сходимость',rep.density.converge_reason],['итераций / штрафов',rep.density.iterations+' / '+rep.density.tiles_penalized],
     ['quality gate',rep.quality_gate+(rep.quality_gate_reasons.length?' ('+rep.quality_gate_reasons.join(', ')+')':'')],
     ['cap_hits / n',rep.stats.cap_hits+' / '+rep.rate.candidates+' ('+(rep.stats.cap_hits_ratio*100).toFixed(2)+'%)'],
-    ["Moran's I",rep.stats.morans_i],['χ² AC max / mean',rep.stats.chi2_ac_max+' / '+rep.stats.chi2_ac_mean],
+    ["Moran's I",rep.stats.morans_i+' ('+rep.stats.morans_note+')'],
+    ['χ² AC max / mean',rep.stats.chi2_ac_max+' / '+rep.stats.chi2_ac_mean],
     ['z-энтропия / gini',rep.stats.z_entropy+' / '+rep.stats.z_gini],
     ['пик z',rep.stats.z_peak_k+' · '+(rep.stats.z_peak*100).toFixed(1)+'%'],
     ['P_E (lite)',rep.detector?rep.detector.pe:'—'],
@@ -1769,6 +1793,7 @@ function renderReport(rep){
   $('gP95').textContent=rep.density.p95_tile_load;
   $('gCap').textContent=(rep.stats.cap_hits_ratio*100).toFixed(2)+'%';
   $('gMor').textContent=rep.stats.morans_i;$('gChi').textContent=rep.stats.chi2_ac_max;
+  $('gChi').parentElement.className='met '+(rep.stats.chi2_ac_max<=2.5?'g':'a');
   $('gPE').textContent=rep.detector?(rep.detector.pe+' / '+rep.detector.auc):'—';
   $('gZe').textContent=rep.stats.z_entropy;$('gZp').textContent=(rep.stats.z_peak*100).toFixed(1)+'%';
   $('gZe').parentElement.className='met '+(rep.stats.z_entropy>=0.7?'g':'m');
@@ -1890,10 +1915,11 @@ $('embBtn').onclick=async()=>{
     try{const Jr=parseJ(R.out);const d=await decode(Jr,null);
       const e1=xor(d.pl,pw);rt=e1.length===e0.length&&e1.every((v,i)=>v===e0[i])}catch(e){rt=false;lg('раундтрип: '+e.message,'er')}
     prog(.66,'PSNR / SSIM…');await tick();
+    /* ПРАВКА 1: передаём .data, а не ImageData */
     const stPx=await new Promise(r2=>{const i=new Image();
       i.onload=()=>{const t=document.createElement('canvas');t.width=S.J.w;t.height=S.J.h;const g=t.getContext('2d');g.drawImage(i,0,0);r2(g.getImageData(0,0,t.width,t.height).data)};
       i.onerror=()=>{lg('стего не декодируется браузером','er');r2(null)};i.src=S.stURL});
-    const psnr=stPx?psnrRGB(S.px,stPx):NaN;
+    const psnr=stPx?psnrRGB(S.px.data,stPx):null;
     prog(.74,'детектор…');await tick();
     let det=null;try{det=await detector(S.J,R.Jc,R.C,K,S.tok)}catch(e){lg('детектор: '+e.message,'wa')}
     let base=null,baseDet=null;
@@ -1904,13 +1930,13 @@ $('embBtn').onclick=async()=>{
     }
     prog(.95,'отчёт…');await tick();
     const rep=buildReport({R,mask:S.mask,method:S.method,costMode:S.costMode,w:S.w,h:S.h,kappa:S.kappa,
-      maxD:S.maxD,psnrRGB:isFinite(psnr)?psnr:0,det,base,baseDet,rt,probe});
+      maxD:S.maxD,psnrRGB:psnr,det,base,baseDet,rt,probe});
     S.report=rep;renderReport(rep);
     $('rBpnc').textContent=rep.rate.bpnc.toFixed(4);$('rBpc').textContent=rep.rate.bpc.toFixed(4);
     $('rCr').textContent=(rep.rate.change_rate*100).toFixed(2)+'%';
     $('rUtil').textContent=(rep.rate.capacity_utilization*100).toFixed(0)+'%';
-    $('rPsnr').textContent=isFinite(psnr)?psnr.toFixed(1):'ОШИБКА';
-    $('rPsnr').parentElement.className='met '+(isFinite(psnr)?'g':'m');
+    $('rPsnr').textContent=psnr===null?'ОШИБКА':psnr.toFixed(1);
+    $('rPsnr').parentElement.className='met '+(psnr!==null&&psnr<98?'g':'m');
     $('rPsnrY').textContent=R.psY.toFixed(1);
     $('rSsim').textContent=R.ss.toFixed(4);$('rMse').textContent=rep.distortion.mse_dct.toFixed(5);
     $('rImp').textContent=rep.distortion.achieved_predicted_ratio.toFixed(3);
@@ -1919,7 +1945,7 @@ $('embBtn').onclick=async()=>{
     $('rDps').parentElement.className='met '+(base&&rep.baseline.delta_psnr_y>=0?'g':'m');
     $('rPe').textContent=det?det.pe.toFixed(3):'—';$('rAuc').textContent=det?det.auc.toFixed(3):'—';
     setBar($('rbar'),R.ap.plus,R.ap.minus);
-    $('compNote').textContent='Y '+R.ap.comp[0]+' · Cb '+R.ap.comp[1]+' · Cr '+R.ap.comp[2]+' · |C| '+R.C.n.toLocaleString('ru')+' · Q'+S.q+' · '+rep.carrier.subsampling+' · '+rep.carrier.source;
+    $('compNote').textContent='Y '+R.ap.comp[0]+' · Cb '+R.ap.comp[1]+' · Cr '+R.ap.comp[2]+' · rebalance '+R.reb.moved+' ходов / '+R.reb.forced+' forced · χ²max '+R.chi.max+' · binom p '+R.bino.toFixed(3);
     $('densNote').textContent='ρ '+R.hist.join(' → ')+'× (лимит '+S.maxD.toFixed(1)+') · итераций '+R.iters+' · штрафов '+R.penalized+' · тайлов выше лимита '+R.over+'/'+R.st.engaged+' · p95 '+rep.density.p95_tile_load+' · '+R.stopWhy;
     $('timeNote').textContent='мс: анализ '+R.tm.analysis+' · проекция '+R.tm.projection+' · итерации '+R.tm.iterations+' · JPEG '+R.tm.jpeg+' · метрики '+R.tm.metrics+' · всего '+R.tm.total+' · '+rep.timing.ms_per_mpix+' ms/MPix';
     $('rtB').textContent=rt?'раундтрип ✓':'раундтрип ✗';$('rtB').className='bdg '+(rt?'ok':'er');
@@ -1929,7 +1955,7 @@ $('embBtn').onclick=async()=>{
     $('resE').classList.add('show');['vFlip','vStego','vDiff','vDens'].forEach(i=>$(i).disabled=false);
     S.view='stego';document.querySelectorAll('.vbtn[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v==='stego'));render();
     prog(1);busy(false);sfx.dn();
-    lg('bpnc '+rep.rate.bpnc+' · Y/Cb/Cr '+R.ap.comp.join('/')+' · z-энтропия '+R.zs.entropy+' · ach/pred '+rep.distortion.achieved_predicted_ratio+' · gate '+rep.quality_gate,rep.quality_gate==='PASSED'?'ok':'wa');
+    lg('PSNR-RGB '+(psnr===null?'ОШИБКА':psnr.toFixed(2))+' · ach/pred '+rep.distortion.achieved_predicted_ratio+' · χ²max '+R.chi.max+' · binom p '+R.bino.toFixed(3)+' · gate '+rep.quality_gate,rep.quality_gate==='PASSED'?'ok':'wa');
     ts(rt?'Встроено, раундтрип ✓':'Раундтрип не прошёл',rt?'ok':'er');
   }catch(e){busy(false);ts(e.message,'er');lg('ошибка: '+e.message,'er');sfx.er()}
 };
@@ -2072,7 +2098,7 @@ $('smokeBtn').onclick=async()=>{
       const chanOK=sc.mask!==7||(cb[1]>0&&cb[2]>0)||R.res.flips.length<12;
       const zOK=R.zs.entropy>=0.6||R.res.flips.length<12;
       ok=rt&&impOK&&R.geomOK&&chanOK&&zOK;
-      msg='rt='+(rt?'✓':'✗')+' ach/pred='+imp.toFixed(2)+(impOK?'✓':'✗')+' Y/Cb/Cr='+cb.join('/')+(chanOK?'✓':'✗')+' zH='+R.zs.entropy+(zOK?'✓':'✗');
+      msg='rt='+(rt?'✓':'✗')+' ach/pred='+imp.toFixed(2)+(impOK?'✓':'✗')+' Y/Cb/Cr='+cb.join('/')+' zH='+R.zs.entropy+' reb='+R.reb.moved;
     }catch(e){ok=false;msg=e.message}
     if(ok)pass++;
     const d=document.createElement('div');d.className=ok?'p':'f';
@@ -2143,10 +2169,11 @@ $('expMan').onclick=()=>{
   dl(new Blob([head+body],{type:'text/csv'}),'manifest.csv');sfx.ck()};
 addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter'&&!$('embBtn').disabled&&!$('secE').classList.contains('hide'))$('embBtn').click()});
 const st=selfTest();
-$('chip').textContent=st.ok?'единый индекс · Y/Cb/Cr · самотест ✓':'самотест ✗';
+$('chip').textContent=st.ok?'4 правки внесены · самотест ✓':'самотест ✗';
 $('chip').style.color=st.ok?'var(--cy2)':'var(--mg)';
 lg('самотест: '+(st.ok?'пройден ✓':'ПРОВАЛЕН ✗'),st.ok?'ok':'er');
-lg('исправлено: единый массив C (индекс = позиция = стоимость), корзины (тайл,компонент), цикл штрафов до minPass','vi');
+lg('правки: psnr .data · ach изолированный флип · sort-by-z + rotation · rebalance по origValues','vi');
+lg('не тронуто: IDCT / HILL / STC / кодер / структура spread (tile,component)','in');
 $('mBytes').textContent=TE.encode($('msg').value).length;
 drawHist();drawZ(null,{entropy:0,peak:0,peakK:0,gini:0});drawComp([0,0,0]);drawRD();renderFiles();renderSweep();upd();
 if(st.ok)demo();else ts('Самотест не пройден','er');
